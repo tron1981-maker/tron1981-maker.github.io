@@ -281,6 +281,15 @@
         .rank-table .cost-krw { display: inline; margin-left: 6px; }
       }
 
+      /* ---------- history ---------- */
+      .history-list { display: grid; gap: 14px; margin-top: 18px; }
+      .history-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .history-item h3 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; }
+      .history-item h3 .history-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: middle; margin-left: 8px; }
+      .history-item ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 0.93rem; }
+      .history-item ul li { margin: 6px 0; }
+      .history-item ul li b { color: var(--ink); }
+
       footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 0.88rem; }
       footer h2 { font-size: 1.05rem; color: var(--ink); }
       footer ul { padding-left: 18px; }
@@ -315,6 +324,7 @@
         <button class="nav-btn" data-nav="wait" aria-pressed="false">미발표 서비스</button>
         <button class="nav-btn" data-nav="warn" aria-pressed="false">결제 전 확인</button>
         <button class="nav-btn" data-nav="sources" aria-pressed="false">출처</button>
+        <button class="nav-btn" data-nav="history" aria-pressed="false">갱신 히스토리</button>
         <div class="spacer"></div>
         <div class="toggle" role="group" aria-label="통화 전환">
           <button id="cur-usd" aria-pressed="true">USD $</button>
@@ -351,6 +361,7 @@
           <button class="topic-btn" data-nav="wait"><b>미발표 서비스</b><span>11월 28일 기준으로도 블랙프라이데이 발표가 없는 곳</span></button>
           <button class="topic-btn" data-nav="warn"><b>결제 전 확인</b><span>Sora · 지멍 가입 불가 · 미검증 코드 등 결제 전 주의사항</span></button>
           <button class="topic-btn" data-nav="sources"><b>출처</b><span>가격을 확인한 공식 요금 · 프로모션 페이지 링크 모음</span></button>
+          <button class="topic-btn" data-nav="history"><b>갱신 히스토리</b><span>매일 아침 갱신 보고를 날짜별로 쌓은 기록 — 11월 25일부터 28일까지의 변동 내역</span></button>
         </div>
       </section>
 
@@ -1209,6 +1220,63 @@
           <div class="warn-item"><span class="badge badge-warn">용도 주의</span> <b>HeyGen · Synthesia는 영화 생성기가 아닙니다.</b> 둘 다 대본을 아바타가 발표하는 영상용입니다. HeyGen 쿠폰 코드 HEYGENBF30 같은 쿠폰 사이트 주장은 미검증이고, Synthesia의 BF는 첫 달 할인뿐입니다.</div>
           <div class="warn-item"><span class="badge badge-warn">미검증</span> <b>Moonvalley / Marey</b> — 공식 가격 페이지가 삭제돼(2026년 9월 404 확인) Plus <span class="price" data-usd="34.99">$34.99</span> (250 크레딧) 수치는 현재 기준으로 검증되지 않았습니다.</div>
           <div class="warn-item"><span class="badge badge-warn">공통</span> <b>“연간 OO% 할인”의 기준 가격을 확인하세요.</b> Kling 사례처럼 정가(목록가) 기준 할인율은 평소 연간가 대비 실제 절감보다 부풀려 보일 수 있습니다. 갱신 가격과 “첫 해만” 조건이 본체입니다.</div>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+      <section class="panel" id="panel-history" aria-labelledby="history-h">
+        <h2 id="history-h">갱신 히스토리</h2>
+        <p class="sec-note">매일 아침 갱신 보고를 날짜별로 쌓은 기록입니다. 마지막 갱신은 2026-11-30(사이버먼데이)입니다.</p>
+        <div class="history-list">
+
+          <article class="history-item">
+            <h3>2026-11-28 (토) — 아침 갱신</h3>
+            <ul>
+              <li>Google Flow 확정 딜 종료. 기존 구독자 얼리액세스(연간 Pro 첫 해 $99.99)가 11/26에 종료됐고, 공개 페이지에서 할인 배너가 사라지고 정가만 표시됨. 확정 딜 14곳 → 13곳.</li>
+              <li>Higgsfield Ultra 추가 인하: Ultra 연간 $45/월 → $40/월(연 $480, −69%), Ultra 9K $117 → $99/월(연 $1,188, −74%), 헤드라인 최대 69% → 75%. 종료일 11/28 09:00 KST로 8번째 연장.</li>
+              <li>Dreamina 표기 정정: 공식 할인 페이지 기준 &ldquo;최대 98% OFF, 첫 달 $0.29&rdquo; — 어제 기록한 99%는 오기. 종료일은 &ldquo;Ends soon&rdquo;만 표기돼 공식 종료일 미확인, 어제의 &ldquo;~11/30 22:59 KST&rdquo; 추산은 삭제.</li>
+              <li>Krea 단계 종료 시각 정정: Seedance 단계 카운트다운 실측 기준 종료 예상 약 오늘 14:00 KST로, 어제 추정치(~17:00 KST)보다 약 3시간 빠름. 전체 세일 종료 12/2 PT 유지.</li>
+              <li>invideo 오늘 종료 예정: 가격 변동 없음. 페이지 offer 데이터 기준 오늘 11/28 17:00 KST 종료 예정.</li>
+            </ul>
+          </article>
+
+          <article class="history-item">
+            <h3>2026-11-27 (금) — 아침 갱신 + 오전 정정</h3>
+            <ul>
+              <li>Pika 신규 확정 딜: 신규 최대 60% off, 기존 구독자 67% off, 11/30 종료.</li>
+              <li>Beeble 신규 확정 딜: 연간 첫 해 30% off, 월간 첫 달 20% off(신규 고객), 11/30 종료.</li>
+              <li>Krea Seedance 할인 연장: 11/26 17:00 KST 종료 예정이었으나 연장돼 약 11/28 17:00 KST 종료 예정. 전체 세일 종료 12/2 PT 유지.</li>
+              <li>invideo Max 24개월 혜택 종료: &ldquo;Pay for 12 months, get 24&rdquo;가 11/26 17:00 KST에 종료됨. 현재 Max 60% off 연 $60/월, Plus 60% off $24/월, Starter 50% off $10/월(연간 결제).</li>
+              <li>Higgsfield 단계 종료일 연장: Plus 연간 $30/월·Ultra $45 가격 유지, 종료 11/26 09:00 KST → 11/27 09:00 KST로 연장.</li>
+              <li>확정 딜 11곳 → 13곳.</li>
+              <li>오전 정정(아침 게시 후 검수): Runway 신규 확정 딜 — 공식 캠페인 페이지 확인 결과 연간 플랜 첫 해 30% off. Standard $8.40/월, Pro $19.60/월, Max $53.20/월. 종료 12/1 23:59 PT. 확정 딜 13곳 → 14곳.</li>
+              <li>오전 정정: Synthesia 가격 정정 — Pro 첫 달 $19 → $49(정가 $89), 연간 $59/월. PixVerse 회원 모델 딜 종료 12/7 PST 명시 추가.</li>
+            </ul>
+          </article>
+
+          <article class="history-item">
+            <h3>2026-11-26 (목) — 아침 갱신</h3>
+            <ul>
+              <li>Google Flow 신규 확정 딜: 기존 구독자 조기 액세스, 연간 최대 50% 할인. Pro 연간 $199.99/년 → BF 첫 해 $99.99/년. 조기 액세스 11월 20~26일, 비구독자 혜택은 11월 27일부터(조건 미공개). 확정 딜 9곳 → 10곳.</li>
+              <li>Higgsfield 가격 변동 없음, 카운트다운 단계만 연장: Plus 연간 $30/월·Ultra $45 유지, 현재 단계 종료 11/25 09:05 KST → 11/26 약 09:00 KST로 연장.</li>
+              <li>Krea 종료일 정보 추가: Seedance 2.5 할인 카운트다운 오늘 11/26 17:00 KST 종료 유지. 연간 플랜 세일 전체 종료일은 12월 2일 PT.</li>
+              <li>invideo Max 24개월 혜택 오늘 11/26 17:00 KST 종료 예정, 아직 유효.</li>
+              <li>Vidu BF 주장 미검증으로 미반영: 제3자 사이트가 API 크레딧 세일 등을 전했으나 vidu.com 공식 페이지에는 BF 관련 내용이 없어 확정 딜로 올리지 않고 미발표 유지.</li>
+            </ul>
+          </article>
+
+          <article class="history-item">
+            <h3>2026-11-25 (수) — 아침 갱신</h3>
+            <ul>
+              <li>가격 변동 없음.</li>
+              <li>Google Flow Veo 3.1 Fast/Quality/Omni Flash 1.1이 2026-12-05에 종료된다는 점이 구글 공식 지원 페이지로 확인됨.</li>
+              <li>Krea 종료일 카운트다운 기준(~11/26 17:00 KST)으로 확인.</li>
+              <li>Dreamina 요금 페이지 정상 표시 확인(월간 $36 / 3,885크레딧 일치).</li>
+              <li>Higgsfield 단계 종료(~09:00~09:05 KST), 새 단계 확인 필요.</li>
+              <li>Synthesia 카운트다운 ~12/1과 약관 12/7 불일치 메모.</li>
+            </ul>
+          </article>
+
         </div>
       </section>
 

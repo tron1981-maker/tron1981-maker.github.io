@@ -205,6 +205,36 @@
       margin-left: 4px;
     }
     .dj-menu-btn.active .nav-count { color: var(--accent); }
+    .dj-crypto-shortcut {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: #0d5c4d;
+      background: #e9f5f2;
+      border: 1px solid #b5ded4;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dj-crypto-shortcut:hover {
+      background: #0d5c4d;
+      color: #ffffff;
+      border-color: #0d5c4d;
+    }
+    html[data-bg="dark"] .dj-crypto-shortcut {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    html[data-bg="dark"] .dj-crypto-shortcut:hover {
+      background: #34d399;
+      color: #0b1120;
+      border-color: #34d399;
+    }
 
     .bg-bar {
       display: inline-flex;
@@ -903,6 +933,7 @@
         <button type="button" class="dj-menu-btn" id="d1-perf" data-d1="perf" onclick="switchDepth1('perf', this)">테이프 · 엔진 성적</button>
         <button type="button" class="dj-menu-btn active" id="d1-research" data-d1="research" onclick="switchDepth1('research', this)">알고리즘 · 리포트</button>
       </nav>
+      <a class="dj-crypto-shortcut" id="nav-crypto-zone" href="/crypto/">암호화폐 영역 ↗</a>
       <div class="bg-bar" role="group" aria-label="배경색 변경">
         <button type="button" class="bg-btn active" onclick="setHubBg('white', this)">화이트</button>
         <button type="button" class="bg-btn" onclick="setHubBg('warm', this)">웜톤</button>

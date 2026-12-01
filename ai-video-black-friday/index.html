@@ -281,6 +281,20 @@
         .rank-table .cost-krw { display: inline; margin-left: 6px; }
       }
 
+      /* ---------- storage ---------- */
+      .storage-notice { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; margin-bottom: 16px; }
+      .storage-summary { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 0.95rem; color: var(--ink-2); margin-bottom: 18px; }
+      .storage-summary b { color: var(--ink); }
+      .storage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+      .storage-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--good); border-radius: var(--radius); padding: 18px; }
+      .storage-card h3 { margin: 0 0 2px; font-size: 1.12rem; font-weight: 800; }
+      .storage-card .sub { color: var(--ink-3); font-size: 0.85rem; margin: 0 0 10px; overflow-wrap: anywhere; }
+      .storage-card .src { font-size: 0.82rem; color: var(--ink-3); margin-top: 10px; overflow-wrap: anywhere; }
+      .undisclosed-list { display: grid; gap: 10px; margin-top: 14px; }
+      .undisclosed-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 0.93rem; color: var(--ink-2); }
+      .undisclosed-item b { color: var(--ink); }
+      .undisclosed-item .src { display: block; font-size: 0.82rem; color: var(--ink-3); margin-top: 4px; overflow-wrap: anywhere; }
+
       /* ---------- history ---------- */
       .history-list { display: grid; gap: 14px; margin-top: 18px; }
       .history-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
@@ -320,6 +334,7 @@
         <button class="nav-btn" data-nav="chart" aria-pressed="false">제작량 차트</button>
         <button class="nav-btn" data-nav="cost15" aria-pressed="false">15초 가격</button>
         <button class="nav-btn" data-nav="api10" aria-pressed="false">10초 비용 순위</button>
+        <button class="nav-btn" data-nav="storage" aria-pressed="false">클라우드 저장 용량</button>
         <button class="nav-btn" data-nav="picks" aria-pressed="false">용도별 추천</button>
         <button class="nav-btn" data-nav="wait" aria-pressed="false">미발표 서비스</button>
         <button class="nav-btn" data-nav="warn" aria-pressed="false">결제 전 확인</button>
@@ -357,6 +372,7 @@
           <button class="topic-btn" data-nav="chart"><b>제작량 차트</b><span>월 크레딧으로 한 달에 만들 수 있는 10초 클립 개수</span></button>
           <button class="topic-btn" data-nav="cost15"><b>15초 가격</b><span>같은 조건으로 생성한 15초 한 편당 모델별 가격 — Seedance 2.5 약 15,000원부터 MiniMax H3 약 3,200원까지</span></button>
           <button class="topic-btn" data-nav="api10"><b>10초 비용 순위</b><span>공개 API 가격 기준 모델별 10초 환산 비용 순위 — Seedance 2.5 약 $4.73부터 Runway Gen-4 Turbo 약 $0.50까지</span></button>
+          <button class="topic-btn" data-nav="storage"><b>클라우드 저장 용량</b><span>플랜별 저장 용량을 공식 명시한 곳은 20곳 중 4곳뿐 — Runway · invideo · Google Flow · Artlist 상세와 미공개 16곳</span></button>
           <button class="topic-btn" data-nav="picks"><b>용도별 추천</b><span>품질 · 물량 · Seedance · 캐릭터 일관성 · 예산 기준 결론</span></button>
           <button class="topic-btn" data-nav="wait"><b>미발표 서비스</b><span>11월 30일 기준으로도 블랙프라이데이 발표가 없는 곳</span></button>
           <button class="topic-btn" data-nav="warn"><b>결제 전 확인</b><span>Sora · 지멍 가입 불가 · 미검증 코드 등 결제 전 주의사항</span></button>
@@ -1151,6 +1167,106 @@
         </div>
         <div class="cost-insight">
           <b>“15초 가격” 메뉴와는 기준이 다릅니다.</b> 이 표는 <b>공개 API 가격</b> 기준의 10초 환산 비용이고, “15초 가격” 메뉴는 <b>Artlist 크레딧 기준 추정치</b>(15초 한 편)라 두 수치를 직접 비교하면 안 됩니다.
+        </div>
+      </section>
+
+      <!-- ============ CLOUD STORAGE ============ -->
+      <section class="panel" id="panel-storage" aria-labelledby="storage-h">
+        <h2 id="storage-h">클라우드 저장 용량 — 플랜별 제공 용량</h2>
+        <div class="storage-notice">2026-12-01 조사 기준. 공식 요금 페이지·FAQ/도움말에 명시된 내용만 정리했습니다. 미공개는 공식 페이지에 저장 용량이 나와 있지 않다는 뜻입니다.</div>
+        <div class="storage-summary">GB/TB 단위로 저장 용량을 공식 명시한 곳은 <b>20곳 중 4곳뿐</b>입니다. 나머지는 크레딧 기반 과금이라 요금 페이지에 저장 용량 개념 자체가 없습니다. 아래 4곳이 용량을 명시한 곳이고, 그 아래에 미공개 16곳을 사유와 함께 정리했습니다.</div>
+
+        <h3 style="font-size:1.05rem;font-weight:800;margin:22px 0 10px">용량이 명시된 4곳</h3>
+        <div class="storage-grid">
+
+          <article class="storage-card">
+            <h3>Runway <span class="badge badge-confirmed">용량 명시</span></h3>
+            <p class="sub">플랜별 차등이 가장 명확한 곳</p>
+            <table class="tier-table">
+              <thead><tr><th>플랜</th><th class="num">저장 용량</th></tr></thead>
+              <tbody>
+                <tr><td>Free</td><td class="num">5GB</td></tr>
+                <tr><td>Standard</td><td class="num">20GB</td></tr>
+                <tr><td>Pro</td><td class="num">100GB</td></tr>
+                <tr><td>Max</td><td class="num">500GB</td></tr>
+                <tr><td>Team</td><td class="num">1TB (좌석당)</td></tr>
+                <tr><td>Enterprise</td><td class="num">미공개 (맞춤 견적)</td></tr>
+              </tbody>
+            </table>
+            <div class="caveat"><b>주의:</b> Pro는 요금 페이지 100GB와 도움말 500GB가 달라서, 이 표는 <b>요금 페이지 기준</b>으로 정리했습니다.</div>
+            <p class="src">출처: <a href="https://runway.com/pricing" target="_blank" rel="noopener">https://runway.com/pricing</a></p>
+          </article>
+
+          <article class="storage-card">
+            <h3>invideo <span class="badge badge-confirmed">용량 명시</span></h3>
+            <p class="sub">유료 플랜은 대용량 제공</p>
+            <table class="tier-table">
+              <thead><tr><th>플랜</th><th class="num">저장 용량</th></tr></thead>
+              <tbody>
+                <tr><td>무료</td><td class="num">미공개</td></tr>
+                <tr><td>Starter</td><td class="num">200GB</td></tr>
+                <tr><td>Plus</td><td class="num">600GB</td></tr>
+                <tr><td>Max</td><td class="num">2,000GB (2TB)</td></tr>
+                <tr><td>Enterprise</td><td class="num">미공개</td></tr>
+              </tbody>
+            </table>
+            <p class="src">출처: <a href="https://invideo.io/pricing/" target="_blank" rel="noopener">https://invideo.io/pricing/</a></p>
+          </article>
+
+          <article class="storage-card">
+            <h3>Google Flow <span class="badge badge-confirmed">용량 명시 · Google One 공용</span></h3>
+            <p class="sub">Flow 전용 용량이 아니라 Gmail·Drive·포토 공용 Google One 스토리지</p>
+            <table class="tier-table">
+              <thead><tr><th>플랜</th><th class="num">저장 용량</th></tr></thead>
+              <tbody>
+                <tr><td>Free</td><td class="num">15GB</td></tr>
+                <tr><td>Google AI Plus</td><td class="num">400GB</td></tr>
+                <tr><td>Google AI Pro</td><td class="num">5TB</td></tr>
+                <tr><td>Google AI Ultra 5x</td><td class="num">20TB</td></tr>
+                <tr><td>Google AI Ultra 20x</td><td class="num">30TB</td></tr>
+              </tbody>
+            </table>
+            <div class="caveat"><b>참고:</b> 이 용량은 Flow 전용이 아니라 <b>Gmail·Drive·포토와 함께 쓰는 Google One 스토리지</b>입니다.</div>
+            <p class="src">출처: <a href="https://one.google.com/intl/en_ca/about/" target="_blank" rel="noopener">https://one.google.com/intl/en_ca/about/</a></p>
+          </article>
+
+          <article class="storage-card">
+            <h3>Artlist <span class="badge badge-confirmed">전 플랜 무제한</span></h3>
+            <p class="sub">플랜별 차등 없음 — 전 플랜 공통 무제한(Unlimited)</p>
+            <table class="tier-table">
+              <thead><tr><th>플랜</th><th class="num">저장 용량</th></tr></thead>
+              <tbody>
+                <tr><td>전 플랜 공통</td><td class="num">무제한 (Unlimited)</td></tr>
+              </tbody>
+            </table>
+            <ul style="margin:12px 0 0;padding-left:18px;color:var(--ink-2);font-size:0.92rem">
+              <li>공식 도움말 명시: <b>&ldquo;there is no storage limit.&rdquo;</b></li>
+              <li>플랜별 차등 없음</li>
+            </ul>
+            <p class="src">출처: <a href="https://help.artlist.io/hc/en-us/articles/34822249510301-Artlist-AI-Tools-AI-Music-FAQs" target="_blank" rel="noopener">https://help.artlist.io/hc/en-us/articles/34822249510301-Artlist-AI-Tools-AI-Music-FAQs</a></p>
+          </article>
+
+        </div>
+
+        <h3 style="font-size:1.05rem;font-weight:800;margin:28px 0 6px">용량 미공개 16곳</h3>
+        <p class="sec-note" style="margin-bottom:0">공식 페이지에 GB/TB 저장 용량 언급이 없어 <b>미공개</b>로 표기합니다. 각 항목에 확인 방식과 사유를 함께 적었습니다.</p>
+        <div class="undisclosed-list">
+          <div class="undisclosed-item"><b>VIVID</b> <span class="badge badge-none">미공개</span> — 공개된 요금 페이지 자체가 없음.<span class="src">출처: <a href="https://vivid.ing/" target="_blank" rel="noopener">https://vivid.ing/</a></span></div>
+          <div class="undisclosed-item"><b>Kling</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지가 JS 로딩이라 텍스트 확인 불가, 제3자 판독에도 GB 용량 없음.<span class="src">출처: <a href="https://kling.ai/app/page-pricing" target="_blank" rel="noopener">https://kling.ai/app/page-pricing</a></span></div>
+          <div class="undisclosed-item"><b>Dreamina</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지 전문 확인 — 크레딧만 명시되고 GB/TB 저장 용량 언급 없음.<span class="src">출처: <a href="https://dreamina.capcut.com/pricing/dreamina-price?store_region=us" target="_blank" rel="noopener">https://dreamina.capcut.com/pricing/dreamina-price?store_region=us</a></span></div>
+          <div class="undisclosed-item"><b>Higgsfield</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지가 JS 로딩이라 텍스트 확인 불가, 제3자 판독에도 GB 용량 없음. Supercomputer 전용 저장공간(Starter 100MB 등) 언급이 있으나 일반 생성 영상·에셋 보관 용량과 달라 제외.<span class="src">출처: <a href="https://higgsfield.ai/pricing" target="_blank" rel="noopener">https://higgsfield.ai/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Luma</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지에 저장 용량 언급 없음, 크레딧만 명시. 무료 플랜 자체가 없음.<span class="src">출처: <a href="https://lumalabs.ai/pricing" target="_blank" rel="noopener">https://lumalabs.ai/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Hailuo</b> <span class="badge badge-none">미공개</span> — 공식 구독 약관에 크레딧·워터마크·큐 우선순위만 명시, 저장 용량 없음.<span class="src">출처: <a href="https://hailuoai.video/doc/payment-policy.html" target="_blank" rel="noopener">https://hailuoai.video/doc/payment-policy.html</a></span></div>
+          <div class="undisclosed-item"><b>Pika</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지 비교표에 저장 용량 항목 자체가 없음.<span class="src">출처: <a href="https://pika.art/pricing" target="_blank" rel="noopener">https://pika.art/pricing</a></span></div>
+          <div class="undisclosed-item"><b>PixVerse</b> <span class="badge badge-none">미공개</span> — 공식 안내 페이지 전문에서 &lsquo;storage&rsquo; 언급 0건.<span class="src">출처: <a href="https://pixverse.ai/en/ai-info-page" target="_blank" rel="noopener">https://pixverse.ai/en/ai-info-page</a></span></div>
+          <div class="undisclosed-item"><b>Vidu</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지가 JS 로딩이라 텍스트 확인 불가.<span class="src">출처: <a href="https://www.vidu.com/pricing" target="_blank" rel="noopener">https://www.vidu.com/pricing</a></span></div>
+          <div class="undisclosed-item"><b>HeyGen</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지·FAQ에 GB 단위 저장 용량 표기 없음.<span class="src">출처: <a href="https://www.heygen.com/pricing" target="_blank" rel="noopener">https://www.heygen.com/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Synthesia</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지 전문에 &ldquo;storage&rdquo; 언급 없음.<span class="src">출처: <a href="https://www.synthesia.io/pricing" target="_blank" rel="noopener">https://www.synthesia.io/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Vigloo</b> <span class="badge badge-none">미공개</span> — &ldquo;구독 시 저장 한도가 올라간다&rdquo;는 언급만 있고 GB 수치 없음.<span class="src">출처: <a href="https://vigloostudio.com/en/pricing" target="_blank" rel="noopener">https://vigloostudio.com/en/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Beeble</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지에 &lsquo;storage&rsquo; 언급 자체가 없음, 크레딧만 명시.<span class="src">출처: <a href="https://beeble.ai/pricing-cloud" target="_blank" rel="noopener">https://beeble.ai/pricing-cloud</a></span></div>
+          <div class="undisclosed-item"><b>Krea</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지에 &lsquo;storage&rsquo; 언급 없음, 컴퓨트 유닛 기준 과금.<span class="src">출처: <a href="https://www.krea.ai/pricing" target="_blank" rel="noopener">https://www.krea.ai/pricing</a></span></div>
+          <div class="undisclosed-item"><b>Magnific / Freepik</b> <span class="badge badge-none">미공개</span> — 공식 요금 페이지에 GB/TB 저장 용량 없음, 크레딧 기준. &ldquo;Google Drive sync&rdquo;는 본인 드라이브 연동이지 Magnific 제공 용량이 아님.<span class="src">출처: <a href="https://www.magnific.com/pricing/141603698" target="_blank" rel="noopener">https://www.magnific.com/pricing/141603698</a></span></div>
+          <div class="undisclosed-item"><b>OpenArt</b> <span class="badge badge-warn">보관 기간 정책만</span> — 용량 쿼터 대신 보관 기간 정책만 있음 — 미구독자는 생성물 7일 후 자동 삭제, 구독 종료 후 14일간 다운로드 가능, 구독 유지 시 구독 기간 동안 보관.<span class="src">출처: <a href="https://openart.ai/suite/pricing?interval=month" target="_blank" rel="noopener">https://openart.ai/suite/pricing?interval=month</a> · <a href="https://i18n.openart.ai/faq" target="_blank" rel="noopener">https://i18n.openart.ai/faq</a></span></div>
         </div>
       </section>
 

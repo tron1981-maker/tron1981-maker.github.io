@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T06:15:11",
+  "updated_at": "2026-12-01T09:16:55",
   "dates": [
     "2026-11-30",
     "2026-11-27",
@@ -20,13 +20,13 @@
       "pm_symbol_count": 62,
       "rg_symbol_count": 62,
       "regime_kr": "하락장 · 보통변동 · 금리상승·순환",
-      "independent_trade_pairs": 19,
-      "slotted_trade_pairs": 19,
+      "independent_trade_pairs": 46,
+      "slotted_trade_pairs": 40,
       "best_independent": {
         "symbol": "RETO",
-        "strategy": "v_38",
+        "strategy": "v_45",
         "session": "regular",
-        "return_pct": 9.84
+        "return_pct": 5.66
       }
     },
     {
@@ -41,13 +41,13 @@
       "pm_symbol_count": 112,
       "rg_symbol_count": 118,
       "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
-      "independent_trade_pairs": 244,
-      "slotted_trade_pairs": 199,
+      "independent_trade_pairs": 49,
+      "slotted_trade_pairs": 49,
       "best_independent": {
-        "symbol": "DCX",
-        "strategy": "v_38",
+        "symbol": "DOGZ",
+        "strategy": "v_50",
         "session": "regular",
-        "return_pct": 36.16
+        "return_pct": 8.36
       }
     },
     {
@@ -62,13 +62,13 @@
       "pm_symbol_count": 99,
       "rg_symbol_count": 106,
       "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
-      "independent_trade_pairs": 333,
-      "slotted_trade_pairs": 262,
+      "independent_trade_pairs": 73,
+      "slotted_trade_pairs": 72,
       "best_independent": {
-        "symbol": "FFAI",
-        "strategy": "v06",
+        "symbol": "BFLR",
+        "strategy": "v_45",
         "session": "regular",
-        "return_pct": 19.2
+        "return_pct": 6.42
       }
     },
     {
@@ -83,13 +83,13 @@
       "pm_symbol_count": 34,
       "rg_symbol_count": 38,
       "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
-      "independent_trade_pairs": 114,
-      "slotted_trade_pairs": 101,
+      "independent_trade_pairs": 28,
+      "slotted_trade_pairs": 28,
       "best_independent": {
-        "symbol": "JAGX",
-        "strategy": "v_41",
+        "symbol": "APLZ",
+        "strategy": "nasdaq_bear",
         "session": "regular",
-        "return_pct": 18.38
+        "return_pct": 5.4
       }
     },
     {
@@ -104,13 +104,13 @@
       "pm_symbol_count": 6,
       "rg_symbol_count": 6,
       "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
-      "independent_trade_pairs": 13,
-      "slotted_trade_pairs": 13,
+      "independent_trade_pairs": 4,
+      "slotted_trade_pairs": 4,
       "best_independent": {
-        "symbol": "KORU",
-        "strategy": "v_36",
+        "symbol": "NVDL",
+        "strategy": "v31",
         "session": "regular",
-        "return_pct": 1.71
+        "return_pct": -2.43
       }
     }
   ]

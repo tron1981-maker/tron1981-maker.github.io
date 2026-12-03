@@ -7,7 +7,7 @@
   <link id="dj-qunt-favicon-ico" rel="icon" href="/favicon.ico" sizes="any" />
   <link id="dj-qunt-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link id="dj-qunt-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=function(){if(window.__retryCharts)window.__retryCharts();};document.head.appendChild(s);"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -224,6 +224,18 @@
     }
     .er-card-sub { font-size: var(--text-sm); color: var(--muted); }
     .er-chart-box { position: relative; width: 100%; height: 380px; }
+    .er-chart-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      text-align: center;
+      padding: 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+    }
 
     /* Ledger Table */
     .er-sec-head {
@@ -301,6 +313,7 @@
     }
     @media (max-width: 640px) {
       .er-wrap { padding: 20px 16px 0; }
+      .er-card { padding: 16px 14px; }
       .er-summary { grid-template-columns: 1fr; }
       .er-sum-cell { border-right: none; }
     }
@@ -698,57 +711,110 @@
         .replace(/"/g, '&quot;');
     }
 
+    function _toFiniteNum(v) {
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+      if (typeof v === 'string' && v.trim() !== '') {
+        const parsed = Number(v);
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+      return 0;
+    }
+
     function fmtUsd(v) {
-      const n = Number(v || 0);
+      const n = _toFiniteNum(v);
       const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
       return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function fmtPct(v) {
-      const n = Number(v || 0);
+      const n = _toFiniteNum(v);
       const sign = n > 0 ? '+' : '';
       return sign + n.toFixed(2) + '%';
     }
 
-    const barValueLabelPlugin = {
-      id: 'barValueLabels',
-      afterDatasetsDraw(chart) {
-        const { ctx } = chart;
-        const meta = chart.getDatasetMeta(0);
-        const rawVals = (chart.data.datasets[0] && chart.data.datasets[0].data) || [];
-        const fmtFn = chart.options.plugins.barValueLabels && chart.options.plugins.barValueLabels.formatter;
-        const theme = _chartTheme();
-        ctx.save();
-        ctx.font = '700 12px "Pretendard Variable", Pretendard, sans-serif';
-        ctx.textBaseline = 'middle';
-        meta.data.forEach((bar, i) => {
-          const val = Number(rawVals[i] || 0);
-          const txt = fmtFn ? fmtFn(val) : String(val);
-          ctx.fillStyle = val >= 0 ? theme.pos : theme.neg;
-          if (val >= 0) {
-            ctx.textAlign = 'left';
-            ctx.fillText(txt, bar.x + 8, bar.y);
-          } else {
-            ctx.textAlign = 'right';
-            ctx.fillText(txt, bar.x - 8, bar.y);
-          }
-        });
-        ctx.restore();
-      }
-    };
-
     function buildBarChart(canvasId, boxId, existing, rows, field, formatter, unitLabel) {
       if (existing) existing.destroy();
       const box = document.getElementById(boxId);
+      const canvas = document.getElementById(canvasId);
+      let emptyEl = box.querySelector('.er-chart-empty');
+
+      if (!rows.length) {
+        if (canvas) canvas.style.display = 'none';
+        if (!emptyEl) {
+          emptyEl = document.createElement('div');
+          emptyEl.className = 'er-chart-empty';
+          box.appendChild(emptyEl);
+        }
+        emptyEl.textContent = '선택한 세션·기간에 표시할 엔진 순위 데이터가 없습니다.';
+        emptyEl.style.display = 'flex';
+        box.style.height = '180px';
+        return null;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (canvas) canvas.style.display = 'block';
       const h = Math.max(220, rows.length * 40 + 68);
       box.style.height = h + 'px';
 
-      const canvas = document.getElementById(canvasId);
+      if (typeof Chart === 'undefined' || !canvas) return null;
+
       const t = _chartTheme();
-      const vals = rows.map(r => Number(r[field] || 0));
+      const boxW = box.clientWidth || 520;
+      const isNarrow = boxW < 440;
+      const maxNameLen = isNarrow ? 14 : 26;
+
+      const vals = rows.map(r => _toFiniteNum(r[field]));
       const hasPos = vals.some(v => v >= 0);
       const hasNeg = vals.some(v => v < 0);
-      const labels = rows.map((r, i) => `${i + 1}. ${r.strategy}`);
+      const rawMin = Math.min(0, ...vals);
+      const rawMax = Math.max(0, ...vals);
+      const span = (rawMax - rawMin) || 1;
+
+      const yAxisEst = isNarrow ? 108 : 205;
+      const plotW = Math.max(120, boxW - 18 - yAxisEst);
+      const padPx = isNarrow ? 62 : 78;
+      const availBarPx = Math.max(40, plotW - (hasNeg ? padPx : 8) - (hasPos ? padPx : 8));
+      const unitsPerPx = span / availBarPx;
+      const xMin = (rawMin === 0 && rawMax === 0) ? -1 : (hasNeg ? rawMin - padPx * unitsPerPx : 0);
+      const xMax = (rawMin === 0 && rawMax === 0) ? 1 : (hasPos ? rawMax + padPx * unitsPerPx : 0);
+
+      const labels = rows.map((r, i) => {
+        const rawName = String(r.strategy || '');
+        const shortName = rawName.length > maxNameLen ? (rawName.slice(0, maxNameLen - 1) + '…') : rawName;
+        return `${i + 1}. ${shortName}`;
+      });
+
+      const valueLabelPlugin = {
+        id: 'barValueLabels',
+        descriptors: { _scriptable: false, _indexable: false },
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return;
+          const meta = chart.getDatasetMeta(0);
+          const rawVals = (chart.data.datasets[0] && chart.data.datasets[0].data) || [];
+          const theme = _chartTheme();
+          const gap = isNarrow ? 5 : 7;
+          ctx.save();
+          ctx.font = (isNarrow ? '700 11px ' : '700 12px ') + '"Pretendard Variable", Pretendard, sans-serif';
+          ctx.textBaseline = 'middle';
+          meta.data.forEach((bar, i) => {
+            const val = _toFiniteNum(rawVals[i]);
+            const txt = formatter ? formatter(val) : String(val);
+            const tw = ctx.measureText(txt).width;
+            ctx.fillStyle = val >= 0 ? theme.pos : theme.neg;
+            if (val >= 0) {
+              ctx.textAlign = 'left';
+              const x = Math.min(bar.x + gap, chartArea.right - tw - 2);
+              ctx.fillText(txt, Math.max(chartArea.left + 4, x), bar.y);
+            } else {
+              ctx.textAlign = 'right';
+              const x = Math.max(bar.x - gap, chartArea.left + tw + 4);
+              ctx.fillText(txt, Math.min(chartArea.right - 2, x), bar.y);
+            }
+          });
+          ctx.restore();
+        }
+      };
 
       return new Chart(canvas.getContext('2d'), {
         type: 'bar',
@@ -769,15 +835,14 @@
           maintainAspectRatio: false,
           layout: {
             padding: {
-              left: hasNeg ? 88 : 8,
-              right: hasPos ? 92 : 16,
+              left: 4,
+              right: 14,
               top: 6,
               bottom: 6,
             }
           },
           plugins: {
             legend: { display: false },
-            barValueLabels: { formatter },
             tooltip: {
               callbacks: {
                 title: (items) => {
@@ -799,23 +864,31 @@
           },
           scales: {
             x: {
-              grace: '14%',
+              min: xMin,
+              max: xMax,
               ticks: {
                 color: t.muted,
+                maxTicksLimit: isNarrow ? 4 : 6,
                 callback: (v) => formatter(v),
               },
-              grid: { color: t.grid },
+              grid: {
+                color: (ctx) => (ctx.tick && ctx.tick.value === 0)
+                  ? (document.documentElement.getAttribute('data-bg') === 'dark' ? 'rgba(241,245,249,0.32)' : 'rgba(12,18,32,0.22)')
+                  : t.grid,
+                lineWidth: (ctx) => (ctx.tick && ctx.tick.value === 0) ? 1.4 : 1,
+              },
             },
             y: {
               ticks: {
                 color: t.text,
-                font: { weight: '700', size: 12 },
+                autoSkip: false,
+                font: { weight: '700', size: isNarrow ? 11 : 12 },
               },
               grid: { display: false },
             }
           }
         },
-        plugins: [barValueLabelPlugin],
+        plugins: [valueLabelPlugin],
       });
     }
 
@@ -965,6 +1038,15 @@
     wireSeg('segSession', 'session');
     wireSeg('segPeriod', 'period');
     wireSeg('segMetricView', 'metricView');
+    let _lastW = window.innerWidth;
+    let _rsTimer = null;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - _lastW) < 24) return;
+      _lastW = window.innerWidth;
+      clearTimeout(_rsTimer);
+      _rsTimer = setTimeout(renderAll, 120);
+    });
+    window.__retryCharts = renderAll;
     window.addEventListener('themechange', renderAll);
     renderAll();
   </script>

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03 23:51:02 KST",
-  "active_sig": "42d98cc7ad8f",
+  "updated_at": "2026-12-04 00:06:08 KST",
+  "active_sig": "3f61e736e7e3",
   "days": {
     "2026-11-02": {
       "count": 1,
@@ -122,11 +122,11 @@
       "last_updated": "2026-12-01T23:59:33"
     },
     "2026-12-03": {
-      "count": 2,
-      "auto_count": 2,
+      "count": 3,
+      "auto_count": 3,
       "manual_count": 0,
-      "pnl_usd": -2.04,
-      "last_updated": "2026-12-03T23:43:09"
+      "pnl_usd": -3.57,
+      "last_updated": "2026-12-03T23:56:56"
     }
   }
 }

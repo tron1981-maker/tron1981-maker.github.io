@@ -437,26 +437,26 @@
     <div class="dw-head">
       <div>
         <h1>2026-12-04 (금) (ET) 단타 수익 내역 & 장중 곡선</h1>
-        <p>자동 매매 2건 (+$0.93) · 수동 매매 0건 ($0.00)</p>
+        <p>자동 매매 3건 (+$2.92) · 수동 매매 0건 ($0.00)</p>
       </div>
-      <div class="dw-meta">업데이트: 2026-12-05 00:05:17 KST</div>
+      <div class="dw-meta">업데이트: 2026-12-05 00:20:21 KST</div>
     </div>
 
     <div class="dw-kpi-grid">
       <div class="dw-kpi">
         <div class="dw-kpi-lbl">당일 총 실현손익</div>
-        <div class="dw-kpi-val pos">+$0.93</div>
-        <div class="dw-kpi-sub">투자금 $125.20 · ROI +0.74%</div>
+        <div class="dw-kpi-val pos">+$2.92</div>
+        <div class="dw-kpi-sub">투자금 $225.20 · ROI +1.30%</div>
       </div>
       <div class="dw-kpi">
         <div class="dw-kpi-lbl">체결 / 승률</div>
-        <div class="dw-kpi-val">2건 (50.0%)</div>
-        <div class="dw-kpi-sub">1승 1패</div>
+        <div class="dw-kpi-val">3건 (66.7%)</div>
+        <div class="dw-kpi-sub">2승 1패</div>
       </div>
       <div class="dw-kpi">
         <div class="dw-kpi-lbl">당일 자동 매매</div>
-        <div class="dw-kpi-val pos">+$0.93</div>
-        <div class="dw-kpi-sub">2건 · ROI +0.74%</div>
+        <div class="dw-kpi-val pos">+$2.92</div>
+        <div class="dw-kpi-sub">3건 · ROI +1.30%</div>
       </div>
       <div class="dw-kpi">
         <div class="dw-kpi-lbl">당일 수동 매매</div>
@@ -475,7 +475,7 @@
 
     <section class="dw-card">
       <div class="dw-card-head">
-        <h2>2026-12-04 (금) 체결 상세 원장 (2건)</h2>
+        <h2>2026-12-04 (금) 체결 상세 원장 (3건)</h2>
       </div>
       
     <div class="dw-table-wrap">
@@ -526,6 +526,21 @@
               <td>트레일링 스탑</td>
               <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
             </tr>
+            
+            <tr>
+              <td>2026-12-04 (금)</td>
+              <td>09:39:45 → 10:10:43 <span style="color:var(--muted);font-size:11px;">(31분)</span></td>
+              <td><span class="dw-badge auto">자동</span></td>
+              <td><b>SQQQ</b> <span style="color:var(--muted);font-size:11px;">SQQQ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$43.6500 → $44.5200</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$1.99</b></td>
+              <td class="num pos"><b>+1.99%</b></td>
+              <td class="num pos">$+1.99</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
             </tbody>
       </table>
     </div>
@@ -534,9 +549,9 @@
     <script>
       (function() {
         const t = _chartTheme();
-        const labels = ["NBIZ (09:42)", "SMCZ (09:54)"];
-        const cumVals = [-0.9, 0.93];
-        const barVals = [-0.9, 1.83];
+        const labels = ["NBIZ (09:42)", "SMCZ (09:54)", "SQQQ (10:10)"];
+        const cumVals = [-0.9, 0.93, 2.92];
+        const barVals = [-0.9, 1.83, 1.99];
         const ctx = document.getElementById('dayChart').getContext('2d');
         const ch = new Chart(ctx, {
           data: {

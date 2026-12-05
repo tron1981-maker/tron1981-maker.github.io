@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-04T09:40:21",
+  "updated_at": "2026-12-05T09:41:52",
   "dates": [
+    "2026-12-04",
     "2026-12-03",
     "2026-12-02",
     "2026-12-01",
@@ -11,6 +12,27 @@
     "2026-11-23"
   ],
   "days": [
+    {
+      "date_et": "2026-12-04",
+      "weekday_kr": "금",
+      "date_label_kr": "2026-12-04 (금)",
+      "kst_window_desc": "미국장 2026-12-04 (금) ET · 한국시간 12/4(금) 18:00 ~ 12/5(토) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.47,
+      "regular_hours": 4.33,
+      "symbol_count": 91,
+      "pm_symbol_count": 85,
+      "rg_symbol_count": 91,
+      "regime_kr": "하락장 · 보통변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 111,
+      "slotted_trade_pairs": 109,
+      "best_independent": {
+        "symbol": "SRTM",
+        "strategy": "v_45",
+        "session": "regular",
+        "return_pct": 12.1
+      }
+    },
     {
       "date_et": "2026-12-03",
       "weekday_kr": "목",

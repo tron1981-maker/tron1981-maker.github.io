@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>엔진별 수익 순위 차트 (Top 10) · Dongju QUNT Lab</title>
+  <link id="dj-qunt-favicon-ico" rel="icon" href="/favicon.ico" sizes="any" />
+  <link id="dj-qunt-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link id="dj-qunt-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=function(){if(window.__retryCharts)window.__retryCharts();};document.head.appendChild(s);"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --surface: #f7f8fa;
+      --border: #e3e7ef;
+      --border-strong: #cbd3e1;
+      --text: #0c1220;
+      --muted: #525d70;
+      --accent: #163d82;
+      --accent-soft: #eef3fb;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --pos-bd: #a7f3d0;
+      --neg: #be123c;
+      --neg-bg: #fff1f2;
+      --neg-bd: #fecdd3;
+      --text-heading: 1.0625rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+    }
+    html[data-bg="warm"] {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --surface: #f3efe8;
+      --border: #e6dfd4;
+      --border-strong: #d5cbbd;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #1d4078;
+      --accent-soft: #e9eef7;
+    }
+    html[data-bg="soft"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #e6ecf3;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0c1220;
+      --muted: #475569;
+      --accent: #163d82;
+      --accent-soft: #e0e9f7;
+    }
+    html[data-bg="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --surface: #131f35;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --pos: #34d399;
+      --pos-bg: rgba(16, 185, 129, 0.14);
+      --pos-bd: rgba(16, 185, 129, 0.32);
+      --neg: #fb7185;
+      --neg-bg: rgba(244, 63, 94, 0.14);
+      --neg-bd: rgba(244, 63, 94, 0.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 72px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .er-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+    }
+    .er-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .er-head > div:first-child { flex: 1 1 560px; min-width: 0; }
+    .er-head h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .er-head p {
+      margin: 6px 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .er-head-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Controls Bar */
+    .er-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 20px;
+    }
+    .er-ctrl-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .er-seg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .er-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .er-seg-btn:hover { color: var(--text); }
+    .er-seg-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08);
+    }
+    html[data-bg="dark"] .er-seg-btn.active { background: #60a5fa; color: #0b1120; }
+
+    /* Summary Hairline Strip */
+    .er-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .er-sum-cell {
+      padding: 13px 16px;
+      border-right: 1px solid var(--border);
+    }
+    .er-sum-cell:last-child { border-right: none; }
+    .er-sum-lbl { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+    .er-sum-val {
+      margin-top: 4px;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+    .er-sum-sub {
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Charts Grid */
+    .er-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .er-charts-grid.single { grid-template-columns: 1fr; }
+    .er-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .er-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .er-card-head h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .er-card-sub { font-size: var(--text-sm); color: var(--muted); }
+    .er-chart-box { position: relative; width: 100%; height: 380px; }
+    .er-chart-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      text-align: center;
+      padding: 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+    }
+
+    /* Ledger Table */
+    .er-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .er-sec-head h2 { margin: 0; font-size: var(--text-heading); font-weight: 800; color: var(--text); }
+    .er-sec-head p { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+    .er-table-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table.er-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    table.er-tbl th, table.er-tbl td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.er-tbl th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    table.er-tbl tbody tr:last-child td { border-bottom: none; }
+    table.er-tbl tbody tr:hover td { background: var(--surface); }
+    table.er-tbl th.num, table.er-tbl td.num { text-align: right; }
+    table.er-tbl td.idea-cell { white-space: normal; min-width: 220px; color: var(--muted); }
+    .er-rank { font-weight: 800; color: var(--muted); }
+    .er-rank.top3 { color: var(--accent); }
+    .er-strat { font-weight: 800; color: var(--text); }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .er-sess-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .er-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    @media (max-width: 960px) {
+      .er-charts-grid { grid-template-columns: 1fr; }
+      .er-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .er-sum-cell { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 640px) {
+      .er-wrap { padding: 20px 16px 0; }
+      .er-card { padding: 16px 14px; }
+      .er-summary { grid-template-columns: 1fr; }
+      .er-sum-cell { border-right: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  
+<link id="dj-qunt-font-preconnect1" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link id="dj-qunt-font-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style id="dj-qunt-unified-style">
+  :root {
+    --dj-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #ffffff; --panel: #ffffff; --card: #ffffff; --surface: #f7f8fa;
+    --border: #e3e7ef; --card-border: #eef2f6; --border-strong: #cbd3e1;
+    --background: #ffffff; --foreground: #0c1220; --text: #0c1220; --muted: #525d70; --muted-foreground: #525d70;
+    --primary: #163d82; --primary-foreground: #ffffff; --accent: #163d82;
+  }
+  html, body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0 0 72px !important;
+    font-family: var(--dj-font);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+  html[data-bg="warm"], html[data-bg="warm"] body { background-color: #faf8f5 !important; color: #1c1917 !important; --bg: #faf8f5; --background: #faf8f5; --panel: #ffffff; --card: #ffffff; --surface: #f3efe8; --border: #e6dfd4; --text: #1c1917; --foreground: #1c1917; --muted: #57534e; --muted-foreground: #57534e; --accent: #1d4078; --primary: #1d4078; }
+  html[data-bg="soft"], html[data-bg="soft"] body { background-color: #f1f5f9 !important; color: #0c1220 !important; --bg: #f1f5f9; --background: #f1f5f9; --panel: #ffffff; --card: #ffffff; --surface: #e6ecf3; --border: #cbd5e1; --text: #0c1220; --foreground: #0c1220; --muted: #475569; --muted-foreground: #475569; --accent: #163d82; --primary: #163d82; }
+  html[data-bg="dark"], html[data-bg="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; --bg: #0b1120; --background: #0b1120; --panel: #0f172a; --card: #0f172a; --surface: #131f35; --border: #1e293b; --card-border: #1e293b; --border-strong: #334155; --text: #f1f5f9; --foreground: #f1f5f9; --muted: #94a3b8; --muted-foreground: #94a3b8; --primary: #60a5fa; --accent: #60a5fa; }
+  html[data-bg="dark"] .kpi-card, html[data-bg="dark"] .chart-box, html[data-bg="dark"] .table-card, html[data-bg="dark"] .stat-card, html[data-bg="dark"] .gen-card, html[data-bg="dark"] .filter-bar, html[data-bg="dark"] .table-wrap, html[data-bg="dark"] .box, html[data-bg="dark"] .kpis .card, html[data-bg="dark"] .topbar, html[data-bg="dark"] article { background: #0f172a !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+  html[data-bg="dark"] h1, html[data-bg="dark"] h2, html[data-bg="dark"] h3, html[data-bg="dark"] .kpi-val, html[data-bg="dark"] .val, html[data-bg="dark"] table, html[data-bg="dark"] td { color: #f1f5f9 !important; border-color: #1e293b !important; }
+  html[data-bg="dark"] .lbl, html[data-bg="dark"] .sub, html[data-bg="dark"] .subtitle, html[data-bg="dark"] .kpi-label, html[data-bg="dark"] .kpi-sub { color: #94a3b8 !important; }
+  html[data-bg="dark"] th { background: #131f35 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+  html[data-bg="dark"] tr:hover td { background: #131f35 !important; }
+  html[data-bg="dark"] .autopsy-banner { background: #131f35 !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+
+  /* 하위 페이지 내부의 중복 배경색 스위처 바 숨김 */
+  .bg-pill-bar, .bg-switcher, .topbar .bg-bar, .header .bg-bar { display: none !important; }
+  .container, .page-inner, .wrap, .dw-wrap { font-family: var(--dj-font); }
+
+  /* Universal Subpage Body Harmonization (Swiss Institutional Quant) */
+  .container, body > .wrap, .page-inner { max-width: 1220px !important; margin: 0 auto !important; padding: 28px 24px 0 !important; font-family: var(--dj-font) !important; }
+  .header, .hdr { background: transparent !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 20px !important; margin-bottom: 24px !important; }
+  .header h1, .hdr h1 { font-size: clamp(1.5rem, 2.3vw, 2rem) !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.25 !important; color: var(--text) !important; }
+  .subtitle, .hdr .sub { color: var(--muted) !important; font-size: 0.875rem !important; }
+  .kpi-grid, .kpis { gap: 12px !important; margin-bottom: 24px !important; }
+  .kpi-card, .kpis .card { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: none !important; padding: 14px 16px !important; }
+  .kpi-val, .kpis .val, .mono { font-family: var(--dj-font) !important; font-variant-numeric: tabular-nums !important; }
+  .kpi-label, .kpis .lbl { color: var(--muted) !important; font-size: 0.75rem !important; font-weight: 600 !important; }
+  .chart-box, .table-card, .box { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; box-shadow: none !important; }
+  table { font-variant-numeric: tabular-nums; }
+  .badge-info { background: #eef3fb !important; color: #163d82 !important; border-color: rgba(22, 61, 130, 0.22) !important; }
+  html[data-bg="dark"] .badge-info { background: rgba(96, 165, 250, 0.14) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.3) !important; }
+  .pos { color: #047857 !important; }
+  .neg { color: #be123c !important; }
+  html[data-bg="dark"] .pos { color: #34d399 !important; }
+  html[data-bg="dark"] .neg { color: #fb7185 !important; }
+
+  #dj-qunt-unified-header {
+    position: sticky; top: 0; z-index: 9995;
+    background: var(--bg); color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--border);
+    font-family: var(--dj-font);
+    line-height: 1.4;
+  }
+  #dj-qunt-unified-header * { box-sizing: border-box; }
+  #dj-qunt-unified-header .dj-u-row1 {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  #dj-qunt-unified-header .dj-u-brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-dot {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--text); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav {
+    display: flex; align-items: stretch; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d1-btn {
+    border: none; background: transparent; font-family: inherit;
+    font-size: 0.875rem; font-weight: 700; color: var(--muted);
+    padding: 16px 14px; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d1-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d1-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #dj-qunt-unified-header .dj-u-crypto-link {
+    display: inline-flex; align-items: center; text-decoration: none;
+    font-size: 0.8125rem; font-weight: 700; color: #0d5c4d; background: #e9f5f2;
+    border: 1px solid #b5ded4; padding: 6px 11px; border-radius: 7px;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #0d5c4d; color: #ffffff; border-color: #0d5c4d; }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link { color: #34d399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #34d399; color: #0b1120; border-color: #34d399; }
+
+  #dj-qunt-unified-header .dj-u-bgbar {
+    display: inline-flex; align-items: center; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); padding: 2px; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn {
+    border: none; background: transparent; color: var(--muted); font-family: inherit;
+    font-size: 0.8125rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-bgbtn.active {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08);
+  }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-bgbtn.active { background: #60a5fa; color: #0b1120; }
+
+  #dj-qunt-unified-header .dj-u-row2 {
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row2-in {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-row2-in::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d2-group {
+    display: none; align-items: center; gap: 4px;
+  }
+  #dj-qunt-unified-header .dj-u-d2-group.active {
+    display: flex;
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 10px 12px; white-space: nowrap; display: inline-flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d2-btn.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+
+  #dj-qunt-unified-header .dj-u-row3 {
+    background: var(--bg); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row3-in {
+    max-width: 1220px; margin: 0 auto; padding: 7px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; font-size: 0.8125rem;
+  }
+  #dj-qunt-unified-header .dj-bc-trail {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted);
+  }
+  #dj-qunt-unified-header .dj-bc-trail a {
+    text-decoration: none; color: var(--muted); font-weight: 500;
+  }
+  #dj-qunt-unified-header .dj-bc-trail a:hover { color: var(--accent); text-decoration: underline; }
+  #dj-qunt-unified-header .dj-bc-cur { color: var(--text); font-weight: 700; }
+  #dj-qunt-unified-header .dj-u-row3-right {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  }
+
+  #dj-qunt-unified-header .dj-sib-group {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+  }
+  #dj-qunt-unified-header .dj-sib-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  #dj-qunt-unified-header .dj-sib-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-sib-btn.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-sib-btn.active { background: #60a5fa; color: #0b1120; }
+
+  @media (max-width: 1040px) {
+    #dj-qunt-unified-header .dj-u-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { order: 3; width: 100%; border-top: 1px solid var(--border); }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 11px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 18px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 18px; }
+  }
+  @media (max-width: 780px) {
+    #dj-qunt-unified-header { position: static; }
+    #dj-qunt-unified-header .dj-u-row1 { padding: 10px 16px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { flex-wrap: wrap; overflow-x: visible; padding-top: 4px; }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 16px; }
+    #dj-qunt-unified-header .dj-u-d2-group.active { flex-wrap: wrap; }
+    #dj-qunt-unified-header .dj-u-d2-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 16px; }
+    .container, body > .wrap, .page-inner { padding: 20px 16px 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  @media print { #dj-qunt-unified-header { display: none !important; } }
+</style>
+<header id="dj-qunt-unified-header" data-has-home-nav="1" data-has-bg-switcher="1" data-active-d1="perf" data-active-menu="engine-rank-chart" data-page-title="엔진 순위 차트" data-parent-title="" data-parent-url="">
+  <div class="dj-u-row1">
+    <a class="dj-u-brand" href="https://tron1981-maker.github.io/dj-qunt/">
+      <span class="dj-u-dot">DJ</span>
+      <span>Dongju QUNT Lab</span>
+    </a>
+    <nav class="dj-u-d1-nav" aria-label="1뎁스 대분류">
+      <button type="button" class="dj-u-d1-btn " data-d1="danta" onclick="window.__switchDepth1('danta', this)">실전 단타</button><button type="button" class="dj-u-d1-btn active" data-d1="perf" onclick="window.__switchDepth1('perf', this)">테이프 · 엔진 성적</button><button type="button" class="dj-u-d1-btn " data-d1="chief" onclick="window.__switchDepth1('chief', this)">군단장 리그</button><button type="button" class="dj-u-d1-btn " data-d1="research" onclick="window.__switchDepth1('research', this)">알고리즘 · 리포트</button>
+    </nav>
+    <a class="dj-u-crypto-link" href="/crypto/">암호화폐 영역 ↗</a>
+    <div class="dj-u-bgbar" role="group" aria-label="배경색 변경">
+      <button type="button" class="dj-u-bgbtn active" onclick="window.__setDocBg('white', this)">화이트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('warm', this)">웜톤</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('soft', this)">소프트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('dark', this)">다크</button>
+    </div>
+  </div>
+  <div class="dj-u-row2">
+    <div class="dj-u-row2-in" aria-label="연구·랭킹 중분류">
+      <nav class="dj-u-d2-group" data-d1="danta" aria-label="실전 단타"><a class="dj-u-d2-btn " data-menu="danta-daily" href="https://tron1981-maker.github.io/danta-daily/">일별 단타 내역</a><a class="dj-u-d2-btn " data-menu="danta-engine-daily" href="https://tron1981-maker.github.io/engine-daily/?source=danta">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="danta-auto" href="https://tron1981-maker.github.io/danta-auto/">자동 매매</a><a class="dj-u-d2-btn " data-menu="danta-manual" href="https://tron1981-maker.github.io/danta-manual/">수동 매매</a><a class="dj-u-d2-btn " data-menu="danta-compare" href="https://tron1981-maker.github.io/danta-compare/">자동 vs 수동 비교</a><a class="dj-u-d2-btn " data-menu="danta-charts" href="https://tron1981-maker.github.io/danta-charts/">단타 수익 그래프</a></nav><nav class="dj-u-d2-group active" data-d1="perf" aria-label="테이프 · 엔진 성적"><a class="dj-u-d2-btn " data-menu="tape-replay" href="https://tron1981-maker.github.io/tape-replay/">테이프 종목분석</a><a class="dj-u-d2-btn " data-menu="engine-daily" href="https://tron1981-maker.github.io/engine-daily/">엔진별 일일 수익률</a><a class="dj-u-d2-btn active" data-menu="engine-rank-chart" href="https://tron1981-maker.github.io/engine-rank-chart/">엔진 순위 차트</a><a class="dj-u-d2-btn " data-menu="retired-engines" href="https://tron1981-maker.github.io/retired-engines/">폐기 · 휴면 보관소</a><a class="dj-u-d2-btn " data-menu="ranking-period" href="https://tron1981-maker.github.io/dj-qunt/#ranking-period">기간별 수익률</a><a class="dj-u-d2-btn " data-menu="ranking-pre" href="https://tron1981-maker.github.io/dj-qunt/#ranking-pre">프리장 랭킹</a><a class="dj-u-d2-btn " data-menu="ranking-reg" href="https://tron1981-maker.github.io/dj-qunt/#ranking-reg">본장 랭킹</a></nav><nav class="dj-u-d2-group" data-d1="chief" aria-label="군단장 리그"><a class="dj-u-d2-btn " data-menu="chief-league" href="https://tron1981-maker.github.io/chief-league/">군단장 수익률 · 1년 관찰</a><a class="dj-u-d2-btn " data-menu="chief-commands" href="https://tron1981-maker.github.io/chief-commands/">일일 작전 · 티커 지휘소</a><a class="dj-u-d2-btn " data-menu="chief-rosters" href="https://tron1981-maker.github.io/chief-rosters/">5인 진용 · 인물 도감</a></nav><nav class="dj-u-d2-group" data-d1="research" aria-label="알고리즘 · 리포트"><a class="dj-u-d2-btn " data-menu="algo" href="https://tron1981-maker.github.io/dj-qunt/#algo">버전별 알고리즘</a><a class="dj-u-d2-btn " data-menu="reports" href="https://tron1981-maker.github.io/dj-qunt/#reports">인터랙티브 리포트</a></nav>
+    </div>
+  </div>
+  <div class="dj-u-row3">
+    <div class="dj-u-row3-in">
+      <div class="dj-bc-trail"><a href="https://tron1981-maker.github.io/dj-qunt/">Dongju QUNT Lab 홈</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/engine-rank-chart/" id="djBcDepth1">테이프 · 엔진 성적</a><span class="dj-sep">›</span><span class="dj-bc-cur">엔진 순위 차트</span></div>
+      <div class="dj-u-row3-right">
+        <div class="dj-sib-group"><a class="dj-sib-btn" href="/engine-daily/">엔진별 일일 수익률 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<script id="dj-qunt-unified-script">
+  window.__switchDepth1 = function(d1) {
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d1-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-d1') === d1);
+    });
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-group').forEach(g => {
+      g.classList.toggle('active', g.getAttribute('data-d1') === d1);
+    });
+  };
+  (function() {
+    try {
+      var hdr = document.getElementById('dj-qunt-unified-header');
+      if (hdr && hdr.getAttribute('data-active-menu') === 'engine-daily') {
+        var sp = new URLSearchParams(location.search || '');
+        if (sp.get('source') === 'danta') {
+          window.__switchDepth1('danta');
+          document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-btn').forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('data-menu') === 'danta-engine-daily');
+          });
+          var bc1 = document.getElementById('djBcDepth1');
+          if (bc1) { bc1.textContent = '실전 단타'; bc1.href = '/danta-daily/'; }
+        }
+      }
+    } catch (e) {}
+  })();
+  window.__setDocBg = function(mode, btn) {
+    if (mode === 'white') {
+      document.documentElement.removeAttribute('data-bg');
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.setAttribute('data-bg', mode);
+      document.documentElement.classList.toggle('light', mode !== 'dark');
+    }
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-bgbtn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const shell = document.getElementById('appShell');
+    if (shell) shell.setAttribute('data-bg', mode);
+    if (typeof window.setBgMode === 'function') {
+      try { window.setBgMode(mode, null); } catch (e) {}
+    }
+    if (window.Plotly) {
+      const isDark = mode === 'dark';
+      const paper = isDark ? '#0f172a' : '#ffffff';
+      const plot = isDark ? '#0b1120' : '#ffffff';
+      const fc = isDark ? '#f1f5f9' : '#0c1220';
+      document.querySelectorAll('.js-plotly-plot').forEach(gd => {
+        try { Plotly.relayout(gd, { paper_bgcolor: paper, plot_bgcolor: plot, 'font.color': fc }); } catch (e) {}
+      });
+    }
+    window.dispatchEvent(new Event('themechange'));
+  };
+  document.documentElement.classList.add('light');
+</script>
+
+  <main class="er-wrap">
+    <div class="er-head">
+      <div>
+        <h1>엔진별 수익 순위 차트 (Top 10)</h1>
+        <p>전체·프리장·본장 구간별로 상위 10개 엔진의 페이퍼 수익 금액($)과 수익률(%) 순위를 비교합니다.</p>
+      </div>
+      <div class="er-head-meta" id="erHeadMeta"></div>
+    </div>
+
+    <div class="er-controls">
+      <div class="er-ctrl-left">
+        <div class="er-seg" id="segSession" role="group" aria-label="세션 선택">
+          <button type="button" class="er-seg-btn active" data-val="all">전체</button>
+          <button type="button" class="er-seg-btn" data-val="premarket">프리장</button>
+          <button type="button" class="er-seg-btn" data-val="regular">본장</button>
+        </div>
+        <div class="er-seg" id="segPeriod" role="group" aria-label="기간 선택">
+          <button type="button" class="er-seg-btn active" data-val="total">누적 전체</button>
+          <button type="button" class="er-seg-btn" data-val="1y">1년</button>
+          <button type="button" class="er-seg-btn" data-val="1q">분기</button>
+          <button type="button" class="er-seg-btn" data-val="1m">월간</button>
+          <button type="button" class="er-seg-btn" data-val="1w">주간</button>
+          <button type="button" class="er-seg-btn" data-val="1d">일간</button>
+        </div>
+      </div>
+      <div class="er-seg" id="segMetricView" role="group" aria-label="지표 표시 방식">
+        <button type="button" class="er-seg-btn active" data-val="both">금액 · 수익률 함께</button>
+        <button type="button" class="er-seg-btn" data-val="pnl">페이퍼 수익 금액($)</button>
+        <button type="button" class="er-seg-btn" data-val="ret">수익률(%)</button>
+      </div>
+    </div>
+
+    <div class="er-summary" id="erSummaryStrip">
+      <div class="er-sum-cell">
+        <div class="er-sum-lbl">1위 엔진</div>
+        <div class="er-sum-val" id="sumTop1">-</div>
+        <div class="er-sum-sub" id="sumTop1Sub">-</div>
+      </div>
+      <div class="er-sum-cell">
+        <div class="er-sum-lbl">Top 10 평균 페이퍼 수익</div>
+        <div class="er-sum-val" id="sumAvgPnl">-</div>
+        <div class="er-sum-sub" id="sumAvgPnlSub">-</div>
+      </div>
+      <div class="er-sum-cell">
+        <div class="er-sum-lbl">Top 10 평균 수익률</div>
+        <div class="er-sum-val" id="sumAvgRet">-</div>
+        <div class="er-sum-sub" id="sumAvgRetSub">-</div>
+      </div>
+      <div class="er-sum-cell">
+        <div class="er-sum-lbl">표시 엔진 / 기준 투자금</div>
+        <div class="er-sum-val" id="sumCount">-</div>
+        <div class="er-sum-sub" id="sumCountSub">-</div>
+      </div>
+    </div>
+
+    <div class="er-charts-grid" id="erChartsGrid">
+      <section class="er-card" id="cardPnl">
+        <div class="er-card-head">
+          <h2>상위 Top 10 페이퍼 수익 금액 ($)</h2>
+          <span class="er-card-sub" id="subPnl">-</span>
+        </div>
+        <div class="er-chart-box" id="boxPnl"><canvas id="cTopPnl"></canvas></div>
+      </section>
+      <section class="er-card" id="cardRet">
+        <div class="er-card-head">
+          <h2>상위 Top 10 수익률 (%)</h2>
+          <span class="er-card-sub" id="subRet">-</span>
+        </div>
+        <div class="er-chart-box" id="boxRet"><canvas id="cTopRet"></canvas></div>
+      </section>
+    </div>
+
+    <section aria-label="상위 Top 10 상세 수치">
+      <div class="er-sec-head">
+        <h2>상위 Top 10 엔진 상세 비교표</h2>
+        <p id="erTableSub">수익 금액 및 수익률 상위 10개 엔진 기준 정량 수치</p>
+      </div>
+      <div class="er-table-box" id="erTableWrap"></div>
+    </section>
+
+    <footer>
+      본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+    </footer>
+  </main>
+
+  <script>
+    const RANK_DATA = {"updated_at": "2026-12-11T09:40:16", "base_capital_usd": 10000.0, "sessions": {"all": {"total": {"total_count": 24, "top10_by_pnl": [{"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 4052.74, "return_pct": 40.53, "win_rate_pct": 56.3, "profit_factor": 1.54, "mdd_pct": 9.71, "sharpe": 1.67, "trades_count": 119, "days_tested": 264}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 4024.25, "return_pct": 40.24, "win_rate_pct": 59.3, "profit_factor": 1.56, "mdd_pct": 10.1, "sharpe": 1.61, "trades_count": 91, "days_tested": 264}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 2073.81, "return_pct": 20.74, "win_rate_pct": 55.0, "profit_factor": 1.46, "mdd_pct": 8.77, "sharpe": 1.07, "trades_count": 60, "days_tested": 264}, {"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 1152.72, "return_pct": 11.53, "win_rate_pct": 46.9, "profit_factor": 1.51, "mdd_pct": 8.72, "sharpe": 0.86, "trades_count": 32, "days_tested": 264}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": 1006.87, "return_pct": 10.07, "win_rate_pct": 51.5, "profit_factor": 1.14, "mdd_pct": 12.47, "sharpe": 0.75, "trades_count": 264, "days_tested": 264}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": 958.54, "return_pct": 9.59, "win_rate_pct": 51.5, "profit_factor": 1.14, "mdd_pct": 10.68, "sharpe": 0.76, "trades_count": 264, "days_tested": 264}, {"strategy": "macro_golden_cross", "persona_name": "이적", "persona_badge": "이적 · 당나라 무장·책사", "scenario_code": "GEN1_MACRO_GOLDEN_CROSS", "idea": "Gen 1 거시 골든크로스: SPY 50/200일 장기 추세 순응 엔진", "session_tag": "daily_eod", "pnl_usd": 897.45, "return_pct": 8.97, "win_rate_pct": 51.1, "profit_factor": 1.11, "mdd_pct": 11.46, "sharpe": 0.62, "trades_count": 264, "days_tested": 264}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": 897.29, "return_pct": 8.97, "win_rate_pct": 50.8, "profit_factor": 1.15, "mdd_pct": 8.81, "sharpe": 0.77, "trades_count": 264, "days_tested": 264}, {"strategy": "risk_parity_ensemble", "persona_name": "황희", "persona_badge": "황희 · 조선 문인", "scenario_code": "GEN2_RISK_PARITY", "idea": "Gen 2 리스크 패리티: SPY/QQQ 60일 변동성 역가중 코어-새틀라이트", "session_tag": "daily_eod", "pnl_usd": 878.04, "return_pct": 8.78, "win_rate_pct": 51.9, "profit_factor": 1.12, "mdd_pct": 11.6, "sharpe": 0.65, "trades_count": 264, "days_tested": 264}], "top10_by_return": [{"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 4052.74, "return_pct": 40.53, "win_rate_pct": 56.3, "profit_factor": 1.54, "mdd_pct": 9.71, "sharpe": 1.67, "trades_count": 119, "days_tested": 264}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 4024.25, "return_pct": 40.24, "win_rate_pct": 59.3, "profit_factor": 1.56, "mdd_pct": 10.1, "sharpe": 1.61, "trades_count": 91, "days_tested": 264}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 2073.81, "return_pct": 20.74, "win_rate_pct": 55.0, "profit_factor": 1.46, "mdd_pct": 8.77, "sharpe": 1.07, "trades_count": 60, "days_tested": 264}, {"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 1152.72, "return_pct": 11.53, "win_rate_pct": 46.9, "profit_factor": 1.51, "mdd_pct": 8.72, "sharpe": 0.86, "trades_count": 32, "days_tested": 264}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": 1006.87, "return_pct": 10.07, "win_rate_pct": 51.5, "profit_factor": 1.14, "mdd_pct": 12.47, "sharpe": 0.75, "trades_count": 264, "days_tested": 264}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": 958.54, "return_pct": 9.59, "win_rate_pct": 51.5, "profit_factor": 1.14, "mdd_pct": 10.68, "sharpe": 0.76, "trades_count": 264, "days_tested": 264}, {"strategy": "macro_golden_cross", "persona_name": "이적", "persona_badge": "이적 · 당나라 무장·책사", "scenario_code": "GEN1_MACRO_GOLDEN_CROSS", "idea": "Gen 1 거시 골든크로스: SPY 50/200일 장기 추세 순응 엔진", "session_tag": "daily_eod", "pnl_usd": 897.45, "return_pct": 8.97, "win_rate_pct": 51.1, "profit_factor": 1.11, "mdd_pct": 11.46, "sharpe": 0.62, "trades_count": 264, "days_tested": 264}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": 897.29, "return_pct": 8.97, "win_rate_pct": 50.8, "profit_factor": 1.15, "mdd_pct": 8.81, "sharpe": 0.77, "trades_count": 264, "days_tested": 264}, {"strategy": "risk_parity_ensemble", "persona_name": "황희", "persona_badge": "황희 · 조선 문인", "scenario_code": "GEN2_RISK_PARITY", "idea": "Gen 2 리스크 패리티: SPY/QQQ 60일 변동성 역가중 코어-새틀라이트", "session_tag": "daily_eod", "pnl_usd": 878.04, "return_pct": 8.78, "win_rate_pct": 51.9, "profit_factor": 1.12, "mdd_pct": 11.6, "sharpe": 0.65, "trades_count": 264, "days_tested": 264}]}, "1y": {"total_count": 24, "top10_by_pnl": [{"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 3900.41, "return_pct": 39.0, "win_rate_pct": 56.5, "profit_factor": 1.53, "mdd_pct": 9.71, "sharpe": 1.66, "trades_count": 115, "days_tested": 252}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 3864.8, "return_pct": 38.65, "win_rate_pct": 59.8, "profit_factor": 1.56, "mdd_pct": 10.1, "sharpe": 1.61, "trades_count": 87, "days_tested": 252}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 1957.96, "return_pct": 19.58, "win_rate_pct": 55.4, "profit_factor": 1.45, "mdd_pct": 8.77, "sharpe": 1.05, "trades_count": 56, "days_tested": 252}, {"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 1152.72, "return_pct": 11.53, "win_rate_pct": 46.9, "profit_factor": 1.51, "mdd_pct": 8.72, "sharpe": 0.88, "trades_count": 32, "days_tested": 252}, {"strategy": "connors_rsi2", "persona_name": "정약용", "persona_badge": "정약용 · 조선 문인", "scenario_code": "GEN2_CONNORS_RSI2", "idea": "Gen 2 코너스 RSI(2): 200SMA 상승추세 내 극단 과매도 평균회귀", "session_tag": "daily_eod", "pnl_usd": 568.57, "return_pct": 5.69, "win_rate_pct": 64.1, "profit_factor": 1.45, "mdd_pct": 3.89, "sharpe": 0.98, "trades_count": 39, "days_tested": 252}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": 504.5, "return_pct": 5.04, "win_rate_pct": 50.4, "profit_factor": 1.08, "mdd_pct": 12.47, "sharpe": 0.43, "trades_count": 252, "days_tested": 252}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": 479.78, "return_pct": 4.8, "win_rate_pct": 50.4, "profit_factor": 1.08, "mdd_pct": 10.68, "sharpe": 0.43, "trades_count": 252, "days_tested": 252}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": 479.75, "return_pct": 4.8, "win_rate_pct": 49.6, "profit_factor": 1.09, "mdd_pct": 8.81, "sharpe": 0.46, "trades_count": 252, "days_tested": 252}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": 423.17, "return_pct": 4.23, "win_rate_pct": 56.4, "profit_factor": 1.07, "mdd_pct": 8.5, "sharpe": 0.37, "trades_count": 252, "days_tested": 252}], "top10_by_return": [{"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 3900.41, "return_pct": 39.0, "win_rate_pct": 56.5, "profit_factor": 1.53, "mdd_pct": 9.71, "sharpe": 1.66, "trades_count": 115, "days_tested": 252}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 3864.8, "return_pct": 38.65, "win_rate_pct": 59.8, "profit_factor": 1.56, "mdd_pct": 10.1, "sharpe": 1.61, "trades_count": 87, "days_tested": 252}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 1957.96, "return_pct": 19.58, "win_rate_pct": 55.4, "profit_factor": 1.45, "mdd_pct": 8.77, "sharpe": 1.05, "trades_count": 56, "days_tested": 252}, {"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 1152.72, "return_pct": 11.53, "win_rate_pct": 46.9, "profit_factor": 1.51, "mdd_pct": 8.72, "sharpe": 0.88, "trades_count": 32, "days_tested": 252}, {"strategy": "connors_rsi2", "persona_name": "정약용", "persona_badge": "정약용 · 조선 문인", "scenario_code": "GEN2_CONNORS_RSI2", "idea": "Gen 2 코너스 RSI(2): 200SMA 상승추세 내 극단 과매도 평균회귀", "session_tag": "daily_eod", "pnl_usd": 568.57, "return_pct": 5.69, "win_rate_pct": 64.1, "profit_factor": 1.45, "mdd_pct": 3.89, "sharpe": 0.98, "trades_count": 39, "days_tested": 252}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": 504.5, "return_pct": 5.04, "win_rate_pct": 50.4, "profit_factor": 1.08, "mdd_pct": 12.47, "sharpe": 0.43, "trades_count": 252, "days_tested": 252}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": 479.78, "return_pct": 4.8, "win_rate_pct": 50.4, "profit_factor": 1.08, "mdd_pct": 10.68, "sharpe": 0.43, "trades_count": 252, "days_tested": 252}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": 479.75, "return_pct": 4.8, "win_rate_pct": 49.6, "profit_factor": 1.09, "mdd_pct": 8.81, "sharpe": 0.46, "trades_count": 252, "days_tested": 252}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": 423.17, "return_pct": 4.23, "win_rate_pct": 56.4, "profit_factor": 1.07, "mdd_pct": 8.5, "sharpe": 0.37, "trades_count": 252, "days_tested": 252}]}, "1q": {"total_count": 24, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 136.56, "return_pct": 1.37, "win_rate_pct": 57.1, "profit_factor": 1.4, "mdd_pct": 2.12, "sharpe": 0.69, "trades_count": 7, "days_tested": 60}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 97.04, "return_pct": 0.97, "win_rate_pct": 57.1, "profit_factor": 1.31, "mdd_pct": 2.01, "sharpe": 0.56, "trades_count": 7, "days_tested": 60}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": -114.47, "return_pct": -1.14, "win_rate_pct": 44.4, "profit_factor": 0.9, "mdd_pct": 4.93, "sharpe": -0.38, "trades_count": 18, "days_tested": 60}, {"strategy": "connors_rsi2", "persona_name": "정약용", "persona_badge": "정약용 · 조선 문인", "scenario_code": "GEN2_CONNORS_RSI2", "idea": "Gen 2 코너스 RSI(2): 200SMA 상승추세 내 극단 과매도 평균회귀", "session_tag": "daily_eod", "pnl_usd": -249.28, "return_pct": -2.49, "win_rate_pct": 50.0, "profit_factor": 0.54, "mdd_pct": 3.55, "sharpe": -1.6, "trades_count": 10, "days_tested": 60}, {"strategy": "spy_sma20", "persona_name": "우륵", "persona_badge": "우륵 · 가야국 (대가야) 문인·악성", "scenario_code": "GEN1_SPY_SMA20", "idea": "Gen 1 기준선: SPY 20일 이동평균 버퍼 추세 방어", "session_tag": "daily_eod", "pnl_usd": -319.68, "return_pct": -3.2, "win_rate_pct": 35.0, "profit_factor": 0.53, "mdd_pct": 3.8, "sharpe": -2.26, "trades_count": 20, "days_tested": 60}, {"strategy": "spy_dual_sma", "persona_name": "완안종필", "persona_badge": "완안종필 · 여진 · 금나라 무장", "scenario_code": "GEN1_SPY_DUAL_SMA", "idea": "Gen 1 이중 이동평균: SPY 장·단기 이평선 교차 추세 돌파", "session_tag": "daily_eod", "pnl_usd": -319.68, "return_pct": -3.2, "win_rate_pct": 35.0, "profit_factor": 0.53, "mdd_pct": 3.8, "sharpe": -2.26, "trades_count": 20, "days_tested": 60}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -384.58, "return_pct": -3.85, "win_rate_pct": 51.7, "profit_factor": 0.8, "mdd_pct": 7.71, "sharpe": -1.24, "trades_count": 60, "days_tested": 60}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_71", "persona_name": "척준경", "persona_badge": "척준경 · 고려 무장", "scenario_code": "GEN6_CORE_SOXL_SOXS", "idea": "Gen 6 장기 코어: Close>=SMA50 변동성 타게팅 + 과열 방어축소 + SOXS 헷지", "session_tag": "daily_eod", "pnl_usd": 136.56, "return_pct": 1.37, "win_rate_pct": 57.1, "profit_factor": 1.4, "mdd_pct": 2.12, "sharpe": 0.69, "trades_count": 7, "days_tested": 60}, {"strategy": "v_68", "persona_name": "강감찬", "persona_badge": "강감찬 · 고려 문인·명장", "scenario_code": "GEN6_SWING_SOXL_SOXS", "idea": "Gen 6 중기 스윙: 10일·20일 모멘텀 + 5일 쇼크게이트 다단 스윙", "session_tag": "daily_eod", "pnl_usd": 97.04, "return_pct": 0.97, "win_rate_pct": 57.1, "profit_factor": 1.31, "mdd_pct": 2.01, "sharpe": 0.56, "trades_count": 7, "days_tested": 60}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": -114.47, "return_pct": -1.14, "win_rate_pct": 44.4, "profit_factor": 0.9, "mdd_pct": 4.93, "sharpe": -0.38, "trades_count": 18, "days_tested": 60}, {"strategy": "connors_rsi2", "persona_name": "정약용", "persona_badge": "정약용 · 조선 문인", "scenario_code": "GEN2_CONNORS_RSI2", "idea": "Gen 2 코너스 RSI(2): 200SMA 상승추세 내 극단 과매도 평균회귀", "session_tag": "daily_eod", "pnl_usd": -249.28, "return_pct": -2.49, "win_rate_pct": 50.0, "profit_factor": 0.54, "mdd_pct": 3.55, "sharpe": -1.6, "trades_count": 10, "days_tested": 60}, {"strategy": "spy_sma20", "persona_name": "우륵", "persona_badge": "우륵 · 가야국 (대가야) 문인·악성", "scenario_code": "GEN1_SPY_SMA20", "idea": "Gen 1 기준선: SPY 20일 이동평균 버퍼 추세 방어", "session_tag": "daily_eod", "pnl_usd": -319.68, "return_pct": -3.2, "win_rate_pct": 35.0, "profit_factor": 0.53, "mdd_pct": 3.8, "sharpe": -2.26, "trades_count": 20, "days_tested": 60}, {"strategy": "spy_dual_sma", "persona_name": "완안종필", "persona_badge": "완안종필 · 여진 · 금나라 무장", "scenario_code": "GEN1_SPY_DUAL_SMA", "idea": "Gen 1 이중 이동평균: SPY 장·단기 이평선 교차 추세 돌파", "session_tag": "daily_eod", "pnl_usd": -319.68, "return_pct": -3.2, "win_rate_pct": 35.0, "profit_factor": 0.53, "mdd_pct": 3.8, "sharpe": -2.26, "trades_count": 20, "days_tested": 60}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -384.58, "return_pct": -3.85, "win_rate_pct": 51.7, "profit_factor": 0.8, "mdd_pct": 7.71, "sharpe": -1.24, "trades_count": 60, "days_tested": 60}]}, "1m": {"total_count": 22, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 42.72, "return_pct": 0.43, "win_rate_pct": 60.0, "profit_factor": 1.1, "mdd_pct": 6.09, "sharpe": 0.34, "trades_count": 5, "days_tested": 20}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 21.89, "return_pct": 0.22, "win_rate_pct": 60.0, "profit_factor": 1.1, "mdd_pct": 2.46, "sharpe": 0.34, "trades_count": 5, "days_tested": 20}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "spy_sma20", "persona_name": "우륵", "persona_badge": "우륵 · 가야국 (대가야) 문인·악성", "scenario_code": "GEN1_SPY_SMA20", "idea": "Gen 1 기준선: SPY 20일 이동평균 버퍼 추세 방어", "session_tag": "daily_eod", "pnl_usd": -170.01, "return_pct": -1.7, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.7, "sharpe": -3.78, "trades_count": 1, "days_tested": 20}, {"strategy": "spy_dual_sma", "persona_name": "완안종필", "persona_badge": "완안종필 · 여진 · 금나라 무장", "scenario_code": "GEN1_SPY_DUAL_SMA", "idea": "Gen 1 이중 이동평균: SPY 장·단기 이평선 교차 추세 돌파", "session_tag": "daily_eod", "pnl_usd": -170.01, "return_pct": -1.7, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.7, "sharpe": -3.78, "trades_count": 1, "days_tested": 20}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -280.17, "return_pct": -2.8, "win_rate_pct": 35.0, "profit_factor": 0.4, "mdd_pct": 3.29, "sharpe": -5.22, "trades_count": 20, "days_tested": 20}, {"strategy": "overnight_drift", "persona_name": "신숙주", "persona_badge": "신숙주 · 조선 문인", "scenario_code": "GEN2_OVERNIGHT_DRIFT", "idea": "Gen 2 오버나잇 드리프트: 듀얼 모멘텀 주도주 야간/추세 프리미엄", "session_tag": "daily_eod", "pnl_usd": -280.88, "return_pct": -2.81, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.81, "sharpe": -5.16, "trades_count": 3, "days_tested": 20}, {"strategy": "dual_momentum", "persona_name": "김종서", "persona_badge": "김종서 · 조선 무장", "scenario_code": "GEN2_DUAL_MOMENTUM", "idea": "Gen 2 듀얼 모멘텀: SPY/QQQ 상대강도 + 200SMA 추세 필터", "session_tag": "daily_eod", "pnl_usd": -280.88, "return_pct": -2.81, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.81, "sharpe": -5.16, "trades_count": 3, "days_tested": 20}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 42.72, "return_pct": 0.43, "win_rate_pct": 60.0, "profit_factor": 1.1, "mdd_pct": 6.09, "sharpe": 0.34, "trades_count": 5, "days_tested": 20}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 21.89, "return_pct": 0.22, "win_rate_pct": 60.0, "profit_factor": 1.1, "mdd_pct": 2.46, "sharpe": 0.34, "trades_count": 5, "days_tested": 20}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "spy_sma20", "persona_name": "우륵", "persona_badge": "우륵 · 가야국 (대가야) 문인·악성", "scenario_code": "GEN1_SPY_SMA20", "idea": "Gen 1 기준선: SPY 20일 이동평균 버퍼 추세 방어", "session_tag": "daily_eod", "pnl_usd": -170.01, "return_pct": -1.7, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.7, "sharpe": -3.78, "trades_count": 1, "days_tested": 20}, {"strategy": "spy_dual_sma", "persona_name": "완안종필", "persona_badge": "완안종필 · 여진 · 금나라 무장", "scenario_code": "GEN1_SPY_DUAL_SMA", "idea": "Gen 1 이중 이동평균: SPY 장·단기 이평선 교차 추세 돌파", "session_tag": "daily_eod", "pnl_usd": -170.01, "return_pct": -1.7, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.7, "sharpe": -3.78, "trades_count": 1, "days_tested": 20}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -280.17, "return_pct": -2.8, "win_rate_pct": 35.0, "profit_factor": 0.4, "mdd_pct": 3.29, "sharpe": -5.22, "trades_count": 20, "days_tested": 20}, {"strategy": "overnight_drift", "persona_name": "신숙주", "persona_badge": "신숙주 · 조선 문인", "scenario_code": "GEN2_OVERNIGHT_DRIFT", "idea": "Gen 2 오버나잇 드리프트: 듀얼 모멘텀 주도주 야간/추세 프리미엄", "session_tag": "daily_eod", "pnl_usd": -280.88, "return_pct": -2.81, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.81, "sharpe": -5.16, "trades_count": 3, "days_tested": 20}, {"strategy": "dual_momentum", "persona_name": "김종서", "persona_badge": "김종서 · 조선 무장", "scenario_code": "GEN2_DUAL_MOMENTUM", "idea": "Gen 2 듀얼 모멘텀: SPY/QQQ 상대강도 + 200SMA 추세 필터", "session_tag": "daily_eod", "pnl_usd": -280.88, "return_pct": -2.81, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.81, "sharpe": -5.16, "trades_count": 3, "days_tested": 20}]}, "1w": {"total_count": 19, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 734.65, "return_pct": 7.35, "win_rate_pct": 55.6, "profit_factor": 0.3, "mdd_pct": 7.62, "sharpe": 3.94, "trades_count": 9, "days_tested": 5}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 279.12, "return_pct": 2.79, "win_rate_pct": 100.0, "profit_factor": 64.46, "mdd_pct": 0.02, "sharpe": 6.96, "trades_count": 1, "days_tested": 5}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 111.68, "return_pct": 1.12, "win_rate_pct": 100.0, "profit_factor": 64.47, "mdd_pct": 0.01, "sharpe": 6.96, "trades_count": 1, "days_tested": 5}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -89.98, "return_pct": -0.9, "win_rate_pct": 40.0, "profit_factor": 0.14, "mdd_pct": 0.9, "sharpe": -11.05, "trades_count": 5, "days_tested": 5}, {"strategy": "master_ensemble", "persona_name": "이성계", "persona_badge": "이성계 · 여말선초 무장", "scenario_code": "GEN2_MASTER_ENSEMBLE", "idea": "Gen 2 마스터: 듀얼모멘텀(40)+코너스RSI2(40)+리스크패리티(20)", "session_tag": "daily_eod", "pnl_usd": -105.81, "return_pct": -1.06, "win_rate_pct": 40.0, "profit_factor": 0.14, "mdd_pct": 1.06, "sharpe": -11.05, "trades_count": 5, "days_tested": 5}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": -109.74, "return_pct": -1.1, "win_rate_pct": 40.0, "profit_factor": 0.15, "mdd_pct": 1.1, "sharpe": -10.93, "trades_count": 5, "days_tested": 5}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": -129.04, "return_pct": -1.29, "win_rate_pct": 40.0, "profit_factor": 0.15, "mdd_pct": 1.29, "sharpe": -10.93, "trades_count": 5, "days_tested": 5}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -130.46, "return_pct": -1.3, "win_rate_pct": 40.0, "profit_factor": 0.36, "mdd_pct": 1.3, "sharpe": -5.95, "trades_count": 5, "days_tested": 5}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 734.65, "return_pct": 7.35, "win_rate_pct": 55.6, "profit_factor": 0.3, "mdd_pct": 7.62, "sharpe": 3.94, "trades_count": 9, "days_tested": 5}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_61", "persona_name": "김시민", "persona_badge": "김시민 · 조선 무장", "scenario_code": "GEN6_SNAPBACK_SOXL_SOXS", "idea": "Gen 6 초단기: RSI(2) 패닉 스냅백 + 음봉거절 확인형 SOXS", "session_tag": "daily_eod", "pnl_usd": 279.12, "return_pct": 2.79, "win_rate_pct": 100.0, "profit_factor": 64.46, "mdd_pct": 0.02, "sharpe": 6.96, "trades_count": 1, "days_tested": 5}, {"strategy": "v_73", "persona_name": "이순신", "persona_badge": "이순신 · 조선 무장", "scenario_code": "GEN7_ALL_WEATHER_SOX", "idea": "Gen 7 통합 챔피언: 장기코어(v_71)+중기스윙(v_68)+초단기(v_61) 순노출 상계", "session_tag": "daily_eod", "pnl_usd": 111.68, "return_pct": 1.12, "win_rate_pct": 100.0, "profit_factor": 64.47, "mdd_pct": 0.01, "sharpe": 6.96, "trades_count": 1, "days_tested": 5}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -89.98, "return_pct": -0.9, "win_rate_pct": 40.0, "profit_factor": 0.14, "mdd_pct": 0.9, "sharpe": -11.05, "trades_count": 5, "days_tested": 5}, {"strategy": "master_ensemble", "persona_name": "이성계", "persona_badge": "이성계 · 여말선초 무장", "scenario_code": "GEN2_MASTER_ENSEMBLE", "idea": "Gen 2 마스터: 듀얼모멘텀(40)+코너스RSI2(40)+리스크패리티(20)", "session_tag": "daily_eod", "pnl_usd": -105.81, "return_pct": -1.06, "win_rate_pct": 40.0, "profit_factor": 0.14, "mdd_pct": 1.06, "sharpe": -11.05, "trades_count": 5, "days_tested": 5}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": -109.74, "return_pct": -1.1, "win_rate_pct": 40.0, "profit_factor": 0.15, "mdd_pct": 1.1, "sharpe": -10.93, "trades_count": 5, "days_tested": 5}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": -129.04, "return_pct": -1.29, "win_rate_pct": 40.0, "profit_factor": 0.15, "mdd_pct": 1.29, "sharpe": -10.93, "trades_count": 5, "days_tested": 5}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -130.46, "return_pct": -1.3, "win_rate_pct": 40.0, "profit_factor": 0.36, "mdd_pct": 1.3, "sharpe": -5.95, "trades_count": 5, "days_tested": 5}]}, "1d": {"total_count": 14, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 896.0, "return_pct": 8.96, "win_rate_pct": 100.0, "profit_factor": 99.0, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 239.0, "return_pct": 2.39, "win_rate_pct": 80.0, "profit_factor": 2.15, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 5, "days_tested": 1}, {"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -12.2, "return_pct": -0.12, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.12, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -51.78, "return_pct": -0.52, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.52, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "master_ensemble", "persona_name": "이성계", "persona_badge": "이성계 · 여말선초 무장", "scenario_code": "GEN2_MASTER_ENSEMBLE", "idea": "Gen 2 마스터: 듀얼모멘텀(40)+코너스RSI2(40)+리스크패리티(20)", "session_tag": "daily_eod", "pnl_usd": -60.92, "return_pct": -0.61, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.61, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": -62.34, "return_pct": -0.62, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.62, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": -73.35, "return_pct": -0.73, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.73, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -123.23, "return_pct": -1.23, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.23, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": -205.24, "return_pct": -2.05, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.05, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 896.0, "return_pct": 8.96, "win_rate_pct": 100.0, "profit_factor": 99.0, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 239.0, "return_pct": 2.39, "win_rate_pct": 80.0, "profit_factor": 2.15, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 5, "days_tested": 1}, {"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -12.2, "return_pct": -0.12, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.12, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "gold_master_ensemble", "persona_name": "유성룡", "persona_badge": "유성룡 · 조선 문인", "scenario_code": "GEN2_GOLD_MASTER", "idea": "Gen 2 골드 마스터: SPY/QQQ 앙상블(85%) + 골드 200SMA(15%)", "session_tag": "daily_eod", "pnl_usd": -51.78, "return_pct": -0.52, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.52, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "master_ensemble", "persona_name": "이성계", "persona_badge": "이성계 · 여말선초 무장", "scenario_code": "GEN2_MASTER_ENSEMBLE", "idea": "Gen 2 마스터: 듀얼모멘텀(40)+코너스RSI2(40)+리스크패리티(20)", "session_tag": "daily_eod", "pnl_usd": -60.92, "return_pct": -0.61, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.61, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "gold_leveraged_ensemble", "persona_name": "최영", "persona_badge": "최영 · 고려 무장", "scenario_code": "GEN2_GOLD_LEV_CHAMPS", "idea": "Gen 2 챔피언: 1.5x 레버리지 앙상블(85%) + 골드 200SMA 추세(15%)", "session_tag": "daily_eod", "pnl_usd": -62.34, "return_pct": -0.62, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.62, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "leveraged_ensemble", "persona_name": "설인귀", "persona_badge": "설인귀 · 당나라 무장", "scenario_code": "GEN2_LEVERAGED_ENSEMBLE", "idea": "Gen 2 레버리지 앙상블: SPY/QQQ/TQQQ 1.5x 추세 집중 북벌 포트폴리오", "session_tag": "daily_eod", "pnl_usd": -73.35, "return_pct": -0.73, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.73, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "rate_rotation_engine", "persona_name": "정도전", "persona_badge": "정도전 · 조선 문인", "scenario_code": "MACRO_RATE_ROTATION", "idea": "매크로 금리 4국면 순환매 (TLT/SPY/QQQ/SCHD/GLD/TQQQ/SGOV)", "session_tag": "daily_eod", "pnl_usd": -123.23, "return_pct": -1.23, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 1.23, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}, {"strategy": "ensemble_portfolio", "persona_name": "방현령", "persona_badge": "방현령 · 당나라 문인", "scenario_code": "GEN1_CORE_SATELLITE", "idea": "Gen 1 코어-새틀라이트: SPY 장기 추세 코어 + 단기 과매도 위성 결합", "session_tag": "daily_eod", "pnl_usd": -205.24, "return_pct": -2.05, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.05, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}]}}, "premarket": {"total": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}]}, "1y": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}]}, "1q": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}]}, "1m": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -625.29, "return_pct": -6.25, "win_rate_pct": 11.8, "profit_factor": 0.15, "mdd_pct": 6.25, "sharpe": -5.81, "trades_count": 34, "days_tested": 13}]}, "1w": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -591.96, "return_pct": -5.92, "win_rate_pct": 12.9, "profit_factor": 0.16, "mdd_pct": 5.92, "sharpe": -9.18, "trades_count": 31, "days_tested": 5}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -591.96, "return_pct": -5.92, "win_rate_pct": 12.9, "profit_factor": 0.16, "mdd_pct": 5.92, "sharpe": -9.18, "trades_count": 31, "days_tested": 5}]}, "1d": {"total_count": 1, "top10_by_pnl": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -12.2, "return_pct": -0.12, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.12, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}], "top10_by_return": [{"strategy": "pre_v1_gap_pullback", "persona_name": "관창", "persona_badge": "관창 · 삼국 (신라) 무장", "scenario_code": "PRE_GAP_PULLBACK", "idea": "프리장 갭 모멘텀 VWAP 눌림목", "session_tag": "premarket", "pnl_usd": -12.2, "return_pct": -0.12, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 0.12, "sharpe": 0.0, "trades_count": 1, "days_tested": 1}]}}, "regular": {"total": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}]}, "1y": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}]}, "1q": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}]}, "1m": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 1397.89, "return_pct": 13.98, "win_rate_pct": 50.0, "profit_factor": 0.48, "mdd_pct": 7.62, "sharpe": 3.51, "trades_count": 14, "days_tested": 13}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -1942.56, "return_pct": -19.43, "win_rate_pct": 46.6, "profit_factor": 0.57, "mdd_pct": 21.5, "sharpe": -6.6, "trades_count": 148, "days_tested": 15}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -2271.6, "return_pct": -22.72, "win_rate_pct": 42.1, "profit_factor": 0.55, "mdd_pct": 22.72, "sharpe": -16.77, "trades_count": 235, "days_tested": 13}]}, "1w": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 734.65, "return_pct": 7.35, "win_rate_pct": 55.6, "profit_factor": 0.3, "mdd_pct": 7.62, "sharpe": 3.94, "trades_count": 9, "days_tested": 5}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -585.68, "return_pct": -5.86, "win_rate_pct": 40.7, "profit_factor": 0.39, "mdd_pct": 5.86, "sharpe": -10.97, "trades_count": 27, "days_tested": 5}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -1210.13, "return_pct": -12.1, "win_rate_pct": 35.1, "profit_factor": 0.4, "mdd_pct": 12.1, "sharpe": -20.1, "trades_count": 77, "days_tested": 5}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 734.65, "return_pct": 7.35, "win_rate_pct": 55.6, "profit_factor": 0.3, "mdd_pct": 7.62, "sharpe": 3.94, "trades_count": 9, "days_tested": 5}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 379.96, "return_pct": 3.8, "win_rate_pct": 78.6, "profit_factor": 4.86, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 14, "days_tested": 2}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -585.68, "return_pct": -5.86, "win_rate_pct": 40.7, "profit_factor": 0.39, "mdd_pct": 5.86, "sharpe": -10.97, "trades_count": 27, "days_tested": 5}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -1210.13, "return_pct": -12.1, "win_rate_pct": 35.1, "profit_factor": 0.4, "mdd_pct": 12.1, "sharpe": -20.1, "trades_count": 77, "days_tested": 5}]}, "1d": {"total_count": 5, "top10_by_pnl": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 896.0, "return_pct": 8.96, "win_rate_pct": 100.0, "profit_factor": 99.0, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 239.0, "return_pct": 2.39, "win_rate_pct": 80.0, "profit_factor": 2.15, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 5, "days_tested": 1}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -294.0, "return_pct": -2.94, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.94, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -319.93, "return_pct": -3.2, "win_rate_pct": 33.3, "profit_factor": 0.26, "mdd_pct": 3.2, "sharpe": 0.0, "trades_count": 15, "days_tested": 1}], "top10_by_return": [{"strategy": "nasdaq_bear", "persona_name": "양만춘", "persona_badge": "양만춘 · 삼국 (고구려) 무장", "scenario_code": "NASDAQ_BEAR", "idea": "나스닥 하락장 인버스 ETF 단타", "session_tag": "regular", "pnl_usd": 896.0, "return_pct": 8.96, "win_rate_pct": 100.0, "profit_factor": 99.0, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_98", "persona_name": "이황", "persona_badge": "이황 · 조선 문인", "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM", "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙", "session_tag": "regular", "pnl_usd": 239.0, "return_pct": 2.39, "win_rate_pct": 80.0, "profit_factor": 2.15, "mdd_pct": 0.0, "sharpe": 0.0, "trades_count": 5, "days_tested": 1}, {"strategy": "v_104", "persona_name": "이억기", "persona_badge": "이억기 · 조선 무장", "scenario_code": "GEN11_KARPATHY_VOL_SURGE_VWAP_RECLAIM", "idea": "[Karpathy Gen11] 거래량 확인(RVOL>=1.05x) · 이평 확산 다중추세 VWAP 돌파 1일1회 스윙", "session_tag": "regular", "pnl_usd": -40.0, "return_pct": -0.4, "win_rate_pct": 66.7, "profit_factor": 0.74, "mdd_pct": 0.4, "sharpe": 0.0, "trades_count": 3, "days_tested": 1}, {"strategy": "v31", "persona_name": "계백", "persona_badge": "계백 · 삼국 (백제) 무장", "scenario_code": "V31_PULLBACK", "idea": "Cluster 2 오전장 상승추세 망치형 눌림목", "session_tag": "regular", "pnl_usd": -294.0, "return_pct": -2.94, "win_rate_pct": 0.0, "profit_factor": 0.0, "mdd_pct": 2.94, "sharpe": 0.0, "trades_count": 2, "days_tested": 1}, {"strategy": "v_50", "persona_name": "곽재우", "persona_badge": "곽재우 · 조선 의병장", "scenario_code": "V50_GEN5_CARBON_CHAMP", "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징", "session_tag": "regular", "pnl_usd": -319.93, "return_pct": -3.2, "win_rate_pct": 33.3, "profit_factor": 0.26, "mdd_pct": 3.2, "sharpe": 0.0, "trades_count": 15, "days_tested": 1}]}}}};
+    const SESS_LABELS = { all: '전체 (프리·본장·일봉)', premarket: '프리장', regular: '본장' };
+    const PER_LABELS = { total: '누적 전체', '1y': '1년', '1q': '분기', '1m': '월간', '1w': '주간', '1d': '일간' };
+    const TAG_LABELS = { premarket: '프리장', regular: '본장', daily_eod: '일봉' };
+
+    const state = { session: 'all', period: 'total', metricView: 'both' };
+    let pnlChart = null;
+    let retChart = null;
+
+    function _chartTheme() {
+      const dark = document.documentElement.getAttribute('data-bg') === 'dark';
+      return {
+        text: dark ? '#f1f5f9' : '#0c1220',
+        muted: dark ? '#94a3b8' : '#525d70',
+        grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(12,18,32,0.08)',
+        pos: dark ? '#34d399' : '#047857',
+        posBar: dark ? 'rgba(52,211,153,0.82)' : 'rgba(4,120,87,0.82)',
+        neg: dark ? '#fb7185' : '#be123c',
+        negBar: dark ? 'rgba(251,113,133,0.80)' : 'rgba(190,18,60,0.80)',
+      };
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function _toFiniteNum(v) {
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+      if (typeof v === 'string' && v.trim() !== '') {
+        const parsed = Number(v);
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+      return 0;
+    }
+
+    function fmtUsd(v) {
+      const n = _toFiniteNum(v);
+      const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+      return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPct(v) {
+      const n = _toFiniteNum(v);
+      const sign = n > 0 ? '+' : '';
+      return sign + n.toFixed(2) + '%';
+    }
+
+    function buildBarChart(canvasId, boxId, existing, rows, field, formatter, unitLabel) {
+      if (existing) existing.destroy();
+      const box = document.getElementById(boxId);
+      const canvas = document.getElementById(canvasId);
+      let emptyEl = box.querySelector('.er-chart-empty');
+
+      if (!rows.length) {
+        if (canvas) canvas.style.display = 'none';
+        if (!emptyEl) {
+          emptyEl = document.createElement('div');
+          emptyEl.className = 'er-chart-empty';
+          box.appendChild(emptyEl);
+        }
+        emptyEl.textContent = '선택한 세션·기간에 표시할 엔진 순위 데이터가 없습니다.';
+        emptyEl.style.display = 'flex';
+        box.style.height = '180px';
+        return null;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (canvas) canvas.style.display = 'block';
+      const h = Math.max(220, rows.length * 40 + 68);
+      box.style.height = h + 'px';
+
+      if (typeof Chart === 'undefined' || !canvas) return null;
+
+      const t = _chartTheme();
+      const boxW = box.clientWidth || 520;
+      const isNarrow = boxW < 440;
+      const maxNameLen = isNarrow ? 14 : 26;
+
+      const vals = rows.map(r => _toFiniteNum(r[field]));
+      const hasPos = vals.some(v => v >= 0);
+      const hasNeg = vals.some(v => v < 0);
+      const rawMin = Math.min(0, ...vals);
+      const rawMax = Math.max(0, ...vals);
+      const span = (rawMax - rawMin) || 1;
+
+      const yAxisEst = isNarrow ? 108 : 205;
+      const plotW = Math.max(120, boxW - 18 - yAxisEst);
+      const padPx = isNarrow ? 62 : 78;
+      const availBarPx = Math.max(40, plotW - (hasNeg ? padPx : 8) - (hasPos ? padPx : 8));
+      const unitsPerPx = span / availBarPx;
+      const xMin = (rawMin === 0 && rawMax === 0) ? -1 : (hasNeg ? rawMin - padPx * unitsPerPx : 0);
+      const xMax = (rawMin === 0 && rawMax === 0) ? 1 : (hasPos ? rawMax + padPx * unitsPerPx : 0);
+
+      const labels = rows.map((r, i) => {
+        const rawName = String(r.strategy || '');
+        const shortName = rawName.length > maxNameLen ? (rawName.slice(0, maxNameLen - 1) + '…') : rawName;
+        return `${i + 1}. ${shortName}`;
+      });
+
+      const valueLabelPlugin = {
+        id: 'barValueLabels',
+        descriptors: { _scriptable: false, _indexable: false },
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return;
+          const meta = chart.getDatasetMeta(0);
+          const rawVals = (chart.data.datasets[0] && chart.data.datasets[0].data) || [];
+          const theme = _chartTheme();
+          const gap = isNarrow ? 5 : 7;
+          ctx.save();
+          ctx.font = (isNarrow ? '700 11px ' : '700 12px ') + '"Pretendard Variable", Pretendard, sans-serif';
+          ctx.textBaseline = 'middle';
+          meta.data.forEach((bar, i) => {
+            const val = _toFiniteNum(rawVals[i]);
+            const txt = formatter ? formatter(val) : String(val);
+            const tw = ctx.measureText(txt).width;
+            ctx.fillStyle = val >= 0 ? theme.pos : theme.neg;
+            if (val >= 0) {
+              ctx.textAlign = 'left';
+              const x = Math.min(bar.x + gap, chartArea.right - tw - 2);
+              ctx.fillText(txt, Math.max(chartArea.left + 4, x), bar.y);
+            } else {
+              ctx.textAlign = 'right';
+              const x = Math.max(bar.x - gap, chartArea.left + tw + 4);
+              ctx.fillText(txt, Math.min(chartArea.right - 2, x), bar.y);
+            }
+          });
+          ctx.restore();
+        }
+      };
+
+      return new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: unitLabel,
+            data: vals,
+            backgroundColor: vals.map(v => v >= 0 ? t.posBar : t.negBar),
+            borderRadius: 5,
+            barPercentage: 0.68,
+            categoryPercentage: 0.82,
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: {
+            padding: {
+              left: 4,
+              right: 14,
+              top: 6,
+              bottom: 6,
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0].dataIndex;
+                  const r = rows[idx];
+                  return `${idx + 1}위 · ${r.strategy} (${TAG_LABELS[r.session_tag] || r.session_tag || '-'})`;
+                },
+                label: (item) => {
+                  const r = rows[item.dataIndex];
+                  return [
+                    `페이퍼 수익 금액: ${fmtUsd(r.pnl_usd)}`,
+                    `수익률: ${fmtPct(r.return_pct)}`,
+                    `승률 ${r.win_rate_pct.toFixed(1)}% · PF ${r.profit_factor.toFixed(2)} · MDD -${r.mdd_pct.toFixed(2)}% · ${r.trades_count}건`,
+                  ];
+                },
+                afterLabel: (item) => rows[item.dataIndex].idea || '',
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: xMin,
+              max: xMax,
+              ticks: {
+                color: t.muted,
+                maxTicksLimit: isNarrow ? 4 : 6,
+                callback: (v) => formatter(v),
+              },
+              grid: {
+                color: (ctx) => (ctx.tick && ctx.tick.value === 0)
+                  ? (document.documentElement.getAttribute('data-bg') === 'dark' ? 'rgba(241,245,249,0.32)' : 'rgba(12,18,32,0.22)')
+                  : t.grid,
+                lineWidth: (ctx) => (ctx.tick && ctx.tick.value === 0) ? 1.4 : 1,
+              },
+            },
+            y: {
+              ticks: {
+                color: t.text,
+                autoSkip: false,
+                font: { weight: '700', size: isNarrow ? 11 : 12 },
+              },
+              grid: { display: false },
+            }
+          }
+        },
+        plugins: [valueLabelPlugin],
+      });
+    }
+
+    function renderSummary(rows, totalCount) {
+      const cap = Number(RANK_DATA.base_capital_usd || 10000);
+      const top1El = document.getElementById('sumTop1');
+      const top1Sub = document.getElementById('sumTop1Sub');
+      const avgPnlEl = document.getElementById('sumAvgPnl');
+      const avgPnlSub = document.getElementById('sumAvgPnlSub');
+      const avgRetEl = document.getElementById('sumAvgRet');
+      const avgRetSub = document.getElementById('sumAvgRetSub');
+      const cntEl = document.getElementById('sumCount');
+      const cntSub = document.getElementById('sumCountSub');
+
+      if (!rows.length) {
+        top1El.textContent = '-';
+        top1Sub.textContent = '해당 구간 데이터 없음';
+        avgPnlEl.textContent = '-';
+        avgPnlSub.textContent = '-';
+        avgRetEl.textContent = '-';
+        avgRetSub.textContent = '-';
+        cntEl.textContent = '0 / 0';
+        cntSub.textContent = `기준 투자금 $${cap.toLocaleString('en-US')}`;
+        return;
+      }
+
+      const r1 = rows[0];
+      top1El.textContent = r1.strategy;
+      top1El.className = 'er-sum-val ' + (r1.pnl_usd >= 0 ? 'pos' : 'neg');
+      top1Sub.textContent = `${fmtUsd(r1.pnl_usd)} · ${fmtPct(r1.return_pct)}`;
+
+      const avgPnl = rows.reduce((a, r) => a + r.pnl_usd, 0) / rows.length;
+      const avgRet = rows.reduce((a, r) => a + r.return_pct, 0) / rows.length;
+      const posCount = rows.filter(r => r.pnl_usd > 0).length;
+
+      avgPnlEl.textContent = fmtUsd(avgPnl);
+      avgPnlEl.className = 'er-sum-val ' + (avgPnl >= 0 ? 'pos' : 'neg');
+      avgPnlSub.textContent = `플러스 ${posCount}/${rows.length}종`;
+
+      avgRetEl.textContent = fmtPct(avgRet);
+      avgRetEl.className = 'er-sum-val ' + (avgRet >= 0 ? 'pos' : 'neg');
+      avgRetSub.textContent = `${SESS_LABELS[state.session]} · ${PER_LABELS[state.period]}`;
+
+      cntEl.textContent = `Top ${rows.length} / ${totalCount}개`;
+      cntSub.textContent = `기준 투자금 $${cap.toLocaleString('en-US')}`;
+    }
+
+    function renderTable(rows) {
+      const wrap = document.getElementById('erTableWrap');
+      if (!rows.length) {
+        wrap.innerHTML = '<div class="er-empty">선택한 세션·기간에 집계된 엔진 순위 데이터가 없습니다.</div>';
+        return;
+      }
+      const bodyRows = rows.map((r, idx) => {
+        const rank = idx + 1;
+        const pCls = r.pnl_usd > 0 ? 'pos' : (r.pnl_usd < 0 ? 'neg' : '');
+        const rCls = r.return_pct > 0 ? 'pos' : (r.return_pct < 0 ? 'neg' : '');
+        return `
+          <tr>
+            <td><span class="er-rank ${rank <= 3 ? 'top3' : ''}">#${rank}</span></td>
+            <td><span class="er-strat">${esc(r.strategy)}</span>${r.persona_name ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(r.persona_badge || r.persona_name)}</div>` : ''}</td>
+            <td><span class="er-sess-chip">${esc(TAG_LABELS[r.session_tag] || r.session_tag || '-')}</span></td>
+            <td class="idea-cell">${esc(r.idea || r.scenario_code || '-')}</td>
+            <td class="num ${pCls}">${fmtUsd(r.pnl_usd)}</td>
+            <td class="num ${rCls}">${fmtPct(r.return_pct)}</td>
+            <td class="num">${r.win_rate_pct.toFixed(1)}%</td>
+            <td class="num">${r.profit_factor.toFixed(2)}</td>
+            <td class="num neg">-${r.mdd_pct.toFixed(2)}%</td>
+            <td class="num">${r.trades_count}건</td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="er-tbl">
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>엔진</th>
+              <th>세션</th>
+              <th>전략 설명</th>
+              <th class="num">페이퍼 수익 금액($)</th>
+              <th class="num">수익률(%)</th>
+              <th class="num">승률</th>
+              <th class="num">PF</th>
+              <th class="num">MDD</th>
+              <th class="num">거래수</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderAll() {
+      const cap = Number(RANK_DATA.base_capital_usd || 10000);
+      document.getElementById('erHeadMeta').textContent =
+        `기준 투자금 $${cap.toLocaleString('en-US')} · 업데이트: ${RANK_DATA.updated_at || '-'}`;
+
+      const bucket = ((RANK_DATA.sessions || {})[state.session] || {})[state.period] || {};
+      const topPnl = (bucket.top10_by_pnl || []).slice(0, 10);
+      const topRet = (bucket.top10_by_return || []).slice(0, 10);
+      const totalCount = Number(bucket.total_count || 0);
+
+      const grid = document.getElementById('erChartsGrid');
+      const cardPnl = document.getElementById('cardPnl');
+      const cardRet = document.getElementById('cardRet');
+      cardPnl.style.display = state.metricView === 'ret' ? 'none' : '';
+      cardRet.style.display = state.metricView === 'pnl' ? 'none' : '';
+      grid.classList.toggle('single', state.metricView !== 'both');
+
+      const scopeLabel = `${SESS_LABELS[state.session]} · ${PER_LABELS[state.period]} · 상위 ${topPnl.length}개`;
+      document.getElementById('subPnl').textContent = scopeLabel;
+      document.getElementById('subRet').textContent = `${SESS_LABELS[state.session]} · ${PER_LABELS[state.period]} · 상위 ${topRet.length}개`;
+      document.getElementById('erTableSub').textContent =
+        `${SESS_LABELS[state.session]} · ${PER_LABELS[state.period]} 기준 (전체 ${totalCount}개 중 Top ${topPnl.length})`;
+
+      const primaryRows = state.metricView === 'ret' ? topRet : topPnl;
+      renderSummary(primaryRows, totalCount);
+      renderTable(primaryRows);
+
+      if (state.metricView !== 'ret') {
+        pnlChart = buildBarChart('cTopPnl', 'boxPnl', pnlChart, topPnl, 'pnl_usd', fmtUsd, '페이퍼 수익 금액 ($)');
+      } else if (pnlChart) {
+        pnlChart.destroy();
+        pnlChart = null;
+      }
+      if (state.metricView !== 'pnl') {
+        retChart = buildBarChart('cTopRet', 'boxRet', retChart, topRet, 'return_pct', fmtPct, '수익률 (%)');
+      } else if (retChart) {
+        retChart.destroy();
+        retChart = null;
+      }
+    }
+
+    function wireSeg(id, key) {
+      const box = document.getElementById(id);
+      box.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-val]');
+        if (!btn) return;
+        state[key] = btn.getAttribute('data-val');
+        box.querySelectorAll('.er-seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+    }
+
+    wireSeg('segSession', 'session');
+    wireSeg('segPeriod', 'period');
+    wireSeg('segMetricView', 'metricView');
+    let _lastW = window.innerWidth;
+    let _rsTimer = null;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - _lastW) < 24) return;
+      _lastW = window.innerWidth;
+      clearTimeout(_rsTimer);
+      _rsTimer = setTimeout(renderAll, 120);
+    });
+    window.__retryCharts = renderAll;
+    window.addEventListener('themechange', renderAll);
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>일별 단타 수익 내역 · Dongju QUNT Lab 실전 단타</title>
+  <link id="dj-qunt-favicon-ico" rel="icon" href="/favicon.ico" sizes="any" />
+  <link id="dj-qunt-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link id="dj-qunt-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #ffffff; --card: #ffffff; --panel: #f7f8fa; --surface: #f7f8fa; --border: #e3e7ef; --border-strong: #cbd3e1;
+      --text: #0c1220; --muted: #525d70; --accent: #047857; --blue: #163d82;
+      --pos: #047857; --pos-bg: #ecfdf5; --pos-bd: #a7f3d0;
+      --neg: #be123c; --neg-bg: #fef2f2; --neg-bd: #fecaca;
+      --warn: #b45309; --warn-bg: #fffbeb; --warn-bd: #fde68a;
+    }
+    html[data-bg="warm"] { --bg: #faf8f5; --card: #ffffff; --panel: #f3efe8; --surface: #f3efe8; --border: #e6dfd4; --border-strong: #d4cab9; --text: #1c1917; --muted: #57534e; }
+    html[data-bg="soft"] { --bg: #f1f5f9; --card: #ffffff; --panel: #e6ecf3; --surface: #e6ecf3; --border: #cbd5e1; --border-strong: #94a3b8; }
+    html[data-bg="dark"] {
+      --bg: #0b1120; --card: #0f172a; --panel: #131f35; --surface: #131f35; --border: #1e293b; --border-strong: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #34d399; --blue: #60a5fa;
+      --pos: #34d399; --pos-bg: rgba(16,185,129,0.14); --pos-bd: rgba(16,185,129,0.35);
+      --neg: #fb7185; --neg-bg: rgba(244,63,94,0.14); --neg-bd: rgba(244,63,94,0.35);
+      --warn: #fbbf24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(245,158,11,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0 0 72px; background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.6;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .dw-wrap { max-width: 1220px; margin: 0 auto; padding: 32px 24px 0; }
+    .dw-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .dw-head > div:first-child { flex: 1 1 560px; min-width: 0; }
+    .dw-head h1 { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    .dw-head p { margin: 6px 0 0; font-size: 0.9375rem; color: var(--muted); }
+    .dw-meta { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .dw-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .dw-kpi {
+      background: transparent; border-right: 1px solid var(--border); padding: 16px 18px;
+    }
+    .dw-kpi:last-child { border-right: none; }
+    .dw-kpi-lbl { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+    .dw-kpi-val { font-size: 1.375rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .dw-kpi-sub { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos) !important; }
+    .neg { color: var(--neg) !important; }
+    .neu { color: var(--text) !important; }
+    .dw-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .dw-card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .dw-card h2 { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; }
+    .dw-card-sub { font-size: 0.8125rem; color: var(--muted); }
+    .dw-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .dw-badge.pass { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-bd); }
+    .dw-badge.wait { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .dw-badge.loss { background: var(--neg-bg); color: var(--neg); border-color: var(--neg-bd); }
+    .dw-badge.auto { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-bd); }
+    .dw-badge.manual { background: rgba(22,61,130,0.08); color: var(--blue); border-color: rgba(22,61,130,0.28); }
+    .dw-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 2px; margin-bottom: 16px;
+      padding: 3px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dw-tab {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8125rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+      text-decoration: none;
+    }
+    .dw-tab:hover { color: var(--text); }
+    .dw-tab.active { background: var(--card); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(12,18,32,0.08); }
+    html[data-bg="dark"] .dw-tab.active { background: var(--blue); color: #0b1120; }
+    .dw-table-wrap { overflow-x: auto; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); }
+    table.dw-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    table.dw-table th, table.dw-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+    }
+    table.dw-table th {
+      background: var(--surface); color: var(--muted); font-size: 0.8125rem; font-weight: 700;
+    }
+    table.dw-table tr:last-child td { border-bottom: none; }
+    table.dw-table tbody tr:hover td { background: var(--surface); }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .dw-link { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .dw-link:hover { text-decoration: underline; }
+    .dw-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 860px) {
+      .dw-wrap { padding: 24px 16px 0; }
+      .dw-grid-2 { grid-template-columns: 1fr; }
+      .dw-kpi { border-right: none; border-bottom: 1px solid var(--border); }
+      .dw-kpi:last-child { border-bottom: none; }
+    }
+    .dw-chart-box { position: relative; height: 290px; width: 100%; }
+    .dw-gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 14px; }
+    .dw-gate-item {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px;
+    }
+    .dw-gate-item.ok { border-color: var(--pos-bd); background: var(--pos-bg); }
+    .dw-gate-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 0.8125rem; }
+    .dw-gate-meta { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .dw-progress { height: 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
+    .dw-progress-bar { height: 100%; background: var(--accent); transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .dw-banner {
+      border: 1px solid var(--warn-bd); border-left: 3px solid var(--warn); background: var(--warn-bg); color: var(--text);
+      border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 18px; font-size: 0.8125rem;
+    }
+    .dw-banner.pass { border-color: var(--pos-bd); border-left-color: var(--pos); background: var(--pos-bg); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+
+</head>
+<body>
+
+<link id="dj-qunt-font-preconnect1" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link id="dj-qunt-font-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style id="dj-qunt-unified-style">
+  :root {
+    --dj-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #ffffff; --panel: #ffffff; --card: #ffffff; --surface: #f7f8fa;
+    --border: #e3e7ef; --card-border: #eef2f6; --border-strong: #cbd3e1;
+    --background: #ffffff; --foreground: #0c1220; --text: #0c1220; --muted: #525d70; --muted-foreground: #525d70;
+    --primary: #163d82; --primary-foreground: #ffffff; --accent: #163d82;
+  }
+  html, body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0 0 72px !important;
+    font-family: var(--dj-font);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+  html[data-bg="warm"], html[data-bg="warm"] body { background-color: #faf8f5 !important; color: #1c1917 !important; --bg: #faf8f5; --background: #faf8f5; --panel: #ffffff; --card: #ffffff; --surface: #f3efe8; --border: #e6dfd4; --text: #1c1917; --foreground: #1c1917; --muted: #57534e; --muted-foreground: #57534e; --accent: #1d4078; --primary: #1d4078; }
+  html[data-bg="soft"], html[data-bg="soft"] body { background-color: #f1f5f9 !important; color: #0c1220 !important; --bg: #f1f5f9; --background: #f1f5f9; --panel: #ffffff; --card: #ffffff; --surface: #e6ecf3; --border: #cbd5e1; --text: #0c1220; --foreground: #0c1220; --muted: #475569; --muted-foreground: #475569; --accent: #163d82; --primary: #163d82; }
+  html[data-bg="dark"], html[data-bg="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; --bg: #0b1120; --background: #0b1120; --panel: #0f172a; --card: #0f172a; --surface: #131f35; --border: #1e293b; --card-border: #1e293b; --border-strong: #334155; --text: #f1f5f9; --foreground: #f1f5f9; --muted: #94a3b8; --muted-foreground: #94a3b8; --primary: #60a5fa; --accent: #60a5fa; }
+  html[data-bg="dark"] .kpi-card, html[data-bg="dark"] .chart-box, html[data-bg="dark"] .table-card, html[data-bg="dark"] .stat-card, html[data-bg="dark"] .gen-card, html[data-bg="dark"] .filter-bar, html[data-bg="dark"] .table-wrap, html[data-bg="dark"] .box, html[data-bg="dark"] .kpis .card, html[data-bg="dark"] .topbar, html[data-bg="dark"] article { background: #0f172a !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+  html[data-bg="dark"] h1, html[data-bg="dark"] h2, html[data-bg="dark"] h3, html[data-bg="dark"] .kpi-val, html[data-bg="dark"] .val, html[data-bg="dark"] table, html[data-bg="dark"] td { color: #f1f5f9 !important; border-color: #1e293b !important; }
+  html[data-bg="dark"] .lbl, html[data-bg="dark"] .sub, html[data-bg="dark"] .subtitle, html[data-bg="dark"] .kpi-label, html[data-bg="dark"] .kpi-sub { color: #94a3b8 !important; }
+  html[data-bg="dark"] th { background: #131f35 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+  html[data-bg="dark"] tr:hover td { background: #131f35 !important; }
+  html[data-bg="dark"] .autopsy-banner { background: #131f35 !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+
+  /* 하위 페이지 내부의 중복 배경색 스위처 바 숨김 */
+  .bg-pill-bar, .bg-switcher, .topbar .bg-bar, .header .bg-bar { display: none !important; }
+  .container, .page-inner, .wrap, .dw-wrap { font-family: var(--dj-font); }
+
+  /* Universal Subpage Body Harmonization (Swiss Institutional Quant) */
+  .container, body > .wrap, .page-inner { max-width: 1220px !important; margin: 0 auto !important; padding: 28px 24px 0 !important; font-family: var(--dj-font) !important; }
+  .header, .hdr { background: transparent !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 20px !important; margin-bottom: 24px !important; }
+  .header h1, .hdr h1 { font-size: clamp(1.5rem, 2.3vw, 2rem) !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.25 !important; color: var(--text) !important; }
+  .subtitle, .hdr .sub { color: var(--muted) !important; font-size: 0.875rem !important; }
+  .kpi-grid, .kpis { gap: 12px !important; margin-bottom: 24px !important; }
+  .kpi-card, .kpis .card { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: none !important; padding: 14px 16px !important; }
+  .kpi-val, .kpis .val, .mono { font-family: var(--dj-font) !important; font-variant-numeric: tabular-nums !important; }
+  .kpi-label, .kpis .lbl { color: var(--muted) !important; font-size: 0.75rem !important; font-weight: 600 !important; }
+  .chart-box, .table-card, .box { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; box-shadow: none !important; }
+  table { font-variant-numeric: tabular-nums; }
+  .badge-info { background: #eef3fb !important; color: #163d82 !important; border-color: rgba(22, 61, 130, 0.22) !important; }
+  html[data-bg="dark"] .badge-info { background: rgba(96, 165, 250, 0.14) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.3) !important; }
+  .pos { color: #047857 !important; }
+  .neg { color: #be123c !important; }
+  html[data-bg="dark"] .pos { color: #34d399 !important; }
+  html[data-bg="dark"] .neg { color: #fb7185 !important; }
+
+  #dj-qunt-unified-header {
+    position: sticky; top: 0; z-index: 9995;
+    background: var(--bg); color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--border);
+    font-family: var(--dj-font);
+    line-height: 1.4;
+  }
+  #dj-qunt-unified-header * { box-sizing: border-box; }
+  #dj-qunt-unified-header .dj-u-row1 {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  #dj-qunt-unified-header .dj-u-brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-dot {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--text); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav {
+    display: flex; align-items: stretch; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d1-btn {
+    border: none; background: transparent; font-family: inherit;
+    font-size: 0.875rem; font-weight: 700; color: var(--muted);
+    padding: 16px 14px; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d1-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d1-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #dj-qunt-unified-header .dj-u-crypto-link {
+    display: inline-flex; align-items: center; text-decoration: none;
+    font-size: 0.8125rem; font-weight: 700; color: #0d5c4d; background: #e9f5f2;
+    border: 1px solid #b5ded4; padding: 6px 11px; border-radius: 7px;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #0d5c4d; color: #ffffff; border-color: #0d5c4d; }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link { color: #34d399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #34d399; color: #0b1120; border-color: #34d399; }
+
+  #dj-qunt-unified-header .dj-u-bgbar {
+    display: inline-flex; align-items: center; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); padding: 2px; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn {
+    border: none; background: transparent; color: var(--muted); font-family: inherit;
+    font-size: 0.8125rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-bgbtn.active {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08);
+  }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-bgbtn.active { background: #60a5fa; color: #0b1120; }
+
+  #dj-qunt-unified-header .dj-u-row2 {
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row2-in {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-row2-in::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d2-group {
+    display: none; align-items: center; gap: 4px;
+  }
+  #dj-qunt-unified-header .dj-u-d2-group.active {
+    display: flex;
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 10px 12px; white-space: nowrap; display: inline-flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d2-btn.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+
+  #dj-qunt-unified-header .dj-u-row3 {
+    background: var(--bg); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row3-in {
+    max-width: 1220px; margin: 0 auto; padding: 7px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; font-size: 0.8125rem;
+  }
+  #dj-qunt-unified-header .dj-bc-trail {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted);
+  }
+  #dj-qunt-unified-header .dj-bc-trail a {
+    text-decoration: none; color: var(--muted); font-weight: 500;
+  }
+  #dj-qunt-unified-header .dj-bc-trail a:hover { color: var(--accent); text-decoration: underline; }
+  #dj-qunt-unified-header .dj-bc-cur { color: var(--text); font-weight: 700; }
+  #dj-qunt-unified-header .dj-u-row3-right {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  }
+
+  #dj-qunt-unified-header .dj-sib-group {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+  }
+  #dj-qunt-unified-header .dj-sib-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  #dj-qunt-unified-header .dj-sib-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-sib-btn.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-sib-btn.active { background: #60a5fa; color: #0b1120; }
+
+  @media (max-width: 1040px) {
+    #dj-qunt-unified-header .dj-u-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { order: 3; width: 100%; border-top: 1px solid var(--border); }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 11px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 18px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 18px; }
+  }
+  @media (max-width: 780px) {
+    #dj-qunt-unified-header { position: static; }
+    #dj-qunt-unified-header .dj-u-row1 { padding: 10px 16px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { flex-wrap: wrap; overflow-x: visible; padding-top: 4px; }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 16px; }
+    #dj-qunt-unified-header .dj-u-d2-group.active { flex-wrap: wrap; }
+    #dj-qunt-unified-header .dj-u-d2-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 16px; }
+    .container, body > .wrap, .page-inner { padding: 20px 16px 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  @media print { #dj-qunt-unified-header { display: none !important; } }
+</style>
+<header id="dj-qunt-unified-header" data-has-home-nav="1" data-has-bg-switcher="1" data-active-d1="danta" data-active-menu="danta-daily" data-page-title="일별 단타 수익 내역" data-parent-title="" data-parent-url="">
+  <div class="dj-u-row1">
+    <a class="dj-u-brand" href="https://tron1981-maker.github.io/dj-qunt/">
+      <span class="dj-u-dot">DJ</span>
+      <span>Dongju QUNT Lab</span>
+    </a>
+    <nav class="dj-u-d1-nav" aria-label="1뎁스 대분류">
+      <button type="button" class="dj-u-d1-btn active" data-d1="danta" onclick="window.__switchDepth1('danta', this)">실전 단타</button><button type="button" class="dj-u-d1-btn " data-d1="perf" onclick="window.__switchDepth1('perf', this)">테이프 · 엔진 성적</button><button type="button" class="dj-u-d1-btn " data-d1="chief" onclick="window.__switchDepth1('chief', this)">군단장 리그</button><button type="button" class="dj-u-d1-btn " data-d1="research" onclick="window.__switchDepth1('research', this)">알고리즘 · 리포트</button>
+    </nav>
+    <a class="dj-u-crypto-link" href="/crypto/">암호화폐 영역 ↗</a>
+    <div class="dj-u-bgbar" role="group" aria-label="배경색 변경">
+      <button type="button" class="dj-u-bgbtn active" onclick="window.__setDocBg('white', this)">화이트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('warm', this)">웜톤</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('soft', this)">소프트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('dark', this)">다크</button>
+    </div>
+  </div>
+  <div class="dj-u-row2">
+    <div class="dj-u-row2-in" aria-label="연구·랭킹 중분류">
+      <nav class="dj-u-d2-group active" data-d1="danta" aria-label="실전 단타"><a class="dj-u-d2-btn active" data-menu="danta-daily" href="https://tron1981-maker.github.io/danta-daily/">일별 단타 내역</a><a class="dj-u-d2-btn " data-menu="danta-engine-daily" href="https://tron1981-maker.github.io/engine-daily/?source=danta">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="danta-auto" href="https://tron1981-maker.github.io/danta-auto/">자동 매매</a><a class="dj-u-d2-btn " data-menu="danta-manual" href="https://tron1981-maker.github.io/danta-manual/">수동 매매</a><a class="dj-u-d2-btn " data-menu="danta-compare" href="https://tron1981-maker.github.io/danta-compare/">자동 vs 수동 비교</a><a class="dj-u-d2-btn " data-menu="danta-charts" href="https://tron1981-maker.github.io/danta-charts/">단타 수익 그래프</a></nav><nav class="dj-u-d2-group" data-d1="perf" aria-label="테이프 · 엔진 성적"><a class="dj-u-d2-btn " data-menu="tape-replay" href="https://tron1981-maker.github.io/tape-replay/">테이프 종목분석</a><a class="dj-u-d2-btn " data-menu="engine-daily" href="https://tron1981-maker.github.io/engine-daily/">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="engine-rank-chart" href="https://tron1981-maker.github.io/engine-rank-chart/">엔진 순위 차트</a><a class="dj-u-d2-btn " data-menu="retired-engines" href="https://tron1981-maker.github.io/retired-engines/">폐기 · 휴면 보관소</a><a class="dj-u-d2-btn " data-menu="ranking-period" href="https://tron1981-maker.github.io/dj-qunt/#ranking-period">기간별 수익률</a><a class="dj-u-d2-btn " data-menu="ranking-pre" href="https://tron1981-maker.github.io/dj-qunt/#ranking-pre">프리장 랭킹</a><a class="dj-u-d2-btn " data-menu="ranking-reg" href="https://tron1981-maker.github.io/dj-qunt/#ranking-reg">본장 랭킹</a></nav><nav class="dj-u-d2-group" data-d1="chief" aria-label="군단장 리그"><a class="dj-u-d2-btn " data-menu="chief-league" href="https://tron1981-maker.github.io/chief-league/">군단장 수익률 · 1년 관찰</a><a class="dj-u-d2-btn " data-menu="chief-commands" href="https://tron1981-maker.github.io/chief-commands/">일일 작전 · 티커 지휘소</a><a class="dj-u-d2-btn " data-menu="chief-rosters" href="https://tron1981-maker.github.io/chief-rosters/">5인 진용 · 인물 도감</a></nav><nav class="dj-u-d2-group" data-d1="research" aria-label="알고리즘 · 리포트"><a class="dj-u-d2-btn " data-menu="algo" href="https://tron1981-maker.github.io/dj-qunt/#algo">버전별 알고리즘</a><a class="dj-u-d2-btn " data-menu="reports" href="https://tron1981-maker.github.io/dj-qunt/#reports">인터랙티브 리포트</a></nav>
+    </div>
+  </div>
+  <div class="dj-u-row3">
+    <div class="dj-u-row3-in">
+      <div class="dj-bc-trail"><a href="https://tron1981-maker.github.io/dj-qunt/">Dongju QUNT Lab 홈</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/danta-daily/" id="djBcDepth1">실전 단타</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/danta-daily/">일별 단타 내역</a><span class="dj-sep">›</span><span class="dj-bc-cur">일별 단타 수익 내역</span></div>
+      <div class="dj-u-row3-right">
+        <div class="dj-sib-group"><a class="dj-sib-btn" href="/engine-daily/?source=danta">엔진별 일일 수익률 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<script id="dj-qunt-unified-script">
+  window.__switchDepth1 = function(d1) {
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d1-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-d1') === d1);
+    });
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-group').forEach(g => {
+      g.classList.toggle('active', g.getAttribute('data-d1') === d1);
+    });
+  };
+  (function() {
+    try {
+      var hdr = document.getElementById('dj-qunt-unified-header');
+      if (hdr && hdr.getAttribute('data-active-menu') === 'engine-daily') {
+        var sp = new URLSearchParams(location.search || '');
+        if (sp.get('source') === 'danta') {
+          window.__switchDepth1('danta');
+          document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-btn').forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('data-menu') === 'danta-engine-daily');
+          });
+          var bc1 = document.getElementById('djBcDepth1');
+          if (bc1) { bc1.textContent = '실전 단타'; bc1.href = '/danta-daily/'; }
+        }
+      }
+    } catch (e) {}
+  })();
+  window.__setDocBg = function(mode, btn) {
+    if (mode === 'white') {
+      document.documentElement.removeAttribute('data-bg');
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.setAttribute('data-bg', mode);
+      document.documentElement.classList.toggle('light', mode !== 'dark');
+    }
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-bgbtn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const shell = document.getElementById('appShell');
+    if (shell) shell.setAttribute('data-bg', mode);
+    if (typeof window.setBgMode === 'function') {
+      try { window.setBgMode(mode, null); } catch (e) {}
+    }
+    if (window.Plotly) {
+      const isDark = mode === 'dark';
+      const paper = isDark ? '#0f172a' : '#ffffff';
+      const plot = isDark ? '#0b1120' : '#ffffff';
+      const fc = isDark ? '#f1f5f9' : '#0c1220';
+      document.querySelectorAll('.js-plotly-plot').forEach(gd => {
+        try { Plotly.relayout(gd, { paper_bgcolor: paper, plot_bgcolor: plot, 'font.color': fc }); } catch (e) {}
+      });
+    }
+    window.dispatchEvent(new Event('themechange'));
+  };
+  document.documentElement.classList.add('light');
+</script>
+
+<script>
+  window.__dwCharts = window.__dwCharts || [];
+  function _chartTheme() {
+    const dark = document.documentElement.getAttribute('data-bg') === 'dark';
+    return {
+      text: dark ? '#f1f5f9' : '#0c1220',
+      muted: dark ? '#94a3b8' : '#525d70',
+      grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(12,18,32,0.08)',
+      accent: dark ? '#60a5fa' : '#163d82',
+      pos: dark ? '#34d399' : '#047857',
+      neg: dark ? '#fb7185' : '#be123c',
+    };
+  }
+  window.addEventListener('themechange', () => {
+    const t = _chartTheme();
+    window.__dwCharts.forEach(ch => {
+      try {
+        if (ch.options.scales) {
+          Object.values(ch.options.scales).forEach(s => {
+            if (s.ticks) s.ticks.color = t.muted;
+            if (s.grid) s.grid.color = t.grid;
+          });
+        }
+        if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+          ch.options.plugins.legend.labels.color = t.text;
+        }
+        ch.update();
+      } catch (e) {}
+    });
+  });
+</script>
+<main class="dw-wrap">
+
+    <div class="dw-head">
+      <div>
+        <h1>일별 단타 수익 내역 (미국 정규장 ET 기준)</h1>
+        <p>프리장·감시 데몬 가동 시 미업로드 날짜가 자동 생성·동기화됩니다. 날짜를 클릭하면 해당 일자의 시간순 매매 상세와 장중 수익 그래프를 확인할 수 있습니다.</p>
+      </div>
+      <div class="dw-meta">업데이트: 2026-12-12 00:45:52 KST · 총 23거래일</div>
+    </div>
+
+    <div class="dw-kpi-grid">
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">전체 누적 실현손익</div>
+        <div class="dw-kpi-val pos">+$272.46</div>
+        <div class="dw-kpi-sub">총 128건 · 승률 45.3% · PF 1.36</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">자동 매매 누적</div>
+        <div class="dw-kpi-val pos">+$15.41</div>
+        <div class="dw-kpi-sub">51건 (13일) · 승률 51.0% · PF 1.35</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">수동 매매 누적</div>
+        <div class="dw-kpi-val pos">+$257.05</div>
+        <div class="dw-kpi-sub">77건 (11일) · 승률 41.6% · PF 1.36</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">실계좌 전환 게이트</div>
+        <div class="dw-kpi-val">4 / 6</div>
+        <div class="dw-kpi-sub">판정: <b>WAIT</b> · <a class="dw-link" href="/danta-auto/">자동매매 상세 →</a></div>
+      </div>
+    </div>
+
+    <section class="dw-card">
+      <div class="dw-card-head">
+        <div>
+          <h2>거래일별 손익 원장 (총 23거래일)</h2>
+          <div class="dw-card-sub">체결 1건 이상인 미국장 거래일만 아카이브되며, PC 미가동·0거래일은 제외됩니다. · <a class="dw-link" href="/engine-daily/?source=danta">엔진별 일일 수익률 차트 →</a></div>
+        </div>
+        <div class="dw-tabs">
+          <button type="button" class="dw-tab active" onclick="filterDays('all', this)">전체 (23)</button>
+          <button type="button" class="dw-tab" onclick="filterDays('auto', this)">자동 포함 (13)</button>
+          <button type="button" class="dw-tab" onclick="filterDays('manual', this)">수동 포함 (11)</button>
+        </div>
+      </div>
+      <div class="dw-table-wrap">
+        <table class="dw-table" id="dailyTable">
+          <thead>
+            <tr>
+              <th>거래일(ET)</th>
+              <th class="num">건수(승/패)</th>
+              <th class="num">승률</th>
+              <th class="num">총 투자금</th>
+              <th class="num">일별 실현손익</th>
+              <th class="num">ROI</th>
+              <th class="num">자동 (건/손익)</th>
+              <th class="num">수동 (건/손익)</th>
+              <th class="num">누적 손익</th>
+              <th>사용 엔진</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금) →</a></td>
+              <td class="num">5건 (2승 3패)</td>
+              <td class="num">40.0%</td>
+              <td class="num">$269.33</td>
+              <td class="num pos"><b>+$1.08</b></td>
+              <td class="num pos">+0.40%</td>
+              <td class="num pos">5건 / +$1.08</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$272.46</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목) →</a></td>
+              <td class="num">5건 (3승 2패)</td>
+              <td class="num">60.0%</td>
+              <td class="num">$348.06</td>
+              <td class="num pos"><b>+$15.04</b></td>
+              <td class="num pos">+4.32%</td>
+              <td class="num pos">5건 / +$15.04</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$271.38</b></td>
+              <td><code>nasdaq_bear, v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-08/">2026-12-08 (화) →</a></td>
+              <td class="num">2건 (1승 1패)</td>
+              <td class="num">50.0%</td>
+              <td class="num">$200.00</td>
+              <td class="num pos"><b>+$0.38</b></td>
+              <td class="num pos">+0.19%</td>
+              <td class="num pos">2건 / +$0.38</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$256.34</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-07/">2026-12-07 (월) →</a></td>
+              <td class="num">4건 (1승 3패)</td>
+              <td class="num">25.0%</td>
+              <td class="num">$295.00</td>
+              <td class="num neg"><b>-$6.69</b></td>
+              <td class="num neg">-2.27%</td>
+              <td class="num neg">4건 / -$6.69</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$255.96</b></td>
+              <td><code>nasdaq_bear, v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-04/">2026-12-04 (금) →</a></td>
+              <td class="num">4건 (3승 1패)</td>
+              <td class="num">75.0%</td>
+              <td class="num">$295.20</td>
+              <td class="num pos"><b>+$5.75</b></td>
+              <td class="num pos">+1.95%</td>
+              <td class="num pos">4건 / +$5.75</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$262.65</b></td>
+              <td><code>nasdaq_bear, v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-03/">2026-12-03 (목) →</a></td>
+              <td class="num">4건 (1승 3패)</td>
+              <td class="num">25.0%</td>
+              <td class="num">$280.00</td>
+              <td class="num neg"><b>-$2.18</b></td>
+              <td class="num neg">-0.78%</td>
+              <td class="num neg">4건 / -$2.18</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$256.90</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화) →</a></td>
+              <td class="num">8건 (6승 2패)</td>
+              <td class="num">75.0%</td>
+              <td class="num">$567.33</td>
+              <td class="num pos"><b>+$2.38</b></td>
+              <td class="num pos">+0.42%</td>
+              <td class="num pos">8건 / +$2.38</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$259.08</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-11-27/">2026-11-27 (금) →</a></td>
+              <td class="num">2건 (2승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$138.25</td>
+              <td class="num pos"><b>+$2.50</b></td>
+              <td class="num pos">+1.81%</td>
+              <td class="num pos">2건 / +$2.50</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$256.70</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-11-25/">2026-11-25 (수) →</a></td>
+              <td class="num">3건 (0승 3패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$229.50</td>
+              <td class="num neg"><b>-$4.67</b></td>
+              <td class="num neg">-2.03%</td>
+              <td class="num neg">3건 / -$4.67</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$254.20</b></td>
+              <td><code>nasdaq_bear</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-11-24/">2026-11-24 (화) →</a></td>
+              <td class="num">3건 (2승 1패)</td>
+              <td class="num">66.7%</td>
+              <td class="num">$195.00</td>
+              <td class="num pos"><b>+$10.48</b></td>
+              <td class="num pos">+5.37%</td>
+              <td class="num pos">3건 / +$10.48</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$258.87</b></td>
+              <td><code>nasdaq_bear, v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목) →</a></td>
+              <td class="num">5건 (1승 4패)</td>
+              <td class="num">20.0%</td>
+              <td class="num">$329.22</td>
+              <td class="num neg"><b>-$11.39</b></td>
+              <td class="num neg">-3.46%</td>
+              <td class="num neg">5건 / -$11.39</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$248.39</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto">
+              <td><a class="dw-link" href="/danta-daily/2026-11-18/">2026-11-18 (수) →</a></td>
+              <td class="num">2건 (2승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$134.30</td>
+              <td class="num pos"><b>+$2.64</b></td>
+              <td class="num pos">+1.97%</td>
+              <td class="num pos">2건 / +$2.64</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos"><b>+$259.78</b></td>
+              <td><code>v_31</code></td>
+            </tr>
+            
+            <tr data-kind="auto manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-17/">2026-11-17 (화) →</a></td>
+              <td class="num">14건 (5승 8패)</td>
+              <td class="num">35.7%</td>
+              <td class="num">$1,380.08</td>
+              <td class="num neg"><b>-$57.99</b></td>
+              <td class="num neg">-4.20%</td>
+              <td class="num pos">4건 / +$0.09</td>
+              <td class="num neg">10건 / -$58.08</td>
+              <td class="num pos"><b>+$257.14</b></td>
+              <td><code>manual_legacy, v_06</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-13/">2026-11-13 (금) →</a></td>
+              <td class="num">8건 (1승 7패)</td>
+              <td class="num">12.5%</td>
+              <td class="num">$5,300.00</td>
+              <td class="num neg"><b>-$252.70</b></td>
+              <td class="num neg">-4.77%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num neg">8건 / -$252.70</td>
+              <td class="num pos"><b>+$315.13</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-12/">2026-11-12 (목) →</a></td>
+              <td class="num">15건 (7승 8패)</td>
+              <td class="num">46.7%</td>
+              <td class="num">$14,509.76</td>
+              <td class="num neg"><b>-$103.76</b></td>
+              <td class="num neg">-0.72%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num neg">15건 / -$103.76</td>
+              <td class="num pos"><b>+$567.83</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-11/">2026-11-11 (수) →</a></td>
+              <td class="num">13건 (5승 6패)</td>
+              <td class="num">38.5%</td>
+              <td class="num">$14,100.00</td>
+              <td class="num pos"><b>+$612.31</b></td>
+              <td class="num pos">+4.34%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos">13건 / +$612.31</td>
+              <td class="num pos"><b>+$671.59</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-10/">2026-11-10 (화) →</a></td>
+              <td class="num">8건 (2승 6패)</td>
+              <td class="num">25.0%</td>
+              <td class="num">$800.00</td>
+              <td class="num neg"><b>-$32.07</b></td>
+              <td class="num neg">-4.01%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num neg">8건 / -$32.07</td>
+              <td class="num pos"><b>+$59.28</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-09/">2026-11-09 (월) →</a></td>
+              <td class="num">3건 (3승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$300.00</td>
+              <td class="num pos"><b>+$17.01</b></td>
+              <td class="num pos">+5.67%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos">3건 / +$17.01</td>
+              <td class="num pos"><b>+$91.35</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-06/">2026-11-06 (금) →</a></td>
+              <td class="num">6건 (3승 3패)</td>
+              <td class="num">50.0%</td>
+              <td class="num">$700.00</td>
+              <td class="num neg"><b>-$1.33</b></td>
+              <td class="num neg">-0.19%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num neg">6건 / -$1.33</td>
+              <td class="num pos"><b>+$74.34</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-05/">2026-11-05 (목) →</a></td>
+              <td class="num">4건 (3승 0패)</td>
+              <td class="num">75.0%</td>
+              <td class="num">$500.00</td>
+              <td class="num pos"><b>+$85.12</b></td>
+              <td class="num pos">+17.02%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos">4건 / +$85.12</td>
+              <td class="num pos"><b>+$75.67</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-04/">2026-11-04 (수) →</a></td>
+              <td class="num">6건 (3승 3패)</td>
+              <td class="num">50.0%</td>
+              <td class="num">$1,344.93</td>
+              <td class="num neg"><b>-$28.96</b></td>
+              <td class="num neg">-2.15%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num neg">6건 / -$28.96</td>
+              <td class="num neg"><b>-$9.45</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-03/">2026-11-03 (화) →</a></td>
+              <td class="num">3건 (1승 2패)</td>
+              <td class="num">33.3%</td>
+              <td class="num">$400.00</td>
+              <td class="num pos"><b>+$1.22</b></td>
+              <td class="num pos">+0.30%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos">3건 / +$1.22</td>
+              <td class="num pos"><b>+$19.51</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            
+            <tr data-kind="manual">
+              <td><a class="dw-link" href="/danta-daily/2026-11-02/">2026-11-02 (월) →</a></td>
+              <td class="num">1건 (1승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$18.29</b></td>
+              <td class="num pos">+18.29%</td>
+              <td class="num neu">0건 / $0.00</td>
+              <td class="num pos">1건 / +$18.29</td>
+              <td class="num pos"><b>+$18.29</b></td>
+              <td><code>manual_legacy</code></td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+    <script>
+      function filterDays(kind, btn) {
+        document.querySelectorAll('.dw-tabs .dw-tab').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        document.querySelectorAll('#dailyTable tbody tr').forEach(tr => {
+          const k = tr.getAttribute('data-kind') || '';
+          tr.style.display = (kind === 'all' || k.includes(kind)) ? '' : 'none';
+        });
+      }
+    </script>
+    
+<footer style="margin-top:44px;padding-top:18px;border-top:1px solid var(--border);text-align:center;font-size:0.8125rem;color:var(--muted);">
+  본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+</footer>
+</main>
+</body>
+</html>

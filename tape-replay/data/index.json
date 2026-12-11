@@ -1,0 +1,293 @@
+{
+  "updated_at": "2026-12-11T09:40:16",
+  "dates": [
+    "2026-12-10",
+    "2026-12-09",
+    "2026-12-08",
+    "2026-12-07",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-30",
+    "2026-11-27",
+    "2026-11-25",
+    "2026-11-24",
+    "2026-11-23"
+  ],
+  "days": [
+    {
+      "date_et": "2026-12-10",
+      "weekday_kr": "목",
+      "date_label_kr": "2026-12-10 (목)",
+      "kst_window_desc": "미국장 2026-12-10 (목) ET · 한국시간 12/10(목) 18:00 ~ 12/11(금) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 1.78,
+      "symbol_count": 79,
+      "pm_symbol_count": 77,
+      "rg_symbol_count": 78,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 60,
+      "slotted_trade_pairs": 51,
+      "best_independent": {
+        "symbol": "APLZ",
+        "strategy": "nasdaq_bear",
+        "session": "regular",
+        "return_pct": 7.35
+      }
+    },
+    {
+      "date_et": "2026-12-09",
+      "weekday_kr": "수",
+      "date_label_kr": "2026-12-09 (수)",
+      "kst_window_desc": "미국장 2026-12-09 (수) ET · 한국시간 12/9(수) 18:00 ~ 12/10(목) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 0.95,
+      "symbol_count": 32,
+      "pm_symbol_count": 32,
+      "rg_symbol_count": 32,
+      "regime_kr": "하락장 · 보통변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 40,
+      "slotted_trade_pairs": 36,
+      "best_independent": {
+        "symbol": "FAMI",
+        "strategy": "v_98",
+        "session": "regular",
+        "return_pct": 3.46
+      }
+    },
+    {
+      "date_et": "2026-12-08",
+      "weekday_kr": "화",
+      "date_label_kr": "2026-12-08 (화)",
+      "kst_window_desc": "미국장 2026-12-08 (화) ET · 한국시간 12/8(화) 18:00 ~ 12/9(수) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.48,
+      "regular_hours": 1.47,
+      "symbol_count": 95,
+      "pm_symbol_count": 80,
+      "rg_symbol_count": 60,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 17,
+      "slotted_trade_pairs": 17,
+      "best_independent": {
+        "symbol": "AUID",
+        "strategy": "pre_v1_gap_pullback",
+        "session": "premarket",
+        "return_pct": 0.91
+      }
+    },
+    {
+      "date_et": "2026-12-07",
+      "weekday_kr": "월",
+      "date_label_kr": "2026-12-07 (월)",
+      "kst_window_desc": "미국장 2026-12-07 (월) ET · 한국시간 12/7(월) 18:00 ~ 12/8(화) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 6.5,
+      "symbol_count": 111,
+      "pm_symbol_count": 102,
+      "rg_symbol_count": 111,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 66,
+      "slotted_trade_pairs": 66,
+      "best_independent": {
+        "symbol": "FFAI",
+        "strategy": "v31",
+        "session": "regular",
+        "return_pct": 30.75
+      }
+    },
+    {
+      "date_et": "2026-12-04",
+      "weekday_kr": "금",
+      "date_label_kr": "2026-12-04 (금)",
+      "kst_window_desc": "미국장 2026-12-04 (금) ET · 한국시간 12/4(금) 18:00 ~ 12/5(토) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.47,
+      "regular_hours": 4.33,
+      "symbol_count": 91,
+      "pm_symbol_count": 85,
+      "rg_symbol_count": 91,
+      "regime_kr": "하락장 · 보통변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 111,
+      "slotted_trade_pairs": 109,
+      "best_independent": {
+        "symbol": "SRTM",
+        "strategy": "v_45",
+        "session": "regular",
+        "return_pct": 12.1
+      }
+    },
+    {
+      "date_et": "2026-12-03",
+      "weekday_kr": "목",
+      "date_label_kr": "2026-12-03 (목)",
+      "kst_window_desc": "미국장 2026-12-03 (목) ET · 한국시간 12/3(목) 18:00 ~ 12/4(금) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 6.5,
+      "symbol_count": 72,
+      "pm_symbol_count": 71,
+      "rg_symbol_count": 72,
+      "regime_kr": "하락장 · 보통변동 · 금리상승·순환",
+      "independent_trade_pairs": 50,
+      "slotted_trade_pairs": 50,
+      "best_independent": {
+        "symbol": "LICN",
+        "strategy": "v31",
+        "session": "regular",
+        "return_pct": 5.8
+      }
+    },
+    {
+      "date_et": "2026-12-02",
+      "weekday_kr": "수",
+      "date_label_kr": "2026-12-02 (수)",
+      "kst_window_desc": "미국장 2026-12-02 (수) ET · 한국시간 12/2(수) 18:00 ~ 12/3(목) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 3.63,
+      "regular_hours": 1.88,
+      "symbol_count": 76,
+      "pm_symbol_count": 71,
+      "rg_symbol_count": 75,
+      "regime_kr": "하락장 · 보통변동 · 금리상승·순환",
+      "independent_trade_pairs": 76,
+      "slotted_trade_pairs": 73,
+      "best_independent": {
+        "symbol": "ZNB",
+        "strategy": "v_50",
+        "session": "regular",
+        "return_pct": 9.17
+      }
+    },
+    {
+      "date_et": "2026-12-01",
+      "weekday_kr": "화",
+      "date_label_kr": "2026-12-01 (화)",
+      "kst_window_desc": "미국장 2026-12-01 (화) ET · 한국시간 12/1(화) 18:00 ~ 12/2(수) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 5.72,
+      "symbol_count": 105,
+      "pm_symbol_count": 105,
+      "rg_symbol_count": 104,
+      "regime_kr": "하락장 · 보통변동 · 금리상승·순환",
+      "independent_trade_pairs": 103,
+      "slotted_trade_pairs": 97,
+      "best_independent": {
+        "symbol": "DRUG",
+        "strategy": "v_50",
+        "session": "regular",
+        "return_pct": 5.66
+      }
+    },
+    {
+      "date_et": "2026-11-30",
+      "weekday_kr": "월",
+      "date_label_kr": "2026-11-30 (월)",
+      "kst_window_desc": "미국장 2026-11-30 (월) ET · 한국시간 11/30(월) 18:00 ~ 12/1(화) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 2.98,
+      "regular_hours": 2.88,
+      "symbol_count": 62,
+      "pm_symbol_count": 62,
+      "rg_symbol_count": 62,
+      "regime_kr": "하락장 · 보통변동 · 금리상승·순환",
+      "independent_trade_pairs": 46,
+      "slotted_trade_pairs": 40,
+      "best_independent": {
+        "symbol": "RETO",
+        "strategy": "v_45",
+        "session": "regular",
+        "return_pct": 5.66
+      }
+    },
+    {
+      "date_et": "2026-11-27",
+      "weekday_kr": "금",
+      "date_label_kr": "2026-11-27 (금)",
+      "kst_window_desc": "미국장 2026-11-27 (금) ET · 한국시간 11/27(금) 18:00 ~ 11/28(토) 03:00 (블랙프라이데이 조기폐장 13:00 ET)",
+      "early_close_note": "블랙프라이데이 조기폐장 13:00 ET",
+      "premarket_hours": 5.5,
+      "regular_hours": 3.5,
+      "symbol_count": 120,
+      "pm_symbol_count": 112,
+      "rg_symbol_count": 118,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 49,
+      "slotted_trade_pairs": 49,
+      "best_independent": {
+        "symbol": "DOGZ",
+        "strategy": "v_50",
+        "session": "regular",
+        "return_pct": 8.36
+      }
+    },
+    {
+      "date_et": "2026-11-25",
+      "weekday_kr": "수",
+      "date_label_kr": "2026-11-25 (수)",
+      "kst_window_desc": "미국장 2026-11-25 (수) ET · 한국시간 11/25(수) 18:00 ~ 11/26(목) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 4.8,
+      "symbol_count": 106,
+      "pm_symbol_count": 99,
+      "rg_symbol_count": 106,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 73,
+      "slotted_trade_pairs": 72,
+      "best_independent": {
+        "symbol": "BFLR",
+        "strategy": "v_45",
+        "session": "regular",
+        "return_pct": 6.42
+      }
+    },
+    {
+      "date_et": "2026-11-24",
+      "weekday_kr": "화",
+      "date_label_kr": "2026-11-24 (화)",
+      "kst_window_desc": "미국장 2026-11-24 (화) ET · 한국시간 11/24(화) 18:00 ~ 11/25(수) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 1.58,
+      "symbol_count": 38,
+      "pm_symbol_count": 34,
+      "rg_symbol_count": 38,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 28,
+      "slotted_trade_pairs": 28,
+      "best_independent": {
+        "symbol": "APLZ",
+        "strategy": "nasdaq_bear",
+        "session": "regular",
+        "return_pct": 5.4
+      }
+    },
+    {
+      "date_et": "2026-11-23",
+      "weekday_kr": "월",
+      "date_label_kr": "2026-11-23 (월)",
+      "kst_window_desc": "미국장 2026-11-23 (월) ET · 한국시간 11/23(월) 18:00 ~ 11/24(화) 06:00",
+      "early_close_note": "",
+      "premarket_hours": 5.5,
+      "regular_hours": 1.75,
+      "symbol_count": 6,
+      "pm_symbol_count": 6,
+      "rg_symbol_count": 6,
+      "regime_kr": "하락장 · 고변동 · 금리쇼크·방어",
+      "independent_trade_pairs": 4,
+      "slotted_trade_pairs": 4,
+      "best_independent": {
+        "symbol": "NVDL",
+        "strategy": "v31",
+        "session": "regular",
+        "return_pct": -2.43
+      }
+    }
+  ]
+}

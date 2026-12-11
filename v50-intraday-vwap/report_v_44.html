@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Tearsheet — v_44</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --pos: #047857;
+      --neg: #dc2626;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 28px 60px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1560px; margin: 0 auto; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #1d4ed8;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: #0f172a; }
+    .subtitle { color: var(--muted); font-size: 13px; }
+    .badge {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+    .badge-pass { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .badge-fail { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .badge-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 21px; font-weight: 800; color: #0f172a; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .table-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    .table-card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; color: #0f172a; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #334155; font-weight: 700; background: #f1f5f9; }
+    tr:hover td { background: #f8fafc; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .autopsy-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warn);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #1e293b;
+    }
+  </style>
+  <link id="dj-qunt-favicon-ico" rel="icon" href="/favicon.ico" sizes="any" />
+  <link id="dj-qunt-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link id="dj-qunt-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link id="dj-qunt-plotly-preconnect" rel="preconnect" href="https://cdn.plot.ly" crossorigin />
+</head>
+<body>
+
+<link id="dj-qunt-font-preconnect1" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link id="dj-qunt-font-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style id="dj-qunt-unified-style">
+  :root {
+    --dj-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #ffffff; --panel: #ffffff; --card: #ffffff; --surface: #f7f8fa;
+    --border: #e3e7ef; --card-border: #eef2f6; --border-strong: #cbd3e1;
+    --background: #ffffff; --foreground: #0c1220; --text: #0c1220; --muted: #525d70; --muted-foreground: #525d70;
+    --primary: #163d82; --primary-foreground: #ffffff; --accent: #163d82;
+  }
+  html, body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0 0 72px !important;
+    font-family: var(--dj-font);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+  html[data-bg="warm"], html[data-bg="warm"] body { background-color: #faf8f5 !important; color: #1c1917 !important; --bg: #faf8f5; --background: #faf8f5; --panel: #ffffff; --card: #ffffff; --surface: #f3efe8; --border: #e6dfd4; --text: #1c1917; --foreground: #1c1917; --muted: #57534e; --muted-foreground: #57534e; --accent: #1d4078; --primary: #1d4078; }
+  html[data-bg="soft"], html[data-bg="soft"] body { background-color: #f1f5f9 !important; color: #0c1220 !important; --bg: #f1f5f9; --background: #f1f5f9; --panel: #ffffff; --card: #ffffff; --surface: #e6ecf3; --border: #cbd5e1; --text: #0c1220; --foreground: #0c1220; --muted: #475569; --muted-foreground: #475569; --accent: #163d82; --primary: #163d82; }
+  html[data-bg="dark"], html[data-bg="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; --bg: #0b1120; --background: #0b1120; --panel: #0f172a; --card: #0f172a; --surface: #131f35; --border: #1e293b; --card-border: #1e293b; --border-strong: #334155; --text: #f1f5f9; --foreground: #f1f5f9; --muted: #94a3b8; --muted-foreground: #94a3b8; --primary: #60a5fa; --accent: #60a5fa; }
+  html[data-bg="dark"] .kpi-card, html[data-bg="dark"] .chart-box, html[data-bg="dark"] .table-card, html[data-bg="dark"] .stat-card, html[data-bg="dark"] .gen-card, html[data-bg="dark"] .filter-bar, html[data-bg="dark"] .table-wrap, html[data-bg="dark"] .box, html[data-bg="dark"] .kpis .card, html[data-bg="dark"] .topbar, html[data-bg="dark"] article { background: #0f172a !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+  html[data-bg="dark"] h1, html[data-bg="dark"] h2, html[data-bg="dark"] h3, html[data-bg="dark"] .kpi-val, html[data-bg="dark"] .val, html[data-bg="dark"] table, html[data-bg="dark"] td { color: #f1f5f9 !important; border-color: #1e293b !important; }
+  html[data-bg="dark"] .lbl, html[data-bg="dark"] .sub, html[data-bg="dark"] .subtitle, html[data-bg="dark"] .kpi-label, html[data-bg="dark"] .kpi-sub { color: #94a3b8 !important; }
+  html[data-bg="dark"] th { background: #131f35 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+  html[data-bg="dark"] tr:hover td { background: #131f35 !important; }
+  html[data-bg="dark"] .autopsy-banner { background: #131f35 !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+
+  /* 하위 페이지 내부의 중복 배경색 스위처 바 숨김 */
+  .bg-pill-bar, .bg-switcher, .topbar .bg-bar, .header .bg-bar { display: none !important; }
+  .container, .page-inner, .wrap, .dw-wrap { font-family: var(--dj-font); }
+
+  /* Universal Subpage Body Harmonization (Swiss Institutional Quant) */
+  .container, body > .wrap, .page-inner { max-width: 1220px !important; margin: 0 auto !important; padding: 28px 24px 0 !important; font-family: var(--dj-font) !important; }
+  .header, .hdr { background: transparent !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 20px !important; margin-bottom: 24px !important; }
+  .header h1, .hdr h1 { font-size: clamp(1.5rem, 2.3vw, 2rem) !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.25 !important; color: var(--text) !important; }
+  .subtitle, .hdr .sub { color: var(--muted) !important; font-size: 0.875rem !important; }
+  .kpi-grid, .kpis { gap: 12px !important; margin-bottom: 24px !important; }
+  .kpi-card, .kpis .card { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: none !important; padding: 14px 16px !important; }
+  .kpi-val, .kpis .val, .mono { font-family: var(--dj-font) !important; font-variant-numeric: tabular-nums !important; }
+  .kpi-label, .kpis .lbl { color: var(--muted) !important; font-size: 0.75rem !important; font-weight: 600 !important; }
+  .chart-box, .table-card, .box { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; box-shadow: none !important; }
+  table { font-variant-numeric: tabular-nums; }
+  .badge-info { background: #eef3fb !important; color: #163d82 !important; border-color: rgba(22, 61, 130, 0.22) !important; }
+  html[data-bg="dark"] .badge-info { background: rgba(96, 165, 250, 0.14) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.3) !important; }
+  .pos { color: #047857 !important; }
+  .neg { color: #be123c !important; }
+  html[data-bg="dark"] .pos { color: #34d399 !important; }
+  html[data-bg="dark"] .neg { color: #fb7185 !important; }
+
+  #dj-qunt-unified-header {
+    position: sticky; top: 0; z-index: 9995;
+    background: var(--bg); color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--border);
+    font-family: var(--dj-font);
+    line-height: 1.4;
+  }
+  #dj-qunt-unified-header * { box-sizing: border-box; }
+  #dj-qunt-unified-header .dj-u-row1 {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  #dj-qunt-unified-header .dj-u-brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-dot {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--text); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav {
+    display: flex; align-items: stretch; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d1-btn {
+    border: none; background: transparent; font-family: inherit;
+    font-size: 0.875rem; font-weight: 700; color: var(--muted);
+    padding: 16px 14px; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d1-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d1-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #dj-qunt-unified-header .dj-u-crypto-link {
+    display: inline-flex; align-items: center; text-decoration: none;
+    font-size: 0.8125rem; font-weight: 700; color: #0d5c4d; background: #e9f5f2;
+    border: 1px solid #b5ded4; padding: 6px 11px; border-radius: 7px;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #0d5c4d; color: #ffffff; border-color: #0d5c4d; }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link { color: #34d399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #34d399; color: #0b1120; border-color: #34d399; }
+
+  #dj-qunt-unified-header .dj-u-bgbar {
+    display: inline-flex; align-items: center; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); padding: 2px; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn {
+    border: none; background: transparent; color: var(--muted); font-family: inherit;
+    font-size: 0.8125rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-bgbtn.active {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08);
+  }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-bgbtn.active { background: #60a5fa; color: #0b1120; }
+
+  #dj-qunt-unified-header .dj-u-row2 {
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row2-in {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-row2-in::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d2-group {
+    display: none; align-items: center; gap: 4px;
+  }
+  #dj-qunt-unified-header .dj-u-d2-group.active {
+    display: flex;
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 10px 12px; white-space: nowrap; display: inline-flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d2-btn.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+
+  #dj-qunt-unified-header .dj-u-row3 {
+    background: var(--bg); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row3-in {
+    max-width: 1220px; margin: 0 auto; padding: 7px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; font-size: 0.8125rem;
+  }
+  #dj-qunt-unified-header .dj-bc-trail {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted);
+  }
+  #dj-qunt-unified-header .dj-bc-trail a {
+    text-decoration: none; color: var(--muted); font-weight: 500;
+  }
+  #dj-qunt-unified-header .dj-bc-trail a:hover { color: var(--accent); text-decoration: underline; }
+  #dj-qunt-unified-header .dj-bc-cur { color: var(--text); font-weight: 700; }
+  #dj-qunt-unified-header .dj-u-row3-right {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  }
+
+  #dj-qunt-unified-header .dj-sib-group {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+  }
+  #dj-qunt-unified-header .dj-sib-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  #dj-qunt-unified-header .dj-sib-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-sib-btn.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-sib-btn.active { background: #60a5fa; color: #0b1120; }
+
+  @media (max-width: 1040px) {
+    #dj-qunt-unified-header .dj-u-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { order: 3; width: 100%; border-top: 1px solid var(--border); }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 11px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 18px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 18px; }
+  }
+  @media (max-width: 780px) {
+    #dj-qunt-unified-header { position: static; }
+    #dj-qunt-unified-header .dj-u-row1 { padding: 10px 16px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { flex-wrap: wrap; overflow-x: visible; padding-top: 4px; }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 16px; }
+    #dj-qunt-unified-header .dj-u-d2-group.active { flex-wrap: wrap; }
+    #dj-qunt-unified-header .dj-u-d2-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 16px; }
+    .container, body > .wrap, .page-inner { padding: 20px 16px 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  @media print { #dj-qunt-unified-header { display: none !important; } }
+</style>
+<header id="dj-qunt-unified-header" data-has-home-nav="1" data-has-bg-switcher="1" data-active-d1="research" data-active-menu="reports" data-page-title="v_44 선행모델" data-parent-title="오전장 VWAP 1분봉 단타" data-parent-url="/v50-intraday-vwap/">
+  <div class="dj-u-row1">
+    <a class="dj-u-brand" href="https://tron1981-maker.github.io/dj-qunt/">
+      <span class="dj-u-dot">DJ</span>
+      <span>Dongju QUNT Lab</span>
+    </a>
+    <nav class="dj-u-d1-nav" aria-label="1뎁스 대분류">
+      <button type="button" class="dj-u-d1-btn " data-d1="danta" onclick="window.__switchDepth1('danta', this)">실전 단타</button><button type="button" class="dj-u-d1-btn " data-d1="perf" onclick="window.__switchDepth1('perf', this)">테이프 · 엔진 성적</button><button type="button" class="dj-u-d1-btn " data-d1="chief" onclick="window.__switchDepth1('chief', this)">군단장 리그</button><button type="button" class="dj-u-d1-btn active" data-d1="research" onclick="window.__switchDepth1('research', this)">알고리즘 · 리포트</button>
+    </nav>
+    <a class="dj-u-crypto-link" href="/crypto/">암호화폐 영역 ↗</a>
+    <div class="dj-u-bgbar" role="group" aria-label="배경색 변경">
+      <button type="button" class="dj-u-bgbtn active" onclick="window.__setDocBg('white', this)">화이트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('warm', this)">웜톤</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('soft', this)">소프트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('dark', this)">다크</button>
+    </div>
+  </div>
+  <div class="dj-u-row2">
+    <div class="dj-u-row2-in" aria-label="연구·랭킹 중분류">
+      <nav class="dj-u-d2-group" data-d1="danta" aria-label="실전 단타"><a class="dj-u-d2-btn " data-menu="danta-daily" href="https://tron1981-maker.github.io/danta-daily/">일별 단타 내역</a><a class="dj-u-d2-btn " data-menu="danta-engine-daily" href="https://tron1981-maker.github.io/engine-daily/?source=danta">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="danta-auto" href="https://tron1981-maker.github.io/danta-auto/">자동 매매</a><a class="dj-u-d2-btn " data-menu="danta-manual" href="https://tron1981-maker.github.io/danta-manual/">수동 매매</a><a class="dj-u-d2-btn " data-menu="danta-compare" href="https://tron1981-maker.github.io/danta-compare/">자동 vs 수동 비교</a><a class="dj-u-d2-btn " data-menu="danta-charts" href="https://tron1981-maker.github.io/danta-charts/">단타 수익 그래프</a></nav><nav class="dj-u-d2-group" data-d1="perf" aria-label="테이프 · 엔진 성적"><a class="dj-u-d2-btn " data-menu="tape-replay" href="https://tron1981-maker.github.io/tape-replay/">테이프 종목분석</a><a class="dj-u-d2-btn " data-menu="engine-daily" href="https://tron1981-maker.github.io/engine-daily/">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="engine-rank-chart" href="https://tron1981-maker.github.io/engine-rank-chart/">엔진 순위 차트</a><a class="dj-u-d2-btn " data-menu="retired-engines" href="https://tron1981-maker.github.io/retired-engines/">폐기 · 휴면 보관소</a><a class="dj-u-d2-btn " data-menu="ranking-period" href="https://tron1981-maker.github.io/dj-qunt/#ranking-period">기간별 수익률</a><a class="dj-u-d2-btn " data-menu="ranking-pre" href="https://tron1981-maker.github.io/dj-qunt/#ranking-pre">프리장 랭킹</a><a class="dj-u-d2-btn " data-menu="ranking-reg" href="https://tron1981-maker.github.io/dj-qunt/#ranking-reg">본장 랭킹</a></nav><nav class="dj-u-d2-group" data-d1="chief" aria-label="군단장 리그"><a class="dj-u-d2-btn " data-menu="chief-league" href="https://tron1981-maker.github.io/chief-league/">군단장 수익률 · 1년 관찰</a><a class="dj-u-d2-btn " data-menu="chief-commands" href="https://tron1981-maker.github.io/chief-commands/">일일 작전 · 티커 지휘소</a><a class="dj-u-d2-btn " data-menu="chief-rosters" href="https://tron1981-maker.github.io/chief-rosters/">5인 진용 · 인물 도감</a></nav><nav class="dj-u-d2-group active" data-d1="research" aria-label="알고리즘 · 리포트"><a class="dj-u-d2-btn " data-menu="algo" href="https://tron1981-maker.github.io/dj-qunt/#algo">버전별 알고리즘</a><a class="dj-u-d2-btn active" data-menu="reports" href="https://tron1981-maker.github.io/dj-qunt/#reports">인터랙티브 리포트</a></nav>
+    </div>
+  </div>
+  <div class="dj-u-row3">
+    <div class="dj-u-row3-in">
+      <div class="dj-bc-trail"><a href="https://tron1981-maker.github.io/dj-qunt/">Dongju QUNT Lab 홈</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/dj-qunt/#reports" id="djBcDepth1">알고리즘 · 리포트</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/dj-qunt/#reports">인터랙티브 리포트</a><span class="dj-sep">›</span><a href="/v50-intraday-vwap/">오전장 VWAP 1분봉 단타</a><span class="dj-sep">›</span><span class="dj-bc-cur">v_44 선행모델</span></div>
+      <div class="dj-u-row3-right">
+        <div class="dj-sib-group"><a class="dj-sib-btn " href="/v50-intraday-vwap/">v_50 최종우승</a><a class="dj-sib-btn active" href="/v50-intraday-vwap/report_v_44.html">v_44 선행모델</a><a class="dj-sib-btn " href="/v50-intraday-vwap/report_v_49.html">v_49 부검비교</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<script id="dj-qunt-unified-script">
+  window.__switchDepth1 = function(d1) {
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d1-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-d1') === d1);
+    });
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-group').forEach(g => {
+      g.classList.toggle('active', g.getAttribute('data-d1') === d1);
+    });
+  };
+  (function() {
+    try {
+      var hdr = document.getElementById('dj-qunt-unified-header');
+      if (hdr && hdr.getAttribute('data-active-menu') === 'engine-daily') {
+        var sp = new URLSearchParams(location.search || '');
+        if (sp.get('source') === 'danta') {
+          window.__switchDepth1('danta');
+          document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-btn').forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('data-menu') === 'danta-engine-daily');
+          });
+          var bc1 = document.getElementById('djBcDepth1');
+          if (bc1) { bc1.textContent = '실전 단타'; bc1.href = '/danta-daily/'; }
+        }
+      }
+    } catch (e) {}
+  })();
+  window.__setDocBg = function(mode, btn) {
+    if (mode === 'white') {
+      document.documentElement.removeAttribute('data-bg');
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.setAttribute('data-bg', mode);
+      document.documentElement.classList.toggle('light', mode !== 'dark');
+    }
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-bgbtn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const shell = document.getElementById('appShell');
+    if (shell) shell.setAttribute('data-bg', mode);
+    if (typeof window.setBgMode === 'function') {
+      try { window.setBgMode(mode, null); } catch (e) {}
+    }
+    if (window.Plotly) {
+      const isDark = mode === 'dark';
+      const paper = isDark ? '#0f172a' : '#ffffff';
+      const plot = isDark ? '#0b1120' : '#ffffff';
+      const fc = isDark ? '#f1f5f9' : '#0c1220';
+      document.querySelectorAll('.js-plotly-plot').forEach(gd => {
+        try { Plotly.relayout(gd, { paper_bgcolor: paper, plot_bgcolor: plot, 'font.color': fc }); } catch (e) {}
+      });
+    }
+    window.dispatchEvent(new Event('themechange'));
+  };
+  document.documentElement.classList.add('light');
+</script>
+
+
+<div class="container">
+    <div class="header">
+      <div>
+        <h1>📊 백테스트 성과 · gs_quant 리스크 인터랙티브 리포트 — v_44</h1>
+        <div class="subtitle">
+          종목: <b>SMTK, PEPG, SHFS, MI, YMAT</b> &nbsp;|&nbsp;
+          타임프레임: <b>1min</b> &nbsp;|&nbsp;
+          벤치마크: <b>SPY</b> &nbsp;|&nbsp;
+          gs_quant 롤링 윈도우: <b>20거래일</b> &nbsp;|&nbsp;
+          In-Sample: 2026-10-01 ~ 2026-11-09 &nbsp;|&nbsp;
+          Sealed OOS: 2026-11-09 ~ 2026-11-17 &nbsp;|&nbsp;
+          생성: 2026-11-22 01:07:15
+        </div>
+      </div>
+      <div class="badge badge-pass">✅ JUDGE PASS (CONFIRMED_SUCCESS)</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">전체 누적 수익률</div>
+        <div class="kpi-val pos">+4.51%</div>
+        <div class="kpi-sub">SPY: -4.01% (초과 +8.52%p)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CAGR (In-Sample / OOS)</div>
+        <div class="kpi-val">+17.44%</div>
+        <div class="kpi-sub">Sealed OOS CAGR: +172.52%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">gs_quant 연율화 변동성</div>
+        <div class="kpi-val">11.93%</div>
+        <div class="kpi-sub">SPY 변동성: 15.83%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">gs_quant 샤프 비율</div>
+        <div class="kpi-val pos">3.339</div>
+        <div class="kpi-sub">SPY 샤프: -1.688</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">gs_quant 최대낙폭 (MDD)</div>
+        <div class="kpi-val neg">-2.21%</div>
+        <div class="kpi-sub">SPY MDD: -6.51%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">벤치마크 베타 (β vs SPY)</div>
+        <div class="kpi-val">-0.116</div>
+        <div class="kpi-sub">최근 20일 롤링 β: -0.178</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">벤치마크 상관계수 (ρ vs SPY)</div>
+        <div class="kpi-val">-0.154</div>
+        <div class="kpi-sub">최근 20일 롤링 ρ: -0.244</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">심판관 CALMAR / 승률</div>
+        <div class="kpi-val">5.8480</div>
+        <div class="kpi-sub">목표 &ge; 1.50 | 13회 (승률 53.9%)</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div style="height:1380px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="d7eeb16c-71b1-46b0-880f-8b6a9cdb6ca2" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d7eeb16c-71b1-46b0-880f-8b6a9cdb6ca2")) {                    Plotly.newPlot(                        "d7eeb16c-71b1-46b0-880f-8b6a9cdb6ca2",                        [{"hovertemplate":"%{y:.2f}","line":{"color":"#64748b","dash":"dot","width":1.9},"name":"\ubca4\uce58\ub9c8\ud06c (SPY)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"2bqPbnwuWUDZuo9ufC5ZQB7ZzEbXUFlAmNY6v55AWUD3LDpGayVZQO0dxN7uS1lA7R3E3u5LWUDtHcTe7ktZQJFXjKEuBllACG0T9tMXWUDyiveGntFYQPKK94ae0VhARYlyqUHmWEBXWrF+vQdZQGbwO6dRvFhA5OZ7V4KZWEDk5ntXgplYQIdVEjFWvlhAimGFsJHTWED+G3fEm7xYQP3MtGBJS1hA\u002fcy0YElLWEA2kRtfo15YQGOAHXPFxFhATITJTmKxV0Bpy0v6rMFXQGnLS\u002fqswVdAfEp6NCKrV0ANDdMW4fpXQDD9iG6l\u002f1dAMP2IbqX\u002fV0Aw\u002fYhupf9XQDD9iG6l\u002f1dAMP2IbqX\u002fV0A="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{y:.2f}","line":{"color":"#1d4ed8","width":2.8},"name":"\uc804\ub7b5 (v_44)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAWUAAAAAAAABZQAAAAAAAAFlAAAAAAAAAWUAAAAAAAABZQAAAAAAAAFlAAAAAAAAAWUAH2XF7\u002fjNZQKLIxMbE0VhAosjExsTRWECiyMTGxNFYQPC2fKjJ8FhA8LZ8qMnwWEDwtnyoyfBYQEJSvF6hW1lAQlK8XqFbWUCpO2\u002fqDF5ZQKk7b+oMXllAqTtv6gxeWUCpO2\u002fqDF5ZQKk7b+oMXllAqTtv6gxeWUCpO2\u002fqDF5ZQKk7b+oMXllAUo1HlcudWUBSjUeVy51ZQFKNR5XLnVlADEmpBjFvWUAMSakGMW9ZQIajQjIsa1lALVpzficNWUABJ+hfO3FZQAEn6F87cVlAok79G2EgWkA="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{text}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#dc2626","line":{"color":"#991b1b","width":2.0},"size":10,"symbol":"x"},"mode":"markers","name":"\uc190\uc2e4 \ubd80\uac80 Top-5 \uccad\uc0b0\uc810","text":["\uc190\uc2e4 #1 (2026-11-09~2026-11-09): -2.34% [WHIPSAW_CHOP]","\uc190\uc2e4 #2 (2026-10-13~2026-10-13): -0.74% [WHIPSAW_CHOP]","\uc190\uc2e4 #3 (2026-10-13~2026-10-13): -0.70% [WHIPSAW_CHOP]","\uc190\uc2e4 #4 (2026-10-23~2026-10-23): -0.57% [WHIPSAW_CHOP]","\uc190\uc2e4 #5 (2026-11-09~2026-11-09): -0.24% [WHIPSAW_CHOP]"],"x":["2026-11-09T00:00:00","2026-10-13T00:00:00","2026-10-13T00:00:00","2026-10-23T00:00:00","2026-11-09T00:00:00"],"y":[101.73736731082698,99.27763528077278,99.27763528077278,101.46953831541636,101.73736731082698],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{y:.2f}%","line":{"color":"#64748b","dash":"dot","width":1.4},"name":"SPY \uc218\uc911 \ub099\ud3ed (%)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6AwES7sE0L8APlDqq3Dlv2D9AM3vYrO\u002fYP0Aze9is79g\u002fQDN72Kzv5L0dTSPbvK\u002fQFFovqAm7L\u002fmXJyAn2j\u002fv+ZcnICfaP+\u002fDv7QilBQ+r9W+IRXFgzyv5osXSJrVQLAusxVCnChBsC6zFUKcKEGwKRIXxaoFQLAUOCWm2Pt\u002fr8kaV8QRUwCwJknxtWqJBDAmSfG1aokEMACJbRRz+UNwNmbFFtRSgHA+LT4omSkGcDNEhxO+qIYwM0SHE76ohjAruQp7iYHGsC4J5M2IxsVwHxp8knRzxTAfGnySdHPFMB8afJJ0c8UwHxp8knRzxTAfGnySdHPFMA="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tozeroy","fillcolor":"rgba(220, 38, 38, 0.14)","hovertemplate":"%{y:.2f}%","line":{"color":"#dc2626","width":2.0},"name":"\uc804\ub7b5 \uc218\uc911 \ub099\ud3ed (%)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vx6yzlaLqvC\u002fHrLOVouq8L8ess5Wi6rwvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApP\u002fnlr295r+k\u002f+eWvb3mv3iLVwfHs+i\u002fYedKiCOlAcAAy3fI2b7lvwDLd8jZvuW\u002fAAAAAAAAAAA="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"%{y:.2f}%","line":{"color":"#c2410c","dash":"dash","width":1.8},"name":"gs_quant \ub864\ub9c1 MDD (20d, %)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fOvLXQMRb+L868tdAxFv4vzry10DEW\u002fi\u002fYedKiCOlAcBh50qII6UBwGHnSogjpQHAYedKiCOlAcA="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"%{y:.2f}%","line":{"color":"#64748b","dash":"dot","width":1.4},"name":"SPY \ub864\ub9c1 \ubcc0\ub3d9\uc131 (%)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fNf\u002fPAPspIUBd6Tp4aY4jQHjVrbTQpyJASswFJqItIkC5D33JoBYiQGBKz\u002f+V9iNA9v8Wjf2oI0DpAqjqFA0jQIsYYGCDKiNA9uH4PJ7XIkCbABP3Q3wiQKx8BGFrSSVArHwEYWtJJUCCUSDHLfMkQO1Xj6n2nShALuGjoDN6M0A41sDT+U8zQDjWwNP5TzNAwbZVYHlHM0DVz9EzA+czQLakzarx2TNA1P6k73SWM0DU\u002fqTvdJYzQBnhlFnIgzNAiMTHrz9aM0A="},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"%{y:.2f}%","line":{"color":"#6d28d9","width":2.2},"name":"\uc804\ub7b5 \ub864\ub9c1 \ubcc0\ub3d9\uc131 (%)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fHgwhzFsbIkAWDQ2U7TAhQOKRRgz3JyFARnrPWjFtIEAUuAntxpAfQFevYpqDkSRAcnSl2sTiI0AsWrDaPUIjQGSFPZH6sSJAJMhTHrEtIkBGal40z7MhQEZqXjTPsyFARmpeNM+zIUBGal40z7MhQEZqXjTPsyFATprQUNnRIkBOmtBQ2dEiQE6a0FDZ0SJAo\u002fXVlbP3IkBKy0Ox790dQD4Yh5sS7x1AoIxePG6lIkCIAub43FglQIgC5vjcWCVA0n1Ob3QgLEA="},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"%{y:.2f}","line":{"color":"#64748b","dash":"dot","width":1.3},"name":"SPY \ub864\ub9c1 \uc0e4\ud504","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H86BdrZCo\u002f6v1rDnGrkPfq\u002fbMh\u002fi7Y\u002f6r9yUHy0WpbPP+vv1tmzD\u002fu\u002fQvEeKU4iA8B64\u002f7jIf4CwLwN7FOrhPa\u002f0nqFkVyM7r\u002fnBdDUJosCwELGNfsz5wzA1u0La7D+EMANcz1uoi0NwGOeqBlRDvi\u002fGaCNEoQjCMC4a9ohubYHwFbV0vit4AjASx1NXEP2BcDi9+DQIHACwF0VnkSOcf2\u002fNsF7CwDX\u002fb9ndH9mnQABwH3nsYDYywHASFgybYTD+78="},"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"%{y:.2f}","line":{"color":"#059669","width":2.2},"name":"\uc804\ub7b5 \ub864\ub9c1 \uc0e4\ud504","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H\u002f\u002fshrwmB\u002f+v+rESVSfueO\u002fmwg\u002fhhts4b\u002fzLPFq8D7hv1FdHFLr0QVAZWD6YeVqBUC5Rl04vKgFQEQYgfVMdwNApsTKE9MzA0DTRUT4CLgDQNNFRPgIuANAuiFecZF4BUDTRUT4CLgDQNNFRPgIuANARbdWz9uWEEBFt1bP25YQQOX\u002fk1I2zgZA4VTJNbWNEEBt8fmHegYVQJDvTDD2WxRAAoT+H4A25T\u002fAdkyXxVAJQOOA3bpnLQdAZvsUbWRPDEA="},"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"\u03b2 = %{y:.3f}","line":{"color":"#d97706","width":2.2},"name":"\ub864\ub9c1 \ubca0\ud0c0 (\u03b2 vs SPY)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fwA838+dH5D9cFfH6e+PaPxx7gABNads\u002fqVD8twGS2j8RkEl1cefYPzf+z8UAQKW\u002fy4O\u002fxz+RoL9LMuP1zPugvwRp40qjbaS\u002f+Rwk3lxvpr9o0KkN5CakvymYProKwn+\u002fKZg+ugrCf7\u002fPzE0IEZ14v\u002fpk6MhtDZG\u002fhv\u002fboklZwb+hqbnVBXbBv6GpudUFdsG\u002f\u002ftco3Zdewr\u002fXpklrUWnHv2rPCjUtgce\u002fEjDkYgTAyb+GTbaNCP3Iv\u002fvhCFM4B8m\u002fd81C\u002fny7xr8="},"type":"scatter","xaxis":"x5","yaxis":"y5"},{"hovertemplate":"\u03c1 = %{y:.3f}","line":{"color":"#0d9488","dash":"dashdot","width":2.0},"name":"\ub864\ub9c1 \uc0c1\uad00\uacc4\uc218 (\u03c1 vs SPY)","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fCldN9os54z+L\u002f7FPhZbeP2aYXdKZzt0\u002fr+EU715n3T8VG4iBzIrcPwubMNzwn6S\u002f4M36xBxhoL+2fte768ygv9XeO4VY8aS\u002fpUC12xNBp782IAWvFQulv\u002fqN0V4dGIO\u002f+o3RXh0Yg7\u002fD8kN7AiF9v9aIBfqXtpe\u002fSzZ1Znv00b98CWlEC+vRv3wJaUQL69G\u002f3RDduNmr0r\u002fOyZzXhDPfv35C3R7cLN+\u002fiywlpd4M27+Eh4yBzO3Wv9dptGZA4da\u002fRRpEoihIz78="},"type":"scatter","xaxis":"x5","yaxis":"y5"},{"hovertemplate":"SMTK: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2563eb","width":1.0},"name":"\ube44\uc911: SMTK","stackgroup":"weights","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsJI1fxlqaj8="},"type":"scatter","xaxis":"x6","yaxis":"y6"},{"hovertemplate":"PEPG: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7c3aed","width":1.0},"name":"\ube44\uc911: PEPG","stackgroup":"weights","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPpSLmiNOgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAESuyWvf0Yc\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"type":"scatter","xaxis":"x6","yaxis":"y6"},{"hovertemplate":"SHFS: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#d97706","width":1.0},"name":"\ube44\uc911: SHFS","stackgroup":"weights","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABdKHnOxANDPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOcWlTZDt0c\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyqr9BwFMgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACk+jyGaC1dPwAAAAAAAAAAAAAAAAAAAAA="},"type":"scatter","xaxis":"x6","yaxis":"y6"},{"hovertemplate":"MI: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#059669","width":1.0},"name":"\ube44\uc911: MI","stackgroup":"weights","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADT83wJPT2I\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"type":"scatter","xaxis":"x6","yaxis":"y6"},{"hovertemplate":"YMAT: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#db2777","width":1.0},"name":"\ube44\uc911: YMAT","stackgroup":"weights","x":["2026-10-01T00:00:00.000000000","2026-10-02T00:00:00.000000000","2026-10-05T00:00:00.000000000","2026-10-06T00:00:00.000000000","2026-10-07T00:00:00.000000000","2026-10-08T00:00:00.000000000","2026-10-09T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-10-13T00:00:00.000000000","2026-10-14T00:00:00.000000000","2026-10-15T00:00:00.000000000","2026-10-16T00:00:00.000000000","2026-10-19T00:00:00.000000000","2026-10-20T00:00:00.000000000","2026-10-21T00:00:00.000000000","2026-10-22T00:00:00.000000000","2026-10-23T00:00:00.000000000","2026-10-26T00:00:00.000000000","2026-10-27T00:00:00.000000000","2026-10-28T00:00:00.000000000","2026-10-29T00:00:00.000000000","2026-10-30T00:00:00.000000000","2026-11-02T00:00:00.000000000","2026-11-03T00:00:00.000000000","2026-11-04T00:00:00.000000000","2026-11-05T00:00:00.000000000","2026-11-06T00:00:00.000000000","2026-11-09T00:00:00.000000000","2026-11-10T00:00:00.000000000","2026-11-11T00:00:00.000000000","2026-11-12T00:00:00.000000000","2026-11-13T00:00:00.000000000","2026-11-16T00:00:00.000000000","2026-11-17T00:00:00.000000000"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEwkomPvIWU\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABXwrvH3tHU\u002fAAAAAAAAAABkIKxdnxZaPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeO14qhMPUz8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"type":"scatter","xaxis":"x6","yaxis":"y6"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"matches":"x6","showticklabels":false,"rangeselector":{"font":{"color":"#0f172a","size":11},"bgcolor":"#f1f5f9","activecolor":"#bfdbfe","buttons":[{"count":1,"label":"1M","step":"month","stepmode":"backward"},{"count":3,"label":"3M","step":"month","stepmode":"backward"},{"count":6,"label":"6M","step":"month","stepmode":"backward"},{"count":1,"label":"1Y","step":"year","stepmode":"backward"},{"label":"ALL","step":"all"}]},"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis":{"anchor":"x","domain":[0.7648,1.0],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"\uc790\uc0b0\uc9c0\uc218"}},"xaxis2":{"anchor":"y2","domain":[0.0,1.0],"matches":"x6","showticklabels":false,"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis2":{"anchor":"x2","domain":[0.5984,0.7328],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"\ub099\ud3ed (%)"}},"xaxis3":{"anchor":"y3","domain":[0.0,1.0],"matches":"x6","showticklabels":false,"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis3":{"anchor":"x3","domain":[0.4488,0.5664],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"\uc5f0\ubcc0\ub3d9\uc131 (%)"}},"xaxis4":{"anchor":"y4","domain":[0.0,1.0],"matches":"x6","showticklabels":false,"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis4":{"anchor":"x4","domain":[0.29919999999999997,0.41679999999999995],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"Sharpe"}},"xaxis5":{"anchor":"y5","domain":[0.0,1.0],"matches":"x6","showticklabels":false,"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis5":{"anchor":"x5","domain":[0.13279999999999997,0.2672],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"\u03b2 \u002f \u03c1"}},"xaxis6":{"anchor":"y6","domain":[0.0,1.0],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false},"yaxis6":{"anchor":"x6","domain":[0.0,0.10079999999999999],"gridcolor":"#e2e8f0","linecolor":"#cbd5e1","zeroline":false,"title":{"text":"\ube44\uc911"},"range":[0,1.05]},"annotations":[{"font":{"size":16},"showarrow":false,"text":"\u2460 \ub204\uc801 \uc790\uc0b0\uace1\uc120 (\uae30\uc900=100) \u2014 v_44 vs SPY","x":0.5,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u2461 \ub099\ud3ed \ubd84\uc11d \u2014 \uc218\uc911 \ub099\ud3ed(Underwater %) & gs_quant 20\uc77c \ub864\ub9c1 MDD (%)","x":0.5,"xanchor":"center","xref":"paper","y":0.7328,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u2462 gs_quant.timeseries \ub864\ub9c1 \uc5f0\uc728\ud654 \ubcc0\ub3d9\uc131 (20\uc77c, %)","x":0.5,"xanchor":"center","xref":"paper","y":0.5664,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u2463 gs_quant.timeseries \ub864\ub9c1 \uc0e4\ud504 \ube44\uc728 (20\uc77c)","x":0.5,"xanchor":"center","xref":"paper","y":0.41679999999999995,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u2464 gs_quant.timeseries \ubca4\uce58\ub9c8\ud06c(SPY) \ub300\ube44 \ub864\ub9c1 \ubca0\ud0c0(\u03b2) \u00b7 \uc0c1\uad00\uacc4\uc218(\u03c1) (20\uc77c)","x":0.5,"xanchor":"center","xref":"paper","y":0.2672,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u2465 \ud3ec\ud2b8\ud3f4\ub9ac\uc624 \uc790\uc0b0\ubcc4 \ub178\ucd9c \ube44\uc911 (Exposure Weights, 0~1)","x":0.5,"xanchor":"center","xref":"paper","y":0.10079999999999999,"yanchor":"bottom","yref":"paper"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x","y":1,"yanchor":"top","yref":"y domain"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x2","y":1,"yanchor":"top","yref":"y2 domain"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x3","y":1,"yanchor":"top","yref":"y3 domain"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x4","y":1,"yanchor":"top","yref":"y4 domain"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x5","y":1,"yanchor":"top","yref":"y5 domain"},{"font":{"color":"#1e40af","size":11},"showarrow":false,"text":"Sealed OOS (20%)","x":"2026-11-09T00:00:00","xanchor":"left","xref":"x6","y":1,"yanchor":"top","yref":"y6 domain"}],"shapes":[{"line":{"color":"#94a3b8","dash":"dot"},"type":"line","x0":0,"x1":1,"xref":"x4 domain","y0":0.0,"y1":0.0,"yref":"y4"},{"line":{"color":"rgba(5,150,105,0.55)","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x4 domain","y0":1.0,"y1":1.0,"yref":"y4"},{"line":{"color":"rgba(217,119,6,0.45)","dash":"dot"},"type":"line","x0":0,"x1":1,"xref":"x5 domain","y0":1.0,"y1":1.0,"yref":"y5"},{"line":{"color":"#94a3b8","dash":"dot"},"type":"line","x0":0,"x1":1,"xref":"x5 domain","y0":0.0,"y1":0.0,"yref":"y5"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x2","y0":0,"y1":1,"yref":"y2 domain"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x3","y0":0,"y1":1,"yref":"y3 domain"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x4","y0":0,"y1":1,"yref":"y4 domain"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x5","y0":0,"y1":1,"yref":"y5 domain"},{"fillcolor":"rgba(37, 99, 235, 0.06)","layer":"below","line":{"color":"#2563eb","dash":"dash","width":1.5},"type":"rect","x0":"2026-11-09T00:00:00","x1":"2026-11-17T00:00:00","xref":"x6","y0":0,"y1":1,"yref":"y6 domain"}],"font":{"color":"#0f172a"},"margin":{"l":55,"r":35,"t":75,"b":45},"legend":{"font":{"size":11,"color":"#0f172a"},"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"left","x":0.0,"bgcolor":"rgba(255, 255, 255, 0.92)","bordercolor":"#e2e8f0","borderwidth":1},"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","height":1380,"hovermode":"x unified","updatemenus":[{"bgcolor":"#f1f5f9","bordercolor":"#cbd5e1","buttons":[{"args":[{"yaxis.type":"linear"}],"label":"\uc120\ud615 \uc2a4\ucf00\uc77c (Linear)","method":"relayout"},{"args":[{"yaxis.type":"log"}],"label":"\ub85c\uadf8 \uc2a4\ucf00\uc77c (Log)","method":"relayout"}],"direction":"right","font":{"color":"#0f172a","size":11},"type":"buttons","x":1.0,"xanchor":"right","y":1.055,"yanchor":"top"}]},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div>
+    </div>
+
+    <div class="chart-box">
+      <div style="height:410px; width:100%;">                            <div id="eb35b3a7-4597-4050-8d9c-23904f5de2c4" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("eb35b3a7-4597-4050-8d9c-23904f5de2c4")) {                    Plotly.newPlot(                        "eb35b3a7-4597-4050-8d9c-23904f5de2c4",                        [{"colorbar":{"len":0.85,"title":{"text":"%"},"x":0.53},"colorscale":[[0.0,"#fda4af"],[0.5,"#f8fafc"],[1.0,"#6ee7b7"]],"hovertemplate":"%{y}\ub144 %{x}: %{z:+.2f}%\u003cextra\u003e\u003c\u002fextra\u003e","text":[["","","","","","","","","","+1.5%","+3.0%",""]],"textfont":{"color":"#0f172a","size":11},"texttemplate":"%{text}","x":["1\uc6d4","2\uc6d4","3\uc6d4","4\uc6d4","5\uc6d4","6\uc6d4","7\uc6d4","8\uc6d4","9\uc6d4","10\uc6d4","11\uc6d4","12\uc6d4"],"y":["2026"],"z":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fWOrOmzqD9z8M7jvNdvAHQAAAAAAAAPh\u002f","shape":"1, 12"},"zmid":0.0,"type":"heatmap","xaxis":"x","yaxis":"y"},{"marker":{"color":"#94a3b8"},"name":"SPY \uc77c\uc218\uc775\ub960","nbinsx":50,"opacity":0.45,"x":{"dtype":"f8","bdata":"UGzdRzc+5z8AAAAAAAAAAACKH1S2DeE\u002fWAsES7sE0L\u002f4j2O13e3av+gbgm0kJeM\u002fAAAAAAAAAAAAAAAAAAAAAOAYXH63O\u002fG\u002fsKhfiPig0T8a2z\u002f1sHzxvwAAAAAAAAAAoK3hdbPJ1D+Q\u002ffLTOc\u002fgP3RCmTMh1fK\u002fQJe5VkeX4b8AAAAAAAAAADgrqa2ktuI\u002f4AOP9Ndz1T+wKE+KAx\u002fXvwZF+YrHofy\u002fAAAAAAAAAABgUJ8M8enTP8Ca\u002fQaWMfo\u002fTIWdtlpfEcDgmacRwjDRPwAAAAAAAAAAuFqW6tK41788szTS1g71P4D4QZsA4bM\u002fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"type":"histogram","xaxis":"x2","yaxis":"y2"},{"marker":{"color":"#2563eb"},"name":"v_44 \uc77c\uc218\uc775\ub960","nbinsx":50,"opacity":0.72,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYg+y4Pf\u002fpPwjy10DEW\u002fi\u002fAAAAAAAAAAAAAAAAAAAAADDprUWpPt8\u002fAAAAAAAAAAAAAAAAAAAAAMh\u002f6ko4xvo\u002fAAAAAAAAAACA5DDeZxajPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOKlraSpp7z8AAAAAAAAAAAAAAAAAAAAA3P7nlr295r8AAAAAAAAAAEDNKkQVmq+\u002fhO4guxIe97\u002fwe+Iq1ff4PwAAAAAAAAAA4hzZg0eDBUA="},"type":"histogram","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.5336]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"autorange":"reversed"},"xaxis2":{"anchor":"y2","domain":[0.6135999999999999,1.0],"title":{"text":"\uc77c\ubcc4 \uc218\uc775\ub960 (%)"},"gridcolor":"#e2e8f0"},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"title":{"text":"\ube48\ub3c4(\uc77c)"},"gridcolor":"#e2e8f0"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"\uc6d4\ubcc4 \uc218\uc775\ub960 \ud788\ud2b8\ub9f5 (Monthly Returns, %)","x":0.2668,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\uc77c\ubcc4 \uc218\uc775\ub960 \ubd84\ud3ec (v_44 vs SPY, %)","x":0.8068,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"line":{"color":"#475569","dash":"dash"},"type":"line","x0":0.0,"x1":0.0,"xref":"x2","y0":0,"y1":1,"yref":"y2 domain"}],"font":{"color":"#0f172a"},"margin":{"l":55,"r":35,"t":55,"b":45},"legend":{"font":{"size":11,"color":"#0f172a"},"orientation":"h","y":1.14,"x":0.62},"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","barmode":"overlay","height":410},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div>
+    </div>
+
+    <div class="section-grid">
+      <div class="table-card">
+        <h3>📐 구간별 gs_quant.timeseries 성과 · 리스크 요약 비교</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>구간 구분</th>
+              <th>거래일수</th>
+              <th>전략 수익률</th>
+              <th>SPY 수익률</th>
+              <th>연율화 변동성</th>
+              <th>SPY 변동성</th>
+              <th>gs_quant Sharpe</th>
+              <th>gs_quant MDD</th>
+              <th>SPY MDD</th>
+              <th>베타 (β)</th>
+              <th>상관계수 (ρ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>전체 구간 (Full)</b></td>
+              <td>34일</td>
+              <td class="pos">+4.51%</td>
+              <td>-4.01%</td>
+              <td>11.93%</td>
+              <td>15.83%</td>
+              <td>3.339</td>
+              <td class="neg">-2.21%</td>
+              <td class="neg">-6.51%</td>
+              <td>-0.116</td>
+              <td>-0.154</td>
+            </tr>
+            <tr>
+              <td><b>In-Sample (앞 80%)</b></td>
+              <td>27일</td>
+              <td class="pos">+2.47%</td>
+              <td>-4.97%</td>
+              <td>8.09%</td>
+              <td>17.19%</td>
+              <td>3.359</td>
+              <td class="neg">-1.52%</td>
+              <td class="neg">-6.41%</td>
+              <td>-0.136</td>
+              <td>-0.288</td>
+            </tr>
+            <tr>
+              <td><b>Sealed OOS (뒤 20% 봉인)</b></td>
+              <td>7일</td>
+              <td class="pos">+1.99%</td>
+              <td>+1.02%</td>
+              <td>22.14%</td>
+              <td>8.51%</td>
+              <td>4.176</td>
+              <td class="neg">-2.21%</td>
+              <td class="neg">-0.37%</td>
+              <td>-0.022</td>
+              <td>-0.009</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-card">
+        <h3>🔬 돈 잃은 거래 분석 (Losing-Trade Autopsy — In-Sample Top 5)</h3>
+        <div class="autopsy-banner">
+          <div><b>지배적 손실 요약:</b> 주요 실패 국면: BEAR_BELOW_SMA200 (3/5건) | 핵심 패턴: WHIPSAW_CHOP (5/5건)</div>
+          <div><b>권장 구조적 방어책:</b> 단기 횡보장 노이즈로 진입 후 7봉 이내 손실 청산 반복 -&gt; 진입 확인 버퍼(예: 연속 2봉 종가 확인 또는 밴드 버퍼) 강화 필요</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>진입일</th>
+              <th>청산일</th>
+              <th>보유기간</th>
+              <th>수익률</th>
+              <th>최대역행(MAE)</th>
+              <th>최대순행(MFE)</th>
+              <th>시장/변동성 국면</th>
+              <th>실패 아키타입</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#1</td><td>2026-11-09</td><td>2026-11-09</td><td>3봉</td><td class='neg'>-2.34%</td><td class='neg'>-2.34%</td><td class='pos'>-0.29%</td><td>BULL_ABOVE_SMA200 / HIGH_VOL_SPIKE</td><td><span class='tag'>WHIPSAW_CHOP</span></td></tr>
+<tr><td>#2</td><td>2026-10-13</td><td>2026-10-13</td><td>1봉</td><td class='neg'>-0.74%</td><td class='neg'>-0.74%</td><td class='pos'>-0.74%</td><td>BEAR_BELOW_SMA200 / HIGH_VOL_SPIKE</td><td><span class='tag'>WHIPSAW_CHOP</span></td></tr>
+<tr><td>#3</td><td>2026-10-13</td><td>2026-10-13</td><td>3봉</td><td class='neg'>-0.70%</td><td class='neg'>-0.70%</td><td class='pos'>-0.37%</td><td>BEAR_BELOW_SMA200 / NORMAL_VOL</td><td><span class='tag'>WHIPSAW_CHOP</span></td></tr>
+<tr><td>#4</td><td>2026-10-23</td><td>2026-10-23</td><td>2봉</td><td class='neg'>-0.57%</td><td class='neg'>-0.57%</td><td class='pos'>-0.15%</td><td>BEAR_BELOW_SMA200 / NORMAL_VOL</td><td><span class='tag'>WHIPSAW_CHOP</span></td></tr>
+<tr><td>#5</td><td>2026-11-09</td><td>2026-11-09</td><td>5봉</td><td class='neg'>-0.24%</td><td class='neg'>-0.52%</td><td class='pos'>-0.14%</td><td>BULL_ABOVE_SMA200 / HIGH_VOL_SPIKE</td><td><span class='tag'>WHIPSAW_CHOP</span></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

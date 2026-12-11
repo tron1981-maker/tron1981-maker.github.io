@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ETH (Ethereum) 롱·숏 분리 Bj Bot 1:1 인풋 설정 · Dongju CRYPTO Lab</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --text-heading: 1.1875rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --surface: #f5f7f7;
+      --border: #dfe5e6;
+      --border-strong: #c5d0d1;
+      --text: #0c1514;
+      --muted: #4b5a59;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e9f5f2;
+      --pos: #047857;
+      --neg: #be123c;
+      --pos-soft: #ecfdf5;
+      --pos-bd: #a7f3d0;
+      --neg-soft: #fef2f2;
+      --neg-bd: #fecaca;
+      --warn: #b45309;
+      --c-ma5: #d97706;
+      --c-ma25: #2563eb;
+      --c-ma75: #0d5c4d;
+    }
+    html[data-bg="warm"] {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --surface: #f2eee7;
+      --border: #e4ddd2;
+      --border-strong: #cfc5b5;
+      --text: #1b1917;
+      --muted: #57534e;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e6f2ee;
+    }
+    html[data-bg="soft"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #e5ebf2;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e2f1ee;
+    }
+    html[data-bg="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --surface: #131f35;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --pos: #34d399;
+      --neg: #fb7185;
+      --pos-soft: rgba(16, 185, 129, 0.14);
+      --pos-bd: rgba(16, 185, 129, 0.35);
+      --neg-soft: rgba(244, 63, 94, 0.14);
+      --neg-bd: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --c-ma5: #fbbf24;
+      --c-ma25: #60a5fa;
+      --c-ma75: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+    }
+    body { padding-bottom: 72px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+
+    #dj-crypto-header {
+      position: sticky;
+      top: 0;
+      z-index: 9990;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .cr-row1 {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cr-brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    html[data-bg="dark"] .cr-brand-mark { color: #0b1120; }
+    .cr-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cr-nav::-webkit-scrollbar { display: none; }
+    .cr-nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 18px 12px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-nav-link:hover { color: var(--text); }
+    .cr-nav-link.active {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+    .cr-nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+    .cr-stock-return {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-stock-return:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cr-bgbar {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .cr-bgbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-bgbtn:hover { color: var(--text); }
+    .cr-bgbtn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.08);
+    }
+    html[data-bg="dark"] .cr-bgbtn.active {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    .cr-row2 {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .cr-row2-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .cr-bc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cr-bc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .cr-bc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .cr-bc-cur {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+      min-width: 0;
+    }
+    .masthead {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .masthead p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    section.block {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    section.block h2 {
+      margin: 0 0 8px;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .sec-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.07);
+    }
+    html[data-bg="dark"] .seg-btn.active {
+      background: #1e293b;
+      color: var(--accent);
+    }
+    .ctrl-select, .ctrl-search {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-height: 36px;
+      outline: none;
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-select:focus, .ctrl-search:focus {
+      border-color: var(--accent);
+    }
+    .hairline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .hl-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .hl-cell:last-child { border-right: none; }
+    .hl-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hl-value {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .hl-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-stage {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .chart-legend-bottom {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      justify-content: center;
+    }
+    .toolbar-end {
+      justify-content: flex-end;
+    }
+    .rule-diagram-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .rule-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .rule-step-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .rule-step-cell:last-child { border-right: none; }
+    .rule-step-cell h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rule-step-cell p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .rule-step-cell strong {
+      color: var(--text);
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .leg-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .leg-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: var(--text-sm);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface); }
+    tbody tr.selectable-row { cursor: pointer; }
+    tbody tr.active-row td { background: var(--accent-soft); }
+    .num { text-align: right; white-space: nowrap; }
+    .st-cell {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-win {
+      background: var(--pos-soft);
+      color: var(--pos);
+      border: 1px solid var(--pos-bd);
+    }
+    .st-loss {
+      background: var(--neg-soft);
+      color: var(--neg);
+      border: 1px solid var(--neg-bd);
+    }
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: var(--text-body);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .primary-cta:hover { background: var(--accent-hover); }
+    html[data-bg="dark"] .primary-cta { color: #0b1120; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    @media (max-width: 1040px) {
+      .cr-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+      .cr-nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 4px; }
+      .cr-nav-link { padding: 10px 10px; }
+      .cr-row2-in { padding: 7px 18px; }
+      .hairline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hl-cell { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 760px) {
+      .rule-steps-grid { grid-template-columns: 1fr; }
+      .rule-step-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .rule-step-cell:last-child { border-bottom: none; }
+      #dj-crypto-header { position: static; }
+      .wrap { padding: 20px 16px 0; }
+      .cr-row1 { padding: 10px 14px; gap: 8px 10px; }
+      .cr-brand { font-size: 1rem; gap: 8px; }
+      .cr-bgbar { max-width: 100%; }
+      .cr-bgbtn { padding: 4px 7px; }
+      .cr-nav { flex-wrap: wrap; overflow-x: visible; gap: 4px 6px; }
+      .cr-nav-link { padding: 8px 8px; }
+      .cr-nav-divider { display: none; }
+      .cr-row2-in { padding: 7px 14px; }
+      .hairline-grid { grid-template-columns: 1fr; }
+      .hl-cell { border-right: none; }
+      .hl-cell:last-child { border-bottom: none; }
+      .chart-stage { padding: 14px; min-width: 0; max-width: 100%; }
+      .seg-btn { white-space: normal; text-align: center; padding: 6px 9px; }
+      .ctrl-pair { width: 100%; min-width: 0; }
+      .ctrl-select, .ctrl-search { max-width: 100%; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="dj-crypto-header">
+    <div class="cr-row1">
+      <a class="cr-brand" href="/crypto/" data-rel-home="1">
+        <span class="cr-brand-mark">CR</span>
+        <span>Dongju CRYPTO Lab</span>
+      </a>
+      <nav class="cr-nav" aria-label="암호화폐 연구 네비게이션">
+        <a class="cr-nav-link" href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+        <a class="cr-nav-link active" href="/crypto/bj-bot-3commas/" data-rel-bjbot="1">3Commas Bj Bot 시총10 최적화</a>
+        <a class="cr-nav-link" href="/crypto/testa-btc-1d/" data-rel-testa="1">테스타 3이평선 BTC 백테스트</a>
+        <span class="cr-nav-divider" aria-hidden="true"></span>
+        <a class="cr-stock-return" href="/dj-qunt/#algo">미국주식 퀀트 홈 ↗</a>
+      </nav>
+      <div class="cr-bgbar" role="group" aria-label="배경색 변경">
+        <button type="button" class="cr-bgbtn active" data-bg-mode="white" onclick="setCryptoBg('white', this)">화이트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="warm" onclick="setCryptoBg('warm', this)">웜톤</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="soft" onclick="setCryptoBg('soft', this)">소프트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="dark" onclick="setCryptoBg('dark', this)">다크</button>
+      </div>
+    </div>
+    <div class="cr-row2">
+      <div class="cr-row2-in">
+        <div class="cr-bc">
+          <a href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+          <span>›</span>
+          <span class="cr-bc-cur">ETH (Ethereum) › 롱·숏 분리 인풋 설정</span>
+        </div>
+        <div>24시간 암호화폐 현물 · 무기한 선물 전용 검증 영역 (미국주식 데이터 비혼입)</div>
+      </div>
+    </div>
+  </header>
+  <style>
+    .bj-subnav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .bj-subnav-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .bj-menu-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 0;
+    }
+    .bj-menu-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-menu-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+    .bj-menu-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .bj-ticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      font-size: var(--text-sm);
+    }
+    .bj-ticker-lbl {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .bj-tk-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-tk-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .bj-tk-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    html[data-bg="dark"] .bj-tk-link.active {
+      color: #0b1120;
+    }
+    .bj-coinsub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .bj-coinsub-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-coinsub-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .bj-coinsub-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .workbench-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .nav-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .nav-card-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 18px;
+      color: var(--text);
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .nav-card h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .nav-card p {
+      margin: 0 0 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .nav-card-go {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+      max-width: 100%;
+    }
+    .dual-grid > *, .trap-item > *, .nav-card-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    section.block, .table-wrap, .code-stage, .chart-stage, .hm-grid-wrap {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .panel-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-box h3 {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .panel-box p {
+      margin: 0 0 12px;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* TradingView Bj Bot > 인풋 1:1 Replica */
+    .tv-sheet {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .tv-tf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 13px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .tv-tf-main {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-tf-val {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .tv-tf-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-dialog-head {
+      padding: 14px 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .tv-dialog-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .tv-dialog-title strong {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-dialog-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tv-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .tv-tab {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0 2px 9px;
+      border-bottom: 2px solid transparent;
+    }
+    .tv-tab.active {
+      color: var(--text);
+      font-weight: 800;
+      border-bottom-color: var(--text);
+    }
+    .tv-body {
+      padding: 16px 20px 20px;
+    }
+    .tv-group-hdr {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .tv-group-hdr:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .tv-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 7px 0;
+    }
+    .tv-check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-chk {
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+    }
+    .tv-chk.checked {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .tv-chk.changed {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .tv-chk.checked.changed {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-bg="dark"] .tv-chk.checked.changed {
+      color: #0b1120;
+    }
+    .tv-input-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.15fr) minmax(120px, 0.85fr) minmax(130px, 1fr);
+      align-items: center;
+      gap: 8px 14px;
+      padding: 6px 0;
+    }
+    .tv-input-row.inactive {
+      opacity: 0.62;
+    }
+    .tv-lbl {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--text);
+      font-size: var(--text-body);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-box.changed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tv-caret {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .tv-diff-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .tv-diff-note.changed {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tv-prop-strip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: var(--text-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .tv-prop-strip strong {
+      color: var(--text);
+    }
+
+    .hm-grid-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+    .hm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 640px;
+    }
+    .hm-table th, .hm-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+    .hm-table th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hm-cell-best {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      font-weight: 800;
+    }
+    .trap-list {
+      border-top: 1px solid var(--border);
+    }
+    .trap-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px 24px;
+      align-items: start;
+    }
+    .trap-item h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .trap-item p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .trap-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tm-col {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+    }
+    .tm-col:last-child { border-right: none; }
+    .tm-lbl {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tm-val {
+      font-size: var(--text-body);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-stage {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .code-pre {
+      margin: 0;
+      padding: 18px 20px;
+      max-height: 560px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--card);
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    .hover-readout {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 22px;
+    }
+    .open-link {
+      color: var(--accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .sub-sep {
+      color: var(--border-strong);
+      margin: 0 5px;
+    }
+    @media (max-width: 1020px) {
+      .nav-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dual-grid { grid-template-columns: 1fr; }
+      .trap-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .bj-subnav-in { padding: 0 14px; }
+      .nav-card-grid, .nav-card-grid.cols-2 { grid-template-columns: 1fr; }
+      .trap-metrics { grid-template-columns: 1fr; }
+      .tm-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .tm-col:last-child { border-bottom: none; }
+      .tv-body { padding: 14px; }
+      .tv-tf-banner { padding: 11px 14px; }
+      .tv-dialog-head { padding: 12px 14px 0; }
+      .tv-input-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+      .tv-input-row:last-child { border-bottom: none; }
+      .tv-diff-note { text-align: left; }
+    }
+  </style>
+  <div class="bj-subnav" aria-label="Bj Bot 섹션 및 시총 10개 티커 네비게이션">
+    <div class="bj-subnav-in">
+      <div class="bj-menu-row">
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/" data-bj-route="overview">시총 10대 코인 최적 인풋 종합</a>
+        <a class="bj-menu-link active" href="/crypto/bj-bot-3commas/tickers/" data-bj-route="tickers">10개 티커 타임프레임 비교</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/pine-script/" data-bj-route="pine">버그 수정 전·후 · Pine v5 코드</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/heatmaps/" data-bj-route="heatmaps">과적합 · 9x9 히트맵</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/macro-shield/" data-bj-route="macro">전쟁 · 관세 · 금리 대응</a>
+      </div>
+      <div class="bj-ticker-row">
+        <span class="bj-ticker-lbl">코인 티커별 구분:</span>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/btc/" data-bj-ticker="btc">BTC</a>
+        <a class="bj-tk-link active" href="/crypto/bj-bot-3commas/tickers/eth/" data-bj-ticker="eth">ETH</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/bnb/" data-bj-ticker="bnb">BNB</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/xrp/" data-bj-ticker="xrp">XRP</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/sol/" data-bj-ticker="sol">SOL</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/trx/" data-bj-ticker="trx">TRX</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/doge/" data-bj-ticker="doge">DOGE</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/ada/" data-bj-ticker="ada">ADA</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/link/" data-bj-ticker="link">LINK</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/avax/" data-bj-ticker="avax">AVAX</a>
+      </div>
+      <div class="bj-coinsub-row" aria-label="ETH 하위 구분 페이지">
+        <span class="bj-ticker-lbl">ETH 하위 구분 페이지:</span>
+        <a class="bj-coinsub-link" href="/crypto/bj-bot-3commas/tickers/eth/" data-bj-ticker-sub="eth:overview">ETH 개요 · 버그 전후 비교</a>
+        <a class="bj-coinsub-link" href="/crypto/bj-bot-3commas/tickers/eth/unified/" data-bj-ticker-sub="eth:unified">ETH 롱+숏 통합 인풋 (1차트)</a>
+        <a class="bj-coinsub-link active" href="/crypto/bj-bot-3commas/tickers/eth/split/" data-bj-ticker-sub="eth:split">ETH 롱·숏 분리 인풋 (롱/숏 개별)</a>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>ETH (Ethereum) 롱·숏 분리 전용 TradingView Bj Bot 인풋 설정</h1>
+      <p>ETH의 상승(롱) 추세와 하락(숏) 급락 속도가 다르므로 <strong>롱 전용 최적값</strong>과 <strong>숏 전용 최적값</strong>을 분리해 입력하는 전용 구분 페이지입니다. 원본 Bj Bot 차트 2개로 50:50 분리하거나, 아래 <strong>ETH 전용 버그 수정 비대칭 분리 Pine v5</strong>를 차트 1개에 붙여 100% 복리로 운용할 수 있습니다.</p>
+    </div>
+
+    <div class="workbench-bar">
+      <div class="ctrl-row">
+        <span class="ctrl-label">선정 기준</span>
+        <div class="seg-group" id="spTierGroup">
+          <button type="button" class="seg-btn active" onclick="setSpTier('max_return', this)">최고 수익률 1위 설정 (Max Return)</button>
+          <button type="button" class="seg-btn" onclick="setSpTier('oos_verified', this)">과적합 방지 실전 검증 (Train+OOS 통과)</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">분리 차트 시간 기준</span>
+        <div class="seg-group" id="spModeGroup">
+          <button type="button" class="seg-btn active" data-sp="asym_auto" onclick="setSpMode('asym_auto', this)">동일 차트시간 100% 비대칭 (추천)</button>
+          <button type="button" class="seg-btn" data-sp="cross_50_50" onclick="setSpMode('cross_50_50', this)">교차 차트시간 2차트 50:50</button>
+          <button type="button" class="seg-btn" data-sp="4h" onclick="setSpMode('4h', this)">4시간봉 (4H)</button>
+          <button type="button" class="seg-btn" data-sp="1d" onclick="setSpMode('1d', this)">일봉 (1D)</button>
+          <button type="button" class="seg-btn" data-sp="1h" onclick="setSpMode('1h', this)">1시간봉 (1H)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hairline-grid" id="spKpiGrid"></div>
+
+    <section class="block">
+      <h2>ETH 롱 전용 / 숏 전용 Bj Bot 인풋 창 좌·우 1:1 따라하기</h2>
+      <p class="sec-desc" id="spReplicaDesc">원본 Bj Bot을 그대로 쓰실 때는 트레이딩뷰 차트를 2개 열어 좌측 값을 <strong>롱 전용 차트(Detect Long 체크 · Detect Short 해제)</strong>에, 우측 값을 <strong>숏 전용 차트(Detect Long 해제 · Detect Short 체크)</strong>에 각각 입력하세요.</p>
+      <div class="dual-grid" id="spDualWrap"></div>
+    </section>
+
+    <section class="block">
+      <h2>ETH 롱·숏 분리 운용 시 버그 수정 안 했을 때 vs 버그 수정 했을 때 수익률 비교</h2>
+      <p class="sec-desc">원본 Bj Bot은 1개 차트에서 롱과 숏에 다른 설정값을 넣을 수 없으며 코드 버그(close[1] 지연 · R:R Trigger 순서 역전 · 고정 $10,000 주문)를 포함합니다. 아래 표에서 수정 전후 차이를 확인하세요.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분 · 운용 방식</th>
+              <th>버그 · 스크립트 수정 상태</th>
+              <th class="num">전체 5.15년 수익률</th>
+              <th class="num">최근 OOS (24.11~26)</th>
+              <th class="num">최대 낙폭 (MDD)</th>
+              <th class="num">Sharpe · 거래수</th>
+            </tr>
+          </thead>
+          <tbody id="spBugBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>ETH 전용 롱·숏 비대칭 분리 (버그 수정 완료) Pine Script v5 원클릭 복사</h2>
+      <p class="sec-desc" id="spCodeDesc">위 좌·우 롱·숏 최적값이 이미 기본값으로 입력된 1차트 100% 복리 전용 스크립트입니다. TradingView Pine 에디터에 붙여넣고 안내된 차트 시간에 적용하세요.</p>
+      <div class="code-stage">
+        <div class="code-toolbar">
+          <span class="code-title" id="spCodeTitle">Bj_Bot_Asymmetric_Split_ETH_v5.pine</span>
+          <button type="button" class="primary-cta" style="border:none;cursor:pointer;padding:8px 14px;font-size:var(--text-sm);" onclick="copyTextFromId('spCodeEl', this)">ETH 롱·숏 분리 Pine v5 복사</button>
+        </div>
+        <pre class="code-pre"><code id="spCodeEl"></code></pre>
+      </div>
+    </section>
+    <footer>
+      본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+    </footer>
+  </main>
+  <script>
+    function applyLocalLinks() {
+      if (location.protocol !== 'file:') return;
+      const upCrypto = '../../../../';
+      const upBj = '../../../';
+      document.querySelectorAll('[data-rel-home="1"]').forEach(a => a.setAttribute('href', upCrypto + 'index.html'));
+      document.querySelectorAll('[data-rel-bjbot="1"]').forEach(a => a.setAttribute('href', upBj + 'index.html'));
+      document.querySelectorAll('[data-rel-testa="1"]').forEach(a => a.setAttribute('href', upCrypto + 'testa-btc-1d/index.html'));
+      const routeMap = {
+        overview: upBj + 'index.html',
+        tickers: upBj + 'tickers/index.html',
+        heatmaps: upBj + 'heatmaps/index.html',
+        macro: upBj + 'macro-shield/index.html',
+        pine: upBj + 'pine-script/index.html'
+      };
+      document.querySelectorAll('[data-bj-route]').forEach(a => {
+        const k = a.getAttribute('data-bj-route');
+        if (routeMap[k]) a.setAttribute('href', routeMap[k]);
+      });
+      document.querySelectorAll('[data-bj-ticker]').forEach(a => {
+        const sl = a.getAttribute('data-bj-ticker');
+        a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+      });
+      document.querySelectorAll('[data-bj-ticker-sub]').forEach(a => {
+        const raw = a.getAttribute('data-bj-ticker-sub') || '';
+        const parts = raw.split(':');
+        if (parts.length !== 2) return;
+        const sl = parts[0], sub = parts[1];
+        if (sub === 'overview') a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+        else a.setAttribute('href', upBj + 'tickers/' + sl + '/' + sub + '/index.html');
+      });
+    }
+    function fmtPct(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+    function fmt1(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    }
+    function clsPnL(v) { return Number(v) >= 0 ? 'pos' : 'neg'; }
+    function modeLabel(m) {
+      const map = {
+        unified_ls: '롱+숏 통합',
+        long_only: '롱 전용 단독',
+        short_only: '숏 전용 단독',
+        split_asym_100: '롱·숏 비대칭 분리 (100%)',
+        split_dual_50_50: '롱·숏 독립 2차트 (50:50)'
+      };
+      return map[m] || m;
+    }
+    function timeFilterLabel(p) {
+      if (!p || !p.use_time_filter) return 'OFF (24시간 진입)';
+      const m = p.time_filter_mode || 'tv_default';
+      if (m === 'weekend') return 'ON (토·일 UTC 진입 차단)';
+      if (m === 'us_macro') return 'ON (미국지표 12-16 UTC 차단)';
+      return 'ON (TV 기본 0000-0300 차단)';
+    }
+    function themeColors() {
+      const mode = document.documentElement.getAttribute('data-bg') || 'white';
+      const isDark = mode === 'dark';
+      return {
+        isDark,
+        plotBg: isDark ? '#0b1120' : (mode === 'warm' ? '#fcfbf9' : (mode === 'soft' ? '#f8fafc' : '#ffffff')),
+        grid: isDark ? '#1e293b' : '#edf1f2',
+        axis: isDark ? '#94a3b8' : '#5b6b6a',
+        text: isDark ? '#f1f5f9' : '#0c1514',
+        tierB: isDark ? '#34d399' : '#0d5c4d',
+        tierC: isDark ? '#60a5fa' : '#2563eb',
+        tierD: isDark ? '#fbbf24' : '#d97706',
+        tierA: isDark ? '#fb7185' : '#be123c',
+        bh: isDark ? '#64748b' : '#94a3b8',
+        oosBand: isDark ? 'rgba(52, 211, 153, 0.08)' : 'rgba(13, 92, 77, 0.06)',
+        crosshair: isDark ? '#475569' : '#94a3b8'
+      };
+    }
+    function setCryptoBg(mode) {
+      if (mode === 'white') document.documentElement.removeAttribute('data-bg');
+      else document.documentElement.setAttribute('data-bg', mode);
+      document.querySelectorAll('#dj-crypto-header .cr-bgbtn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-bg-mode') === mode);
+      });
+      try { localStorage.setItem('dj_crypto_bg', mode); } catch (e) {}
+      if (typeof onThemeSync === 'function') onThemeSync();
+    }
+    function tfKo(tf) {
+      const k = String(tf || '').toLowerCase();
+      if (k === '1d') return '일봉 (1D · 1일)';
+      if (k === '4h') return '4시간봉 (4H)';
+      if (k === '1h') return '1시간봉 (1H)';
+      return String(tf || '').toUpperCase();
+    }
+
+    function fmtNumInput(v) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return String(v);
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function renderTvInputReplica(opts) {
+      const p = opts.params;
+      const tfText = tfKo(opts.tf);
+      const roleTitle = opts.roleTitle || 'Bj Bot';
+      const roleSub = opts.roleSub || '인풋 탭 순서 그대로 입력';
+      const metricsSub = opts.metricsSub || '';
+      const def = {
+        long_trades: true,
+        short_trades: true,
+        use_limit: true,
+        trail_stop: false,
+        flip: false,
+        set_max_dd: false,
+        rnr: 1,
+        risk_m: 1,
+        swing_lookback: 5,
+        max_perc_dd: 20,
+        atr_len: 14,
+        trail_stop_size: 1,
+        trail_source: 'High/Low',
+        rr_exit: 0,
+        ma_type1: 'EMA',
+        ma_type2: 'EMA',
+        ma_len1: 21,
+        ma_len2: 50,
+        use_time_filter: false
+      };
+
+      const isLong = Boolean(p.long_trades);
+      const isShort = Boolean(p.short_trades);
+      const isLimit = Boolean(p.use_limit);
+      const isTrail = Boolean(p.trail_stop);
+      const isFlip = Boolean(p.flip);
+      const isMaxDd = Boolean(p.set_max_dd);
+      const isTimeF = Boolean(p.use_time_filter);
+
+      const chkRow = (label, val, defVal, customHint) => {
+        const chg = Boolean(val) !== Boolean(defVal);
+        const stateTxt = val ? '체크 (ON)' : '해제 (OFF)';
+        const defTxt = defVal ? '체크' : '해제';
+        const note = customHint || (chg ? `기본 ${defTxt} → ${stateTxt} 변경` : `기본값 유지 (${stateTxt})`);
+        return `
+          <div class="tv-check-row">
+            <span class="tv-check-left">
+              <span class="tv-chk ${val ? 'checked' : ''} ${chg ? 'changed' : ''}" aria-hidden="true">${val ? '✓' : ''}</span>
+              <span>${label}</span>
+            </span>
+            <span class="tv-diff-note ${chg ? 'changed' : ''}">${note}</span>
+          </div>`;
+      };
+
+      const boxRow = (label, val, defVal, isSelect, inactive, inactiveHint) => {
+        const valStr = isSelect ? String(val) : fmtNumInput(val);
+        const defStr = isSelect ? String(defVal) : fmtNumInput(defVal);
+        const chg = !inactive && (valStr !== defStr);
+        let note = '';
+        if (inactive) {
+          note = inactiveHint || `비활성 (기본값 ${defStr} 유지)`;
+        } else if (chg) {
+          note = `기본 ${defStr} → ${valStr} 변경`;
+        } else {
+          note = `기본값 유지 (${defStr})`;
+        }
+        return `
+          <div class="tv-input-row ${inactive ? 'inactive' : ''}">
+            <span class="tv-lbl">${label}</span>
+            <div class="tv-box ${chg ? 'changed' : ''}">
+              <span>${valStr}</span>
+              ${isSelect ? '<span class="tv-caret">▾</span>' : ''}
+            </div>
+            <span class="tv-diff-note ${chg ? 'changed' : ''}">${note}</span>
+          </div>`;
+      };
+
+      const rnrInactive = (!isLimit && (!isTrail || Number(p.rr_exit) === 0));
+      const trailInactive = !isTrail;
+      const maxDdInactive = !isMaxDd;
+
+      return `
+        <div class="tv-sheet">
+          <div class="tv-tf-banner">
+            <div class="tv-tf-main">트레이딩뷰 차트 시간: <span class="tv-tf-val">${tfText}</span></div>
+            <div class="tv-tf-meta">${metricsSub}</div>
+          </div>
+          <div class="tv-dialog-head">
+            <div class="tv-dialog-title">
+              <strong>${roleTitle}</strong>
+              <span class="tv-dialog-sub">${roleSub}</span>
+            </div>
+            <div class="tv-tabs" aria-hidden="true">
+              <span class="tv-tab active">인풋</span>
+              <span class="tv-tab">속성</span>
+              <span class="tv-tab">모습</span>
+              <span class="tv-tab">보임</span>
+            </div>
+          </div>
+          <div class="tv-body">
+            <div class="tv-group-hdr">TRADE VARIABLES</div>
+            ${chkRow('Detect Long Trades', isLong, def.long_trades, opts.longHint)}
+            ${chkRow('Detect Short Trades', isShort, def.short_trades, opts.shortHint)}
+            ${chkRow('Use Limit exit', isLimit, def.use_limit)}
+            ${chkRow('Use ATR Trailing Stop', isTrail, def.trail_stop)}
+            ${chkRow('Allow Reversal Trades', isFlip, def.flip, opts.flipHint)}
+            ${chkRow('Set Max Total DrawDown', isMaxDd, def.set_max_dd, isMaxDd ? '주의: 도달 시 영구 정지' : '기본값 해제 유지 (영구정지 방지)')}
+
+            <div class="tv-group-hdr">RISK MANAGEMENT</div>
+            ${boxRow('Reward to Risk Ratio', p.rnr, def.rnr, false, rnrInactive, 'Limit·Trigger 해제 시 영향 없음 (기본 1 유지 가능)')}
+            ${boxRow('Risk Adjustment', p.risk_m, def.risk_m, false, false)}
+            ${boxRow('Swing Lookback', p.swing_lookback, def.swing_lookback, false, false)}
+            ${boxRow('Max Drawdown (%)', p.max_perc_dd || 20, def.max_perc_dd, false, maxDdInactive, '위 Max DrawDown 해제 시 기본 20 유지')}
+            ${boxRow('ATR length', p.atr_len, def.atr_len, false, false)}
+
+            <div class="tv-group-hdr">TRAILING STOP</div>
+            ${boxRow('ATR Trailing Stop Multiplier', p.trail_stop_size, def.trail_stop_size, false, trailInactive, '위 ATR Trailing Stop 해제 시 기본 1 유지')}
+            ${boxRow('ATR Trailing Stop Source', p.trail_source || 'High/Low', def.trail_source, true, trailInactive, '위 ATR Trailing Stop 해제 시 High/Low 유지')}
+            ${boxRow('R:R To Trigger Exit', p.rr_exit, def.rr_exit, false, trailInactive, '위 ATR Trailing Stop 해제 시 기본 0 유지')}
+
+            <div class="tv-group-hdr">MA TYPE</div>
+            ${boxRow('MA Type #1', p.ma_type1, def.ma_type1, true, false)}
+            ${boxRow('MA Type #2', p.ma_type2, def.ma_type2, true, false)}
+
+            <div class="tv-group-hdr">MA SETTINGS</div>
+            ${boxRow('MA Length #1', p.ma_len1, def.ma_len1, false, p.ma_type1 === 'VWAP', 'VWAP 선택 시 길이 무시 (기본값 유지)')}
+            ${boxRow('MA Length #2', p.ma_len2, def.ma_len2, false, p.ma_type2 === 'VWAP', 'VWAP 선택 시 길이 무시 (기본값 유지)')}
+
+            <div class="tv-group-hdr">TIME SESSION FILTER (인풋 창 하단 스크롤 영역)</div>
+            ${chkRow('Use Time Session Filter', isTimeF, def.use_time_filter, timeFilterLabel(p))}
+          </div>
+          <div class="tv-prop-strip">
+            <span><strong>속성 탭 필수 체크:</strong> 주문 크기 = <strong>자산의 % (100%)</strong> · 초기 자본 10,000 USD · 수수료 0.055%</span>
+            <span>원본 기본 고정주문($10,000) 방치 시 복리 수익 대폭 축소</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildCoinUnifiedPineJs(coinShort, tf, p) {
+      const bStr = v => v ? 'true' : 'false';
+      const tfU = String(tf).toUpperCase();
+      return `//@version=5
+// ============================================================================
+// Bj Bot [Bug-Fixed Edition] : ${coinShort}USDT ${tfU} 롱+숏 통합 최적 설정 사전 입력판
+// 수정 버그: 1) Close/Open 1봉 과거값(close[1]) 지연 수정  2) R:R Trigger 순서 역전 수정
+//           3) 고정 $10,000 주문 -> 자산 100% 1배 복리 수정  4) 3Commas Flip 3초 지연 안전화
+// 차트 시간: 반드시 ${tfKo(tf)} 차트에 적용하세요.
+// ============================================================================
+strategy(
+     "Bj Bot Bug-Fixed [${coinShort} ${tfU} Unified]",
+     "Bj ${coinShort} ${tfU}",
+     overlay=true,
+     precision=3,
+     default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100,
+     initial_capital=10000,
+     commission_type=strategy.commission.percent,
+     commission_value=0.055,
+     slippage=2,
+     currency=currency.USD
+ )
+
+longTrades      = input.bool  (${bStr(p.long_trades)},       "Detect Long Trades",           group="Trade Variables")
+shortTrades     = input.bool  (${bStr(p.short_trades)},      "Detect Short Trades",          group="Trade Variables")
+useLimit        = input.bool  (${bStr(p.use_limit)},         "Use Limit exit",               group="Trade Variables")
+trailStop       = input.bool  (${bStr(p.trail_stop)},        "Use ATR Trailing Stop",        group="Trade Variables")
+FLIP            = input.bool  (${bStr(p.flip)},              "Allow Reversal Trades",        group="Trade Variables")
+
+RnR             = input.float (${fmtNumInput(p.rnr)},        "Reward to Risk Ratio",         group="Risk Management", minval=0.1, step=0.1)
+RiskM           = input.float (${fmtNumInput(p.risk_m)},     "Risk Adjustment",              group="Risk Management", minval=0.1, step=0.1)
+swinglookback   = input.int   (${p.swing_lookback},          "Swing Lookback",               group="Risk Management", minval=1)
+atrLen          = input.int   (${p.atr_len},                 "ATR length",                   group="Risk Management", minval=1)
+
+trailStopSize   = input.float (${fmtNumInput(p.trail_stop_size)}, "ATR Trailing Stop Multiplier", group="Trailing Stop", minval=0.1, step=0.1)
+trailSource     = input.string("${p.trail_source}",          "ATR Trailing Stop Source",     group="Trailing Stop", options=["High/Low", "Close", "Open"])
+rrExit          = input.float (${fmtNumInput(p.rr_exit)},    "R:R To Trigger Exit",          group="Trailing Stop", minval=0.0, step=0.05)
+
+maType1         = input.string("${p.ma_type1}",              "MA Type #1",                   group="MA Type", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+maType2         = input.string("${p.ma_type2}",              "MA Type #2",                   group="MA Type", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+maLength1       = input.int   (${p.ma_len1},                 "MA Length #1",                 group="MA Settings", minval=1)
+maLength2       = input.int   (${p.ma_len2},                 "MA Length #2",                 group="MA Settings", minval=1)
+
+useTimeFilter   = input.bool  (${bStr(p.use_time_filter)},   "Use Time Session Filter",      group="Time Filter")
+timeMode        = input.string("${p.time_filter_mode || 'tv_default'}", "Time Filter Mode",  group="Time Filter", options=["tv_default", "us_macro", "weekend"])
+
+longBotId       = input.string("YOUR_LONG_BOT_ID",           "3Commas Long Bot ID",          group="3Commas Keys")
+shortBotId      = input.string("YOUR_SHORT_BOT_ID",          "3Commas Short Bot ID",         group="3Commas Keys")
+emailToken      = input.string("YOUR_EMAIL_TOKEN",           "3Commas Email Token",          group="3Commas Keys")
+flipDelaySec    = input.int   (3,                            "Flip Entry Delay (sec)",       group="3Commas Keys", minval=1, maxval=10)
+
+FLAT      = strategy.position_size == 0
+LONG      = strategy.position_size > 0
+SHORT     = strategy.position_size < 0
+confirmed = barstate.isconfirmed
+
+_haOpen() =>
+    haClose = (open + high + low + close) / 4.0
+    var float haOpen = na
+    haOpen := na(haOpen[1]) ? (open + close) / 2.0 : (haOpen[1] + haClose[1]) / 2.0
+    haOpen
+
+HaOpen = _haOpen()
+
+getMA(string mtype, int length) =>
+    float res = ta.ema(close, length)
+    if mtype == "HEMA"
+        res := ta.ema(HaOpen, length)
+    else if mtype == "SMA"
+        res := ta.sma(close, length)
+    else if mtype == "HMA"
+        res := ta.hma(close, length)
+    else if mtype == "WMA"
+        res := ta.wma(close, length)
+    else if mtype == "DEMA"
+        e1 = ta.ema(close, length)
+        res := 2.0 * e1 - ta.ema(e1, length)
+    else if mtype == "VWMA"
+        res := ta.vwma(close, length)
+    else if mtype == "VWAP"
+        res := ta.vwap
+    else if mtype == "T3"
+        e1 = ta.ema(close, length)
+        e2 = ta.ema(e1, length)
+        e3 = ta.ema(e2, length)
+        e4 = ta.ema(e3, length)
+        e5 = ta.ema(e4, length)
+        e6 = ta.ema(e5, length)
+        ab = 0.7
+        c1 = -ab * ab * ab
+        c2 = 3.0 * ab * ab + 3.0 * ab * ab * ab
+        c3 = -6.0 * ab * ab - 3.0 * ab - 3.0 * ab * ab * ab
+        c4 = 1.0 + 3.0 * ab + ab * ab * ab + 3.0 * ab * ab
+        res := c1 * e6 + c2 * e5 + c3 * e4 + c4 * e3
+    res
+
+ma1         = getMA(maType1, maLength1)
+ma2         = getMA(maType2, maLength2)
+atr         = ta.atr(atrLen)
+lowestLow   = ta.lowest(low, swinglookback)
+highestHigh = ta.highest(high, swinglookback)
+
+hrUtc     = hour(time, "UTC")
+dowUtc    = dayofweek(time, "UTC")
+isBlocked = timeMode == "weekend" ? (dowUtc == dayofweek.saturday or dowUtc == dayofweek.sunday) : timeMode == "us_macro" ? (hrUtc >= 12 and hrUtc < 16) : (hrUtc >= 6 and hrUtc < 9)
+okTime    = not useTimeFilter or not isBlocked
+
+var bool  lookForExit           = false
+var float tradeStopPrice        = na
+var float tradeTargetPrice      = na
+var float trailingStop          = na
+var float tradeExitTriggerPrice = na
+
+// [BUG FIX #1 & #2] 트리거 먼저 판정 후 당봉 close/open 즉시 반영
+if trailStop and confirmed
+    if LONG and ((rrExit == 0.0) or (high >= tradeExitTriggerPrice))
+        lookForExit := true
+    if SHORT and ((rrExit == 0.0) or (low <= tradeExitTriggerPrice))
+        lookForExit := true
+    if LONG and lookForExit
+        srcL = trailSource == "Close" ? close : trailSource == "Open" ? open : lowestLow
+        candL = srcL - atr * trailStopSize
+        trailingStop := na(trailingStop) ? candL : math.max(trailingStop, candL)
+    if SHORT and lookForExit
+        srcS = trailSource == "Close" ? close : trailSource == "Open" ? open : highestHigh
+        candS = srcS + atr * trailStopSize
+        trailingStop := na(trailingStop) ? candS : math.min(trailingStop, candS)
+
+longStop  = lowestLow - atr * RiskM
+shortStop = highestHigh + atr * RiskM
+longRisk  = close - longStop
+shortRisk = shortStop - close
+
+validShortEntry = ta.crossunder(ma1, ma2) and not na(atr) and (FLAT or (LONG and FLIP)) and confirmed and shortTrades and okTime and shortRisk > 0
+validLongEntry  = ta.crossover(ma1, ma2)  and not na(atr) and (FLAT or (SHORT and FLIP)) and confirmed and longTrades and okTime and longRisk > 0
+
+if validShortEntry
+    tradeStopPrice        := shortStop
+    tradeTargetPrice      := useLimit ? (close - RnR * shortRisk) : na
+    tradeExitTriggerPrice := close - (RnR * shortRisk * rrExit)
+    lookForExit           := trailStop and rrExit == 0.0
+    trailingStop          := tradeStopPrice
+
+if validLongEntry
+    tradeStopPrice        := longStop
+    tradeTargetPrice      := useLimit ? (close + RnR * longRisk) : na
+    tradeExitTriggerPrice := close + (RnR * longRisk * rrExit)
+    lookForExit           := trailStop and rrExit == 0.0
+    trailingStop          := tradeStopPrice
+
+msgLong      = '{"message_type":"bot","bot_id":' + longBotId  + ',"email_token":"' + emailToken + '","delay_seconds":' + str.tostring(flipDelaySec) + '}'
+msgExitLong  = '{"message_type":"bot","bot_id":' + longBotId  + ',"email_token":"' + emailToken + '","delay_seconds":0,"action":"close_at_market_price"}'
+msgShort     = '{"message_type":"bot","bot_id":' + shortBotId + ',"email_token":"' + emailToken + '","delay_seconds":' + str.tostring(flipDelaySec) + '}'
+msgExitShort = '{"message_type":"bot","bot_id":' + shortBotId + ',"email_token":"' + emailToken + '","delay_seconds":0,"action":"close_at_market_price"}'
+
+if validLongEntry
+    strategy.entry("Long", strategy.long, comment="Long", alert_message=SHORT ? "[" + msgExitShort + ", " + msgLong + "]" : msgLong)
+strategy.exit("Long Exit", from_entry="Long", stop=trailStop ? trailingStop : tradeStopPrice, limit=tradeTargetPrice, comment="L Exit", alert_message=msgExitLong)
+
+if validShortEntry
+    strategy.entry("Short", strategy.short, comment="Short", alert_message=LONG ? "[" + msgExitLong + ", " + msgShort + "]" : msgShort)
+strategy.exit("Short Exit", from_entry="Short", stop=trailStop ? trailingStop : tradeStopPrice, limit=tradeTargetPrice, comment="S Exit", alert_message=msgExitShort)
+
+plot(ma1, "MA #1", color=ma1 >= ma1[1] ? #0d5c4d : #be123c, linewidth=2)
+plot(ma2, "MA #2", color=ma2 >= ma2[1] ? #2563eb : #d97706, linewidth=2)`;
+    }
+
+    function buildCoinSplitPineJs(coinShort, tf, pl, ps, allowFlip) {
+      const bStr = v => v ? 'true' : 'false';
+      const tfU = String(tf).toUpperCase();
+      return `//@version=5
+// ============================================================================
+// Bj Bot [Asymmetric Split L/S & Bug-Fixed] : ${coinShort}USDT ${tfU} 롱·숏 분리 전용판
+// 1개 차트(${tfKo(tf)})에서 롱 최적값 + 숏 최적값을 100% 복리로 동시 운용 + 5대 버그 수정 완료
+// ============================================================================
+strategy(
+     "Bj Bot Split L/S [${coinShort} ${tfU}]",
+     "Bj Split ${coinShort}",
+     overlay=true,
+     precision=3,
+     default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100,
+     initial_capital=10000,
+     commission_type=strategy.commission.percent,
+     commission_value=0.055,
+     slippage=2,
+     currency=currency.USD
+ )
+
+enableLong   = input.bool(true,               "Enable Long Engine",              group="General")
+enableShort  = input.bool(true,               "Enable Short Engine",             group="General")
+allowFlip    = input.bool(${bStr(allowFlip)}, "Allow Asymmetric Reversal (FLIP)",group="General")
+
+// ---------------- ${coinShort} LONG Engine Settings ----------------
+lMaType1     = input.string("${pl.ma_type1}", "Long MA Type #1",          group="Long Settings", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+lMaType2     = input.string("${pl.ma_type2}", "Long MA Type #2",          group="Long Settings", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+lMaLen1      = input.int   (${pl.ma_len1},    "Long MA Length #1",        group="Long Settings", minval=1)
+lMaLen2      = input.int   (${pl.ma_len2},    "Long MA Length #2",        group="Long Settings", minval=1)
+lUseLimit    = input.bool  (${bStr(pl.use_limit)},  "Long Use Limit Exit",group="Long Settings")
+lUseTrail    = input.bool  (${bStr(pl.trail_stop)}, "Long Use ATR Trail", group="Long Settings")
+lRnR         = input.float (${fmtNumInput(pl.rnr)}, "Long Reward:Risk",   group="Long Settings", minval=0.1, step=0.1)
+lRiskM       = input.float (${fmtNumInput(pl.risk_m)}, "Long RiskM",      group="Long Settings", minval=0.1, step=0.1)
+lSwing       = input.int   (${pl.swing_lookback},   "Long Swing Lookback",group="Long Settings", minval=1)
+lAtrLen      = input.int   (${pl.atr_len},          "Long ATR Length",    group="Long Settings", minval=1)
+lTrailMult   = input.float (${fmtNumInput(pl.trail_stop_size)}, "Long Trail Mult", group="Long Settings", minval=0.1, step=0.1)
+lTrailSrc    = input.string("${pl.trail_source}",   "Long Trail Source",  group="Long Settings", options=["High/Low","Close","Open"])
+lRrExit      = input.float (${fmtNumInput(pl.rr_exit)}, "Long R:R Trigger", group="Long Settings", minval=0.0, step=0.05)
+lUseTimeF    = input.bool  (${bStr(pl.use_time_filter)}, "Long Use Time Filter", group="Long Settings")
+lTimeMode    = input.string("${pl.time_filter_mode || 'tv_default'}", "Long Time Mode", group="Long Settings", options=["tv_default","us_macro","weekend"])
+
+// ---------------- ${coinShort} SHORT Engine Settings ----------------
+sMaType1     = input.string("${ps.ma_type1}", "Short MA Type #1",         group="Short Settings", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+sMaType2     = input.string("${ps.ma_type2}", "Short MA Type #2",         group="Short Settings", options=["EMA","HEMA","SMA","HMA","WMA","DEMA","VWMA","VWAP","T3"])
+sMaLen1      = input.int   (${ps.ma_len1},    "Short MA Length #1",       group="Short Settings", minval=1)
+sMaLen2      = input.int   (${ps.ma_len2},    "Short MA Length #2",       group="Short Settings", minval=1)
+sUseLimit    = input.bool  (${bStr(ps.use_limit)},  "Short Use Limit Exit", group="Short Settings")
+sUseTrail    = input.bool  (${bStr(ps.trail_stop)}, "Short Use ATR Trail",  group="Short Settings")
+sRnR         = input.float (${fmtNumInput(ps.rnr)}, "Short Reward:Risk",    group="Short Settings", minval=0.1, step=0.1)
+sRiskM       = input.float (${fmtNumInput(ps.risk_m)}, "Short RiskM",       group="Short Settings", minval=0.1, step=0.1)
+sSwing       = input.int   (${ps.swing_lookback},   "Short Swing Lookback", group="Short Settings", minval=1)
+sAtrLen      = input.int   (${ps.atr_len},          "Short ATR Length",     group="Short Settings", minval=1)
+sTrailMult   = input.float (${fmtNumInput(ps.trail_stop_size)}, "Short Trail Mult", group="Short Settings", minval=0.1, step=0.1)
+sTrailSrc    = input.string("${ps.trail_source}",   "Short Trail Source",   group="Short Settings", options=["High/Low","Close","Open"])
+sRrExit      = input.float (${fmtNumInput(ps.rr_exit)}, "Short R:R Trigger", group="Short Settings", minval=0.0, step=0.05)
+sUseTimeF    = input.bool  (${bStr(ps.use_time_filter)}, "Short Use Time Filter", group="Short Settings")
+sTimeMode    = input.string("${ps.time_filter_mode || 'tv_default'}", "Short Time Mode", group="Short Settings", options=["tv_default","us_macro","weekend"])
+
+longBotId    = input.string("YOUR_LONG_BOT_ID",  "3Commas Long Bot ID",   group="3Commas Keys")
+shortBotId   = input.string("YOUR_SHORT_BOT_ID", "3Commas Short Bot ID",  group="3Commas Keys")
+emailToken   = input.string("YOUR_EMAIL_TOKEN",  "3Commas Email Token",   group="3Commas Keys")
+flipDelaySec = input.int   (3,                   "Flip Entry Delay (sec)",group="3Commas Keys", minval=1, maxval=10)
+
+FLAT      = strategy.position_size == 0
+LONG      = strategy.position_size > 0
+SHORT     = strategy.position_size < 0
+confirmed = barstate.isconfirmed
+
+_haOpen() =>
+    haClose = (open + high + low + close) / 4.0
+    var float haOpen = na
+    haOpen := na(haOpen[1]) ? (open + close) / 2.0 : (haOpen[1] + haClose[1]) / 2.0
+    haOpen
+
+HaOpen = _haOpen()
+
+getMA(string mtype, int length) =>
+    float res = ta.ema(close, length)
+    if mtype == "HEMA"
+        res := ta.ema(HaOpen, length)
+    else if mtype == "SMA"
+        res := ta.sma(close, length)
+    else if mtype == "HMA"
+        res := ta.hma(close, length)
+    else if mtype == "WMA"
+        res := ta.wma(close, length)
+    else if mtype == "DEMA"
+        e1 = ta.ema(close, length)
+        res := 2.0 * e1 - ta.ema(e1, length)
+    else if mtype == "VWMA"
+        res := ta.vwma(close, length)
+    else if mtype == "VWAP"
+        res := ta.vwap
+    else if mtype == "T3"
+        e1 = ta.ema(close, length)
+        e2 = ta.ema(e1, length)
+        e3 = ta.ema(e2, length)
+        e4 = ta.ema(e3, length)
+        e5 = ta.ema(e4, length)
+        e6 = ta.ema(e5, length)
+        ab = 0.7
+        c1 = -ab * ab * ab
+        c2 = 3.0 * ab * ab + 3.0 * ab * ab * ab
+        c3 = -6.0 * ab * ab - 3.0 * ab - 3.0 * ab * ab * ab
+        c4 = 1.0 + 3.0 * ab + ab * ab * ab + 3.0 * ab * ab
+        res := c1 * e6 + c2 * e5 + c3 * e4 + c4 * e3
+    res
+
+lMa1 = getMA(lMaType1, lMaLen1)
+lMa2 = getMA(lMaType2, lMaLen2)
+lAtr = ta.atr(lAtrLen)
+lLow = ta.lowest(low, lSwing)
+
+sMa1 = getMA(sMaType1, sMaLen1)
+sMa2 = getMA(sMaType2, sMaLen2)
+sAtr = ta.atr(sAtrLen)
+sHi  = ta.highest(high, sSwing)
+
+hrUtc  = hour(time, "UTC")
+dowUtc = dayofweek(time, "UTC")
+okTime(bool useF, string mode) =>
+    not useF or not (mode == "weekend" ? (dowUtc == dayofweek.saturday or dowUtc == dayofweek.sunday) : mode == "us_macro" ? (hrUtc >= 12 and hrUtc < 16) : (hrUtc >= 6 and hrUtc < 9))
+
+var bool  lLookExit = false
+var bool  sLookExit = false
+var float lStopPx   = na
+var float lTgtPx    = na
+var float lTrailPx  = na
+var float lTrigPx   = na
+var float sStopPx   = na
+var float sTgtPx    = na
+var float sTrailPx  = na
+var float sTrigPx   = na
+
+if LONG and lUseTrail and confirmed
+    if (lRrExit == 0.0) or (high >= lTrigPx)
+        lLookExit := true
+    if lLookExit
+        srcL = lTrailSrc == "Close" ? close : lTrailSrc == "Open" ? open : lLow
+        candL = srcL - lAtr * lTrailMult
+        lTrailPx := na(lTrailPx) ? candL : math.max(lTrailPx, candL)
+
+if SHORT and sUseTrail and confirmed
+    if (sRrExit == 0.0) or (low <= sTrigPx)
+        sLookExit := true
+    if sLookExit
+        srcS = sTrailSrc == "Close" ? close : sTrailSrc == "Open" ? open : sHi
+        candS = srcS + sAtr * sTrailMult
+        sTrailPx := na(sTrailPx) ? candS : math.min(sTrailPx, candS)
+
+rawLongSig  = enableLong  and ta.crossover(lMa1, lMa2)  and not na(lAtr) and okTime(lUseTimeF, lTimeMode) and (close - (lLow - lAtr * lRiskM)) > 0
+rawShortSig = enableShort and ta.crossunder(sMa1, sMa2) and not na(sAtr) and okTime(sUseTimeF, sTimeMode) and ((sHi + sAtr * sRiskM) - close) > 0
+
+validLong  = rawLongSig  and not (FLAT and rawShortSig) and (FLAT or (SHORT and allowFlip)) and confirmed
+validShort = rawShortSig and not (FLAT and rawLongSig)  and (FLAT or (LONG  and allowFlip)) and confirmed
+
+if validLong
+    lStopPx   := lLow - lAtr * lRiskM
+    lRisk      = close - lStopPx
+    lTgtPx    := lUseLimit ? close + lRnR * lRisk : na
+    lTrigPx   := close + lRnR * lRisk * lRrExit
+    lLookExit := lUseTrail and lRrExit == 0.0
+    lTrailPx  := lStopPx
+
+if validShort
+    sStopPx   := sHi + sAtr * sRiskM
+    sRisk      = sStopPx - close
+    sTgtPx    := sUseLimit ? close - sRnR * sRisk : na
+    sTrigPx   := close - sRnR * sRisk * sRrExit
+    sLookExit := sUseTrail and sRrExit == 0.0
+    sTrailPx  := sStopPx
+
+msgLong      = '{"message_type":"bot","bot_id":' + longBotId  + ',"email_token":"' + emailToken + '","delay_seconds":' + str.tostring(flipDelaySec) + '}'
+msgExitLong  = '{"message_type":"bot","bot_id":' + longBotId  + ',"email_token":"' + emailToken + '","delay_seconds":0,"action":"close_at_market_price"}'
+msgShort     = '{"message_type":"bot","bot_id":' + shortBotId + ',"email_token":"' + emailToken + '","delay_seconds":' + str.tostring(flipDelaySec) + '}'
+msgExitShort = '{"message_type":"bot","bot_id":' + shortBotId + ',"email_token":"' + emailToken + '","delay_seconds":0,"action":"close_at_market_price"}'
+
+if validLong
+    strategy.entry("Long", strategy.long, comment="Split Long", alert_message=SHORT ? "[" + msgExitShort + ", " + msgLong + "]" : msgLong)
+strategy.exit("Long Exit", from_entry="Long", stop=lUseTrail ? lTrailPx : lStopPx, limit=lTgtPx, comment="L Exit", alert_message=msgExitLong)
+
+if validShort
+    strategy.entry("Short", strategy.short, comment="Split Short", alert_message=LONG ? "[" + msgExitLong + ", " + msgShort + "]" : msgShort)
+strategy.exit("Short Exit", from_entry="Short", stop=sUseTrail ? sTrailPx : sStopPx, limit=sTgtPx, comment="S Exit", alert_message=msgExitShort)
+
+plot(lMa1, "Long MA1", color=#0d5c4d, linewidth=2)
+plot(lMa2, "Long MA2", color=#2563eb, linewidth=1)
+plot(sMa1, "Short MA1", color=#be123c, linewidth=2)
+plot(sMa2, "Short MA2", color=#d97706, linewidth=1)`;
+    }
+
+    function copyTextFromId(elId, btn) {
+      const txt = document.getElementById(elId).textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '복사 완료 (TradingView Pine 에디터에 붙여넣기)';
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        });
+      }
+    }
+    const TK = {"symbol":"ETHUSDT","slug":"eth","short":"ETH","name":"Ethereum","tier":"대형주 Tier 1","bh_full":{"total_return_pct":-63.03,"cagr_pct":-17.6,"mdd_pct":79.36,"sharpe":0.063,"sortino":0.09,"calmar":-0.222,"final_equity":3697.02,"days":1878},"by_tf":{"1d":{"max_return":{"unified_ls":{"params":{"ma_type1":"SMA","ma_type2":"VWMA","ma_len1":13,"ma_len2":55,"long_trades":true,"short_trades":true,"use_limit":true,"trail_stop":true,"flip":false,"rnr":4.0,"risk_m":1.5,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"sortino":2.243,"calmar":2.345,"pf":17.276,"wr":84.62,"trades":13,"long_n":5,"short_n":8,"avg_hold":117.77,"halted":false,"bh":-63.03},"train":{"ret":480.07,"cagr":78.14,"mdd":44.49,"sharpe":1.355,"sortino":1.793,"calmar":1.757,"pf":10.0,"wr":100.0,"trades":4,"long_n":1,"short_n":3,"avg_hold":246.5,"halted":false,"bh":-34.94},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"sortino":2.724,"calmar":4.144,"pf":9.93,"wr":70.0,"trades":10,"long_n":4,"short_n":6,"avg_hold":53.9,"halted":false,"bh":-43.01}},"long_only":{"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":true,"flip":false,"rnr":2.5,"risk_m":1.5,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":777.25,"cagr":52.56,"mdd":30.66,"sharpe":1.286,"sortino":1.354,"calmar":1.714,"pf":5.51,"wr":80.0,"trades":15,"long_n":15,"short_n":0,"avg_hold":45.47,"halted":false,"bh":-63.03},"train":{"ret":184.02,"cagr":40.9,"mdd":30.66,"sharpe":1.07,"sortino":1.06,"calmar":1.334,"pf":3.066,"wr":72.73,"trades":11,"long_n":11,"short_n":0,"avg_hold":39.91,"halted":false,"bh":-34.94},"oos":{"ret":111.0,"cagr":42.83,"mdd":20.21,"sharpe":1.218,"sortino":1.325,"calmar":2.12,"pf":5.671,"wr":75.0,"trades":4,"long_n":4,"short_n":0,"avg_hold":54.0,"halted":false,"bh":-43.01}},"short_only":{"params":{"ma_type1":"HEMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":5,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":782.23,"cagr":52.72,"mdd":27.64,"sharpe":1.593,"sortino":1.515,"calmar":1.907,"pf":19.423,"wr":85.71,"trades":14,"long_n":0,"short_n":14,"avg_hold":39.0,"halted":false,"bh":-63.03},"train":{"ret":158.09,"cagr":36.54,"mdd":27.64,"sharpe":1.201,"sortino":1.141,"calmar":1.322,"pf":19.681,"wr":87.5,"trades":8,"long_n":0,"short_n":8,"avg_hold":39.75,"halted":false,"bh":-34.94},"oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"sortino":2.082,"calmar":4.037,"pf":19.359,"wr":83.33,"trades":6,"long_n":0,"short_n":6,"avg_hold":38.0,"halted":false,"bh":-43.01}},"split_asym_100":{"allow_flip":true,"long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":true,"flip":false,"rnr":2.5,"risk_m":1.5,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"HEMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":5,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":7309.3,"cagr":131.02,"mdd":39.8,"sharpe":1.999,"sortino":2.752,"calmar":3.292,"pf":10.833,"wr":82.76,"trades":29,"long_n":15,"short_n":14,"avg_hold":40.45,"halted":false,"bh":-63.03},"train":{"ret":652.59,"cagr":94.05,"mdd":39.8,"sharpe":1.6,"sortino":2.138,"calmar":2.363,"pf":3.86,"wr":78.95,"trades":19,"long_n":11,"short_n":8,"avg_hold":38.84,"halted":false,"bh":-34.94},"oos":{"ret":572.56,"cagr":148.43,"mdd":18.44,"sharpe":2.351,"sortino":3.274,"calmar":8.049,"pf":12.337,"wr":80.0,"trades":10,"long_n":4,"short_n":6,"avg_hold":40.8,"halted":false,"bh":-43.01}},"split_dual_50_50":{"long_tf":"1d","short_tf":"1d","long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":true,"flip":false,"rnr":2.5,"risk_m":1.5,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"HEMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":5,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":779.74,"cagr":52.64,"mdd":21.23,"sharpe":1.909,"calmar":2.479,"trades":29},"train":{"ret":171.17,"mdd":21.23,"sharpe":1.496},"oos":{"ret":224.94,"mdd":9.11,"sharpe":2.526}}},"oos_verified":{"unified_ls":{"params":{"ma_type1":"SMA","ma_type2":"VWMA","ma_len1":13,"ma_len2":55,"long_trades":true,"short_trades":true,"use_limit":true,"trail_stop":true,"flip":false,"rnr":4.0,"risk_m":1.5,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"sortino":2.243,"calmar":2.345,"pf":17.276,"wr":84.62,"trades":13,"long_n":5,"short_n":8,"avg_hold":117.77,"halted":false,"bh":-63.03},"train":{"ret":480.07,"cagr":78.14,"mdd":44.49,"sharpe":1.355,"sortino":1.793,"calmar":1.757,"pf":10.0,"wr":100.0,"trades":4,"long_n":1,"short_n":3,"avg_hold":246.5,"halted":false,"bh":-34.94},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"sortino":2.724,"calmar":4.144,"pf":9.93,"wr":70.0,"trades":10,"long_n":4,"short_n":6,"avg_hold":53.9,"halted":false,"bh":-43.01}},"long_only":{"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":1.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":731.99,"cagr":50.99,"mdd":28.46,"sharpe":1.546,"sortino":1.482,"calmar":1.792,"pf":4.26,"wr":86.67,"trades":15,"long_n":15,"short_n":0,"avg_hold":27.67,"halted":false,"bh":-63.03},"train":{"ret":330.96,"cagr":61.58,"mdd":28.46,"sharpe":1.76,"sortino":1.762,"calmar":2.164,"pf":3.524,"wr":81.82,"trades":11,"long_n":11,"short_n":0,"avg_hold":26.0,"halted":false,"bh":-34.94},"oos":{"ret":55.24,"cagr":23.37,"mdd":22.33,"sharpe":0.911,"sortino":0.727,"calmar":1.046,"pf":3.53,"wr":75.0,"trades":4,"long_n":4,"short_n":0,"avg_hold":30.0,"halted":false,"bh":-43.01}},"short_only":{"params":{"ma_type1":"SMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"weekend","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"sortino":1.647,"calmar":2.658,"pf":99.99,"wr":83.33,"trades":12,"long_n":0,"short_n":12,"avg_hold":43.42,"halted":false,"bh":-63.03},"train":{"ret":139.83,"cagr":33.29,"mdd":19.16,"sharpe":1.278,"sortino":1.243,"calmar":1.737,"pf":75.024,"wr":71.43,"trades":7,"long_n":0,"short_n":7,"avg_hold":40.57,"halted":false,"bh":-34.94},"oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"sortino":2.177,"calmar":6.226,"pf":10.0,"wr":100.0,"trades":5,"long_n":0,"short_n":5,"avg_hold":47.4,"halted":false,"bh":-43.01}},"split_asym_100":{"allow_flip":true,"long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":1.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"weekend","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":8724.62,"cagr":139.01,"mdd":28.44,"sharpe":2.423,"sortino":3.319,"calmar":4.887,"pf":23.993,"wr":85.19,"trades":27,"long_n":15,"short_n":12,"avg_hold":33.67,"halted":false,"bh":-63.03},"train":{"ret":1068.32,"cagr":124.21,"mdd":28.44,"sharpe":2.3,"sortino":3.148,"calmar":4.367,"pf":5.398,"wr":77.78,"trades":18,"long_n":11,"short_n":7,"avg_hold":30.28,"halted":false,"bh":-34.94},"oos":{"ret":507.4,"cagr":136.63,"mdd":21.75,"sharpe":2.407,"sortino":3.149,"calmar":6.282,"pf":37.767,"wr":88.89,"trades":9,"long_n":4,"short_n":5,"avg_hold":39.44,"halted":false,"bh":-43.01}},"split_dual_50_50":{"long_tf":"1d","short_tf":"1d","long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":1.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"weekend","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":731.21,"cagr":50.96,"mdd":21.9,"sharpe":2.191,"calmar":2.327,"trades":27},"train":{"ret":235.56,"mdd":21.9,"sharpe":2.156},"oos":{"ret":148.18,"mdd":11.77,"sharpe":2.246}}}},"4h":{"max_return":{"unified_ls":{"params":{"ma_type1":"EMA","ma_type2":"SMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"sortino":2.705,"calmar":2.947,"pf":3.72,"wr":48.96,"trades":96,"long_n":49,"short_n":47,"avg_hold":96.6,"halted":false,"bh":-62.58},"train":{"ret":599.52,"cagr":89.36,"mdd":31.8,"sharpe":1.487,"sortino":2.322,"calmar":2.81,"pf":2.937,"wr":47.27,"trades":55,"long_n":26,"short_n":29,"avg_hold":96.62,"halted":false,"bh":-34.14},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"sortino":3.294,"calmar":4.257,"pf":3.946,"wr":52.5,"trades":40,"long_n":23,"short_n":17,"avg_hold":98.25,"halted":false,"bh":-42.82}},"long_only":{"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":18,"ma_len2":50,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":608.48,"cagr":46.32,"mdd":39.44,"sharpe":1.002,"sortino":1.355,"calmar":1.174,"pf":1.631,"wr":35.96,"trades":89,"long_n":89,"short_n":0,"avg_hold":70.63,"halted":false,"bh":-62.58},"train":{"ret":239.4,"cagr":49.34,"mdd":37.91,"sharpe":1.036,"sortino":1.391,"calmar":1.302,"pf":1.879,"wr":36.36,"trades":55,"long_n":55,"short_n":0,"avg_hold":68.96,"halted":false,"bh":-34.14},"oos":{"ret":112.04,"cagr":43.11,"mdd":39.44,"sharpe":0.969,"sortino":1.32,"calmar":1.093,"pf":1.545,"wr":35.29,"trades":34,"long_n":34,"short_n":0,"avg_hold":73.29,"halted":false,"bh":-42.82}},"short_only":{"params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":21,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":10,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":453.81,"cagr":39.48,"mdd":39.84,"sharpe":0.999,"sortino":1.193,"calmar":0.991,"pf":1.645,"wr":54.76,"trades":126,"long_n":0,"short_n":126,"avg_hold":42.64,"halted":false,"bh":-62.58},"train":{"ret":84.83,"cagr":22.34,"mdd":38.52,"sharpe":0.686,"sortino":0.787,"calmar":0.58,"pf":1.226,"wr":53.85,"trades":78,"long_n":0,"short_n":78,"avg_hold":38.56,"halted":false,"bh":-34.14},"oos":{"ret":196.25,"cagr":67.86,"mdd":30.81,"sharpe":1.453,"sortino":1.843,"calmar":2.202,"pf":2.12,"wr":56.25,"trades":48,"long_n":0,"short_n":48,"avg_hold":48.62,"halted":false,"bh":-42.82}},"split_asym_100":{"allow_flip":false,"long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":18,"ma_len2":50,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":21,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":10,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":3601.52,"cagr":101.79,"mdd":35.24,"sharpe":1.564,"sortino":2.384,"calmar":2.888,"pf":2.238,"wr":49.57,"trades":115,"long_n":72,"short_n":43,"avg_hold":66.82,"halted":false,"bh":-62.58},"train":{"ret":695.28,"cagr":97.5,"mdd":35.24,"sharpe":1.514,"sortino":2.289,"calmar":2.766,"pf":1.843,"wr":50.0,"trades":72,"long_n":45,"short_n":27,"avg_hold":64.29,"halted":false,"bh":-34.14},"oos":{"ret":372.8,"cagr":109.78,"mdd":32.3,"sharpe":1.653,"sortino":2.546,"calmar":3.399,"pf":2.409,"wr":48.84,"trades":43,"long_n":27,"short_n":16,"avg_hold":71.02,"halted":false,"bh":-42.82}},"split_dual_50_50":{"long_tf":"4h","short_tf":"4h","long_params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":18,"ma_len2":50,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":21,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":10,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":523.38,"cagr":42.75,"mdd":21.83,"sharpe":1.361,"calmar":1.958,"trades":215},"train":{"ret":158.59,"mdd":18.14,"sharpe":1.256},"oos":{"ret":143.38,"mdd":21.83,"sharpe":1.517}}},"oos_verified":{"unified_ls":{"params":{"ma_type1":"EMA","ma_type2":"SMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"sortino":2.705,"calmar":2.947,"pf":3.72,"wr":48.96,"trades":96,"long_n":49,"short_n":47,"avg_hold":96.6,"halted":false,"bh":-62.58},"train":{"ret":599.52,"cagr":89.36,"mdd":31.8,"sharpe":1.487,"sortino":2.322,"calmar":2.81,"pf":2.937,"wr":47.27,"trades":55,"long_n":26,"short_n":29,"avg_hold":96.62,"halted":false,"bh":-34.14},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"sortino":3.294,"calmar":4.257,"pf":3.946,"wr":52.5,"trades":40,"long_n":23,"short_n":17,"avg_hold":98.25,"halted":false,"bh":-42.82}},"long_only":{"params":{"ma_type1":"WMA","ma_type2":"HEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":455.17,"cagr":39.55,"mdd":21.04,"sharpe":1.22,"sortino":1.278,"calmar":1.88,"pf":4.61,"wr":48.65,"trades":37,"long_n":37,"short_n":0,"avg_hold":64.32,"halted":false,"bh":-62.58},"train":{"ret":121.13,"cagr":29.75,"mdd":21.04,"sharpe":0.983,"sortino":0.993,"calmar":1.414,"pf":2.478,"wr":42.31,"trades":26,"long_n":26,"short_n":0,"avg_hold":59.81,"halted":false,"bh":-34.14},"oos":{"ret":151.06,"cagr":55.12,"mdd":14.94,"sharpe":1.57,"sortino":1.785,"calmar":3.69,"pf":8.573,"wr":63.64,"trades":11,"long_n":11,"short_n":0,"avg_hold":75.0,"halted":false,"bh":-42.82}},"short_only":{"params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":18,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":364.82,"cagr":34.81,"mdd":42.08,"sharpe":1.049,"sortino":1.211,"calmar":0.827,"pf":1.577,"wr":41.5,"trades":147,"long_n":0,"short_n":147,"avg_hold":26.41,"halted":false,"bh":-62.58},"train":{"ret":110.99,"cagr":27.77,"mdd":39.34,"sharpe":0.921,"sortino":1.027,"calmar":0.706,"pf":1.354,"wr":40.91,"trades":88,"long_n":0,"short_n":88,"avg_hold":25.25,"halted":false,"bh":-34.14},"oos":{"ret":120.64,"cagr":45.85,"mdd":33.49,"sharpe":1.228,"sortino":1.476,"calmar":1.369,"pf":1.795,"wr":42.37,"trades":59,"long_n":0,"short_n":59,"avg_hold":27.63,"halted":false,"bh":-42.82}},"split_asym_100":{"allow_flip":false,"long_params":{"ma_type1":"WMA","ma_type2":"HEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":18,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":2319.7,"cagr":85.78,"mdd":31.93,"sharpe":1.648,"sortino":2.379,"calmar":2.686,"pf":2.451,"wr":44.52,"trades":155,"long_n":27,"short_n":128,"avg_hold":34.43,"halted":false,"bh":-62.58},"train":{"ret":292.26,"cagr":56.61,"mdd":31.93,"sharpe":1.284,"sortino":1.753,"calmar":1.773,"pf":1.749,"wr":41.49,"trades":94,"long_n":17,"short_n":77,"avg_hold":33.68,"halted":false,"bh":-34.14},"oos":{"ret":516.86,"cagr":138.16,"mdd":23.37,"sharpe":2.144,"sortino":3.358,"calmar":5.912,"pf":2.678,"wr":49.18,"trades":61,"long_n":10,"short_n":51,"avg_hold":35.59,"halted":false,"bh":-42.82}},"split_dual_50_50":{"long_tf":"4h","short_tf":"4h","long_params":{"ma_type1":"WMA","ma_type2":"HEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":18,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":413.05,"cagr":37.44,"mdd":22.2,"sharpe":1.508,"calmar":1.686,"trades":184},"train":{"ret":117.53,"mdd":22.2,"sharpe":1.23},"oos":{"ret":135.54,"mdd":11.12,"sharpe":1.913}}}},"1h":{"max_return":{"unified_ls":{"params":{"ma_type1":"HMA","ma_type2":"EMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":20,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":491.95,"cagr":43.43,"mdd":64.04,"sharpe":0.933,"sortino":1.654,"calmar":0.678,"pf":1.245,"wr":36.67,"trades":420,"long_n":201,"short_n":219,"avg_hold":82.32,"halted":false,"bh":-61.54},"train":{"ret":178.3,"cagr":43.51,"mdd":39.32,"sharpe":0.95,"sortino":1.657,"calmar":1.106,"pf":1.225,"wr":36.93,"trades":241,"long_n":107,"short_n":134,"avg_hold":81.46,"halted":false,"bh":-32.32},"oos":{"ret":96.85,"cagr":38.12,"mdd":64.04,"sharpe":0.868,"sortino":1.587,"calmar":0.595,"pf":1.234,"wr":35.91,"trades":181,"long_n":96,"short_n":85,"avg_hold":82.31,"halted":false,"bh":-43.32}},"long_only":{"params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"sortino":0.911,"calmar":0.685,"pf":1.214,"wr":34.48,"trades":145,"long_n":145,"short_n":0,"avg_hold":153.86,"halted":false,"bh":-61.54},"train":{"ret":173.63,"cagr":42.65,"mdd":43.07,"sharpe":0.958,"sortino":1.134,"calmar":0.99,"pf":1.439,"wr":36.71,"trades":79,"long_n":79,"short_n":0,"avg_hold":173.89,"halted":false,"bh":-32.32},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"sortino":0.604,"calmar":0.348,"pf":1.111,"wr":31.82,"trades":66,"long_n":66,"short_n":0,"avg_hold":129.88,"halted":false,"bh":-43.32}},"short_only":{"params":{"ma_type1":"SMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":446.02,"cagr":41.1,"mdd":39.15,"sharpe":1.117,"sortino":1.552,"calmar":1.05,"pf":1.434,"wr":44.02,"trades":209,"long_n":0,"short_n":209,"avg_hold":72.1,"halted":false,"bh":-61.54},"train":{"ret":192.76,"cagr":46.1,"mdd":28.17,"sharpe":1.235,"sortino":1.864,"calmar":1.637,"pf":1.537,"wr":46.15,"trades":117,"long_n":0,"short_n":117,"avg_hold":72.66,"halted":false,"bh":-32.32},"oos":{"ret":86.51,"cagr":34.61,"mdd":39.15,"sharpe":1.007,"sortino":1.291,"calmar":0.884,"pf":1.379,"wr":41.3,"trades":92,"long_n":0,"short_n":92,"avg_hold":71.39,"halted":false,"bh":-43.32}},"split_asym_100":{"allow_flip":false,"long_params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":1660.91,"cagr":78.91,"mdd":40.52,"sharpe":1.416,"sortino":2.053,"calmar":1.948,"pf":1.379,"wr":39.82,"trades":226,"long_n":105,"short_n":121,"avg_hold":113.56,"halted":false,"bh":-61.54},"train":{"ret":548.72,"cagr":93.46,"mdd":40.52,"sharpe":1.615,"sortino":2.47,"calmar":2.306,"pf":1.466,"wr":41.27,"trades":126,"long_n":62,"short_n":64,"avg_hold":119.92,"halted":false,"bh":-32.32},"oos":{"ret":171.45,"cagr":60.99,"mdd":38.05,"sharpe":1.199,"sortino":1.641,"calmar":1.603,"pf":1.347,"wr":38.0,"trades":100,"long_n":43,"short_n":57,"avg_hold":105.54,"halted":false,"bh":-43.32}},"split_dual_50_50":{"long_tf":"1h","short_tf":"1h","long_params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"SMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":357.85,"cagr":36.17,"mdd":26.19,"sharpe":1.417,"calmar":1.381,"trades":354},"train":{"ret":183.19,"mdd":17.11,"sharpe":1.723},"oos":{"ret":64.19,"mdd":26.19,"sharpe":1.073}}},"oos_verified":{"unified_ls":{"params":{"ma_type1":"SMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":422.5,"cagr":39.84,"mdd":35.68,"sharpe":1.086,"sortino":1.741,"calmar":1.117,"pf":1.457,"wr":30.42,"trades":263,"long_n":127,"short_n":136,"avg_hold":49.89,"halted":false,"bh":-61.54},"train":{"ret":171.73,"cagr":42.3,"mdd":35.68,"sharpe":1.177,"sortino":1.923,"calmar":1.186,"pf":1.585,"wr":33.33,"trades":144,"long_n":69,"short_n":75,"avg_hold":50.97,"halted":false,"bh":-32.32},"oos":{"ret":92.29,"cagr":36.59,"mdd":33.41,"sharpe":0.979,"sortino":1.552,"calmar":1.095,"pf":1.397,"wr":26.89,"trades":119,"long_n":58,"short_n":61,"avg_hold":48.57,"halted":false,"bh":-43.32}},"long_only":{"params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"sortino":0.911,"calmar":0.685,"pf":1.214,"wr":34.48,"trades":145,"long_n":145,"short_n":0,"avg_hold":153.86,"halted":false,"bh":-61.54},"train":{"ret":173.63,"cagr":42.65,"mdd":43.07,"sharpe":0.958,"sortino":1.134,"calmar":0.99,"pf":1.439,"wr":36.71,"trades":79,"long_n":79,"short_n":0,"avg_hold":173.89,"halted":false,"bh":-32.32},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"sortino":0.604,"calmar":0.348,"pf":1.111,"wr":31.82,"trades":66,"long_n":66,"short_n":0,"avg_hold":129.88,"halted":false,"bh":-43.32}},"short_only":{"params":{"ma_type1":"EMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":7,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"both_pos":true,"full":{"ret":349.88,"cagr":35.66,"mdd":28.65,"sharpe":1.203,"sortino":1.474,"calmar":1.245,"pf":1.868,"wr":38.26,"trades":149,"long_n":0,"short_n":149,"avg_hold":51.7,"halted":false,"bh":-61.54},"train":{"ret":129.75,"cagr":34.12,"mdd":28.65,"sharpe":1.221,"sortino":1.584,"calmar":1.191,"pf":1.875,"wr":39.29,"trades":84,"long_n":0,"short_n":84,"avg_hold":47.95,"halted":false,"bh":-32.32},"oos":{"ret":95.81,"cagr":37.77,"mdd":27.79,"sharpe":1.184,"sortino":1.403,"calmar":1.359,"pf":1.863,"wr":36.92,"trades":65,"long_n":0,"short_n":65,"avg_hold":56.54,"halted":false,"bh":-43.32}},"split_asym_100":{"allow_flip":false,"long_params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"EMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":7,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":2347.09,"cagr":91.26,"mdd":45.35,"sharpe":1.562,"sortino":2.168,"calmar":2.012,"pf":1.497,"wr":38.36,"trades":219,"long_n":131,"short_n":88,"avg_hold":113.72,"halted":false,"bh":-61.54},"train":{"ret":768.86,"cagr":114.47,"mdd":31.95,"sharpe":1.854,"sortino":2.672,"calmar":3.583,"pf":1.773,"wr":41.13,"trades":124,"long_n":79,"short_n":45,"avg_hold":117.91,"halted":false,"bh":-32.32},"oos":{"ret":181.64,"cagr":63.85,"mdd":45.35,"sharpe":1.205,"sortino":1.611,"calmar":1.408,"pf":1.424,"wr":34.74,"trades":95,"long_n":52,"short_n":43,"avg_hold":108.25,"halted":false,"bh":-43.32}},"split_dual_50_50":{"long_tf":"1h","short_tf":"1h","long_params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"short_params":{"ma_type1":"EMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":7,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"full":{"ret":309.78,"cagr":33.14,"mdd":21.0,"sharpe":1.231,"calmar":1.578,"trades":294},"train":{"ret":151.69,"mdd":17.64,"sharpe":1.446},"oos":{"ret":62.67,"mdd":21.0,"sharpe":0.976}}}}},"best":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":7309.3,"winner_oos_ret":572.56,"winner_mdd":39.8,"winner_sharpe":1.999,"best_uni_tf":"4h","best_long_tf":"1d","best_short_tf":"1d","best_asym_tf":"1d","cross_dual_50_50":{"long_tf":"1d","short_tf":"1d","full":{"ret":779.74,"cagr":52.64,"mdd":21.23,"sharpe":1.909,"calmar":2.479},"train":{"ret":171.17,"mdd":21.23,"sharpe":1.496},"oos":{"ret":224.94,"mdd":9.11,"sharpe":2.526}}},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":8724.62,"winner_oos_ret":507.4,"winner_mdd":28.44,"winner_sharpe":2.423,"best_uni_tf":"4h","best_long_tf":"1d","best_short_tf":"1d","best_asym_tf":"1d","cross_dual_50_50":{"long_tf":"1d","short_tf":"1d","full":{"ret":731.21,"cagr":50.96,"mdd":21.9,"sharpe":2.191,"calmar":2.327},"train":{"ret":235.56,"mdd":21.9,"sharpe":2.156},"oos":{"ret":148.18,"mdd":11.77,"sharpe":2.246}}}},"bugs":{"1d":{"tv_default":{"full":{"ret":-28.15,"cagr":-6.23,"mdd":82.37,"sharpe":0.0,"wr":54.17,"trades":24,"halted":false},"oos":{"ret":111.5,"cagr":43.0,"mdd":20.93,"sharpe":1.23,"wr":70.0,"trades":10,"halted":false}},"tv_default_10k":{"full":{"ret":5.35,"cagr":1.02,"mdd":97.88,"sharpe":0.532,"wr":54.17,"trades":24,"halted":false},"oos":{"ret":89.0,"cagr":35.52,"mdd":17.32,"sharpe":1.233,"wr":70.0,"trades":10,"halted":false}},"tiers":{"max_return":{"modes":{"unified_ls":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":491.13,"cagr":41.28,"mdd":29.32,"sharpe":1.408,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":221.77,"cagr":74.71,"mdd":29.11,"sharpe":1.692,"wr":70.0,"trades":10,"halted":false}},"unfixed_maxdd20":{"full":{"ret":375.35,"cagr":35.42,"mdd":44.49,"sharpe":1.003,"wr":100.0,"trades":3,"halted":true},"oos":{"ret":25.49,"cagr":11.45,"mdd":27.22,"sharpe":0.605,"wr":50.0,"trades":2,"halted":true}},"unfixed_code":{"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false}},"fixed_code_same":{"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false}},"close_trail_mult":3.0,"close_trail_bug":{"full":{"ret":2195.29,"cagr":83.94,"mdd":55.12,"sharpe":1.386,"wr":68.18,"trades":22,"halted":false},"oos":{"ret":549.66,"cagr":144.35,"mdd":28.66,"sharpe":1.955,"wr":75.0,"trades":12,"halted":false}},"close_trail_fix":{"full":{"ret":1766.76,"cagr":76.69,"mdd":55.3,"sharpe":1.333,"wr":68.18,"trades":22,"halted":false},"oos":{"ret":428.15,"cagr":121.35,"mdd":27.91,"sharpe":1.863,"wr":75.0,"trades":12,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"SMA","ma_type2":"VWMA","ma_len1":13,"ma_len2":55,"long_trades":true,"short_trades":true,"use_limit":true,"trail_stop":true,"flip":false,"rnr":4.0,"risk_m":1.5,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.0,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"fix_oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false},"bug_full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"bug_oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false}},"fixed_regime_shield":{"full":{"ret":1036.56,"cagr":60.44,"mdd":48.76,"sharpe":1.204,"wr":69.23,"trades":13,"halted":false},"oos":{"ret":278.54,"cagr":88.81,"mdd":30.94,"sharpe":1.676,"wr":66.67,"trades":9,"halted":false}}},"long_only":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":278.15,"cagr":29.52,"mdd":29.17,"sharpe":1.187,"wr":80.0,"trades":15,"halted":false},"oos":{"ret":98.56,"cagr":38.75,"mdd":13.03,"sharpe":1.307,"wr":75.0,"trades":4,"halted":false}},"unfixed_maxdd20":{"full":{"ret":78.13,"cagr":11.88,"mdd":30.66,"sharpe":0.675,"wr":100.0,"trades":3,"halted":true},"oos":{"ret":40.43,"cagr":17.6,"mdd":20.21,"sharpe":0.707,"wr":66.67,"trades":3,"halted":true}},"unfixed_code":{"full":{"ret":777.25,"cagr":52.56,"mdd":30.66,"sharpe":1.286,"wr":80.0,"trades":15,"halted":false},"oos":{"ret":111.0,"cagr":42.83,"mdd":20.21,"sharpe":1.218,"wr":75.0,"trades":4,"halted":false}},"fixed_code_same":{"full":{"ret":777.25,"cagr":52.56,"mdd":30.66,"sharpe":1.286,"wr":80.0,"trades":15,"halted":false},"oos":{"ret":111.0,"cagr":42.83,"mdd":20.21,"sharpe":1.218,"wr":75.0,"trades":4,"halted":false}},"close_trail_mult":2.0,"close_trail_bug":{"full":{"ret":591.04,"cagr":45.64,"mdd":34.28,"sharpe":1.284,"wr":80.0,"trades":15,"halted":false},"oos":{"ret":76.84,"cagr":31.28,"mdd":23.94,"sharpe":1.065,"wr":75.0,"trades":4,"halted":false}},"close_trail_fix":{"full":{"ret":533.22,"cagr":43.18,"mdd":31.48,"sharpe":1.25,"wr":80.0,"trades":15,"halted":false},"oos":{"ret":55.57,"cagr":23.49,"mdd":23.99,"sharpe":0.881,"wr":75.0,"trades":4,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":true,"flip":false,"rnr":2.5,"risk_m":1.5,"swing_lookback":5,"atr_len":28,"trail_stop_size":1.5,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":945.76,"cagr":57.86,"mdd":28.58,"sharpe":1.389,"wr":80.0,"trades":15,"halted":false},"fix_oos":{"ret":115.88,"cagr":44.4,"mdd":20.21,"sharpe":1.253,"wr":75.0,"trades":4,"halted":false},"bug_full":{"ret":945.76,"cagr":57.86,"mdd":28.58,"sharpe":1.389,"wr":80.0,"trades":15,"halted":false},"bug_oos":{"ret":115.88,"cagr":44.4,"mdd":20.21,"sharpe":1.253,"wr":75.0,"trades":4,"halted":false}},"fixed_regime_shield":{"full":{"ret":242.15,"cagr":27.03,"mdd":26.79,"sharpe":0.92,"wr":80.0,"trades":10,"halted":false},"oos":{"ret":40.43,"cagr":17.6,"mdd":20.21,"sharpe":0.707,"wr":66.67,"trades":3,"halted":false}}},"short_only":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":254.08,"cagr":27.88,"mdd":14.69,"sharpe":1.51,"wr":85.71,"trades":14,"halted":false},"oos":{"ret":143.74,"cagr":53.02,"mdd":10.45,"sharpe":2.1,"wr":83.33,"trades":6,"halted":false}},"unfixed_maxdd20":{"full":{"ret":158.09,"cagr":20.25,"mdd":27.64,"sharpe":0.924,"wr":87.5,"trades":8,"halted":true},"oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"wr":83.33,"trades":6,"halted":false}},"unfixed_code":{"full":{"ret":782.23,"cagr":52.72,"mdd":27.64,"sharpe":1.593,"wr":85.71,"trades":14,"halted":false},"oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"wr":83.33,"trades":6,"halted":false}},"fixed_code_same":{"full":{"ret":782.23,"cagr":52.72,"mdd":27.64,"sharpe":1.593,"wr":85.71,"trades":14,"halted":false},"oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"wr":83.33,"trades":6,"halted":false}},"close_trail_mult":1.0,"close_trail_bug":{"full":{"ret":265.08,"cagr":28.64,"mdd":25.16,"sharpe":1.218,"wr":86.67,"trades":15,"halted":false},"oos":{"ret":104.95,"cagr":40.86,"mdd":16.3,"sharpe":1.676,"wr":83.33,"trades":6,"halted":false}},"close_trail_fix":{"full":{"ret":342.02,"cagr":33.52,"mdd":25.27,"sharpe":1.349,"wr":87.5,"trades":16,"halted":false},"oos":{"ret":141.05,"cagr":52.21,"mdd":15.86,"sharpe":1.886,"wr":85.71,"trades":7,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"HEMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":5,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":782.23,"cagr":52.72,"mdd":27.64,"sharpe":1.593,"wr":85.71,"trades":14,"halted":false},"fix_oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"wr":83.33,"trades":6,"halted":false},"bug_full":{"ret":782.23,"cagr":52.72,"mdd":27.64,"sharpe":1.593,"wr":85.71,"trades":14,"halted":false},"bug_oos":{"ret":241.83,"cagr":79.83,"mdd":19.77,"sharpe":2.177,"wr":83.33,"trades":6,"halted":false}},"fixed_regime_shield":{"full":{"ret":114.35,"cagr":15.98,"mdd":19.76,"sharpe":0.894,"wr":71.43,"trades":7,"halted":false},"oos":{"ret":103.64,"cagr":40.43,"mdd":12.65,"sharpe":1.798,"wr":100.0,"trades":2,"halted":false}}}},"split_asym_100":{"allow_flip":true,"unfixed_code":{"full":{"ret":7309.3,"cagr":131.02,"mdd":39.8,"sharpe":1.999,"wr":82.76,"trades":29,"halted":false},"oos":{"ret":572.56,"cagr":148.43,"mdd":18.44,"sharpe":2.351,"wr":80.0,"trades":10,"halted":false}},"fixed_code_same":{"full":{"ret":7309.3,"cagr":131.02,"mdd":39.8,"sharpe":1.999,"wr":82.76,"trades":29,"halted":false},"oos":{"ret":572.56,"cagr":148.43,"mdd":18.44,"sharpe":2.351,"wr":80.0,"trades":10,"halted":false}},"fixed_code_best":{"full":{"ret":8732.62,"cagr":139.05,"mdd":39.8,"sharpe":2.086,"wr":82.76,"trades":29,"halted":false},"oos":{"ret":588.12,"cagr":151.16,"mdd":18.44,"sharpe":2.381,"wr":80.0,"trades":10,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":779.74,"cagr":52.64,"mdd":21.23,"sharpe":1.909,"calmar":2.479,"trades":29},"oos":{"ret":224.94,"mdd":9.11,"sharpe":2.526}}}},"oos_verified":{"modes":{"unified_ls":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":491.13,"cagr":41.28,"mdd":29.32,"sharpe":1.408,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":221.77,"cagr":74.71,"mdd":29.11,"sharpe":1.692,"wr":70.0,"trades":10,"halted":false}},"unfixed_maxdd20":{"full":{"ret":375.35,"cagr":35.42,"mdd":44.49,"sharpe":1.003,"wr":100.0,"trades":3,"halted":true},"oos":{"ret":25.49,"cagr":11.45,"mdd":27.22,"sharpe":0.605,"wr":50.0,"trades":2,"halted":true}},"unfixed_code":{"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false}},"fixed_code_same":{"full":{"ret":3841.37,"cagr":104.33,"mdd":44.49,"sharpe":1.631,"wr":84.62,"trades":13,"halted":false},"oos":{"ret":486.2,"cagr":132.65,"mdd":32.01,"sharpe":1.893,"wr":70.0,"trades":10,"halted":false}},"close_trail_mult":3.0,"close_trail_bug":{"full":{"ret":2195.29,"cagr":83.94,"mdd":55.12,"sharpe":1.386,"wr":68.18,"trades":22,"halted":false},"oos":{"ret":549.66,"cagr":144.35,"mdd":28.66,"sharpe":1.955,"wr":75.0,"trades":12,"halted":false}},"close_trail_fix":{"full":{"ret":1766.76,"cagr":76.69,"mdd":55.3,"sharpe":1.333,"wr":68.18,"trades":22,"halted":false},"oos":{"ret":428.15,"cagr":121.35,"mdd":27.91,"sharpe":1.863,"wr":75.0,"trades":12,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"SMA","ma_type2":"VWMA","ma_len1":13,"ma_len2":55,"long_trades":true,"short_trades":true,"use_limit":true,"trail_stop":true,"flip":false,"rnr":4.0,"risk_m":1.5,"swing_lookback":7,"atr_len":10,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":3053.12,"cagr":95.65,"mdd":56.28,"sharpe":1.495,"wr":68.42,"trades":19,"halted":false},"fix_oos":{"ret":602.02,"cagr":153.57,"mdd":30.69,"sharpe":2.036,"wr":72.73,"trades":11,"halted":false},"bug_full":{"ret":3053.12,"cagr":95.65,"mdd":56.28,"sharpe":1.495,"wr":68.42,"trades":19,"halted":false},"bug_oos":{"ret":602.02,"cagr":153.57,"mdd":30.69,"sharpe":2.036,"wr":72.73,"trades":11,"halted":false}},"fixed_regime_shield":{"full":{"ret":1036.56,"cagr":60.44,"mdd":48.76,"sharpe":1.204,"wr":69.23,"trades":13,"halted":false},"oos":{"ret":278.54,"cagr":88.81,"mdd":30.94,"sharpe":1.676,"wr":66.67,"trades":9,"halted":false}}},"long_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":243.33,"cagr":27.11,"mdd":10.51,"sharpe":1.639,"wr":86.67,"trades":15,"halted":false},"oos":{"ret":52.81,"cagr":22.44,"mdd":17.98,"sharpe":0.961,"wr":75.0,"trades":4,"halted":false}},"unfixed_maxdd20":{"full":{"ret":435.92,"cagr":38.61,"mdd":28.46,"sharpe":1.483,"wr":90.91,"trades":11,"halted":true},"oos":{"ret":5.82,"cagr":2.74,"mdd":20.24,"sharpe":0.229,"wr":50.0,"trades":2,"halted":true}},"unfixed_code":{"full":{"ret":731.99,"cagr":50.99,"mdd":28.46,"sharpe":1.546,"wr":86.67,"trades":15,"halted":false},"oos":{"ret":55.24,"cagr":23.37,"mdd":22.33,"sharpe":0.911,"wr":75.0,"trades":4,"halted":false}},"fixed_code_same":{"full":{"ret":731.99,"cagr":50.99,"mdd":28.46,"sharpe":1.546,"wr":86.67,"trades":15,"halted":false},"oos":{"ret":55.24,"cagr":23.37,"mdd":22.33,"sharpe":0.911,"wr":75.0,"trades":4,"halted":false}},"close_trail_mult":2.0,"close_trail_bug":{"full":{"ret":304.87,"cagr":31.25,"mdd":16.63,"sharpe":1.226,"wr":62.5,"trades":16,"halted":false},"oos":{"ret":51.99,"cagr":22.13,"mdd":13.37,"sharpe":0.988,"wr":75.0,"trades":4,"halted":false}},"close_trail_fix":{"full":{"ret":303.73,"cagr":31.18,"mdd":16.88,"sharpe":1.223,"wr":62.5,"trades":16,"halted":false},"oos":{"ret":51.61,"cagr":21.98,"mdd":13.53,"sharpe":0.982,"wr":75.0,"trades":4,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":21,"ma_len2":89,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":true,"flip":false,"rnr":1.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":1.5,"trail_source":"High/Low","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":848.19,"cagr":54.88,"mdd":28.46,"sharpe":1.658,"wr":86.67,"trades":15,"halted":false},"fix_oos":{"ret":76.93,"cagr":31.31,"mdd":15.65,"sharpe":1.196,"wr":75.0,"trades":4,"halted":false},"bug_full":{"ret":848.19,"cagr":54.88,"mdd":28.46,"sharpe":1.658,"wr":86.67,"trades":15,"halted":false},"bug_oos":{"ret":76.93,"cagr":31.31,"mdd":15.65,"sharpe":1.196,"wr":75.0,"trades":4,"halted":false}},"fixed_regime_shield":{"full":{"ret":231.91,"cagr":26.28,"mdd":28.46,"sharpe":1.101,"wr":80.0,"trades":10,"halted":false},"oos":{"ret":26.82,"cagr":12.01,"mdd":22.33,"sharpe":0.592,"wr":66.67,"trades":3,"halted":false}}},"short_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":247.28,"cagr":27.4,"mdd":12.49,"sharpe":1.591,"wr":83.33,"trades":12,"halted":false},"oos":{"ret":144.37,"cagr":53.21,"mdd":10.55,"sharpe":2.046,"wr":100.0,"trades":5,"halted":false}},"unfixed_maxdd20":{"full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false}},"unfixed_code":{"full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false}},"fixed_code_same":{"full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false}},"close_trail_mult":1.0,"close_trail_bug":{"full":{"ret":61.29,"cagr":9.74,"mdd":14.65,"sharpe":0.78,"wr":58.33,"trades":12,"halted":false},"oos":{"ret":48.44,"cagr":20.76,"mdd":11.87,"sharpe":1.261,"wr":60.0,"trades":5,"halted":false}},"close_trail_fix":{"full":{"ret":47.97,"cagr":7.92,"mdd":18.98,"sharpe":0.631,"wr":46.15,"trades":13,"halted":false},"oos":{"ret":43.02,"cagr":18.63,"mdd":14.1,"sharpe":1.137,"wr":33.33,"trades":6,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"SMA","ma_type2":"EMA","ma_len1":21,"ma_len2":55,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"weekend","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"fix_oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false},"bug_full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"bug_oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false}},"fixed_regime_shield":{"full":{"ret":730.43,"cagr":50.94,"mdd":19.16,"sharpe":1.68,"wr":83.33,"trades":12,"halted":false},"oos":{"ret":246.25,"cagr":80.94,"mdd":13.0,"sharpe":2.195,"wr":100.0,"trades":5,"halted":false}}}},"split_asym_100":{"allow_flip":true,"unfixed_code":{"full":{"ret":8724.62,"cagr":139.01,"mdd":28.44,"sharpe":2.423,"wr":85.19,"trades":27,"halted":false},"oos":{"ret":507.4,"cagr":136.63,"mdd":21.75,"sharpe":2.407,"wr":88.89,"trades":9,"halted":false}},"fixed_code_same":{"full":{"ret":8724.62,"cagr":139.01,"mdd":28.44,"sharpe":2.423,"wr":85.19,"trades":27,"halted":false},"oos":{"ret":507.4,"cagr":136.63,"mdd":21.75,"sharpe":2.407,"wr":88.89,"trades":9,"halted":false}},"fixed_code_best":{"full":{"ret":8800.36,"cagr":139.41,"mdd":28.44,"sharpe":2.44,"wr":85.19,"trades":27,"halted":false},"oos":{"ret":512.61,"cagr":137.6,"mdd":15.65,"sharpe":2.448,"wr":88.89,"trades":9,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":731.21,"cagr":50.96,"mdd":21.9,"sharpe":2.191,"calmar":2.327,"trades":27},"oos":{"ret":148.18,"mdd":11.77,"sharpe":2.246}}}}}},"4h":{"tv_default":{"full":{"ret":-61.19,"cagr":-16.81,"mdd":78.77,"sharpe":-0.327,"wr":46.1,"trades":141,"halted":false},"oos":{"ret":-15.42,"cagr":-7.68,"mdd":51.01,"sharpe":-0.07,"wr":53.7,"trades":54,"halted":false}},"tv_default_10k":{"full":{"ret":-56.45,"cagr":-14.92,"mdd":80.77,"sharpe":-0.031,"wr":46.1,"trades":141,"halted":false},"oos":{"ret":-3.68,"cagr":-1.77,"mdd":41.67,"sharpe":0.099,"wr":53.7,"trades":54,"halted":false}},"tiers":{"max_return":{"modes":{"unified_ls":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":496.17,"cagr":41.49,"mdd":36.59,"sharpe":1.282,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":255.88,"cagr":83.2,"mdd":29.85,"sharpe":1.857,"wr":52.5,"trades":40,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-26.23,"cagr":-5.74,"mdd":26.23,"sharpe":-0.823,"wr":0.0,"trades":3,"halted":true},"oos":{"ret":23.4,"cagr":10.55,"mdd":27.64,"sharpe":0.51,"wr":42.86,"trades":7,"halted":true}},"unfixed_code":{"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"fixed_code_same":{"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"close_trail_mult":3.5,"close_trail_bug":{"full":{"ret":416.12,"cagr":37.58,"mdd":46.14,"sharpe":0.857,"wr":40.32,"trades":186,"halted":false},"oos":{"ret":141.02,"cagr":52.13,"mdd":46.14,"sharpe":1.042,"wr":41.03,"trades":78,"halted":false}},"close_trail_fix":{"full":{"ret":314.87,"cagr":31.86,"mdd":48.99,"sharpe":0.777,"wr":39.38,"trades":193,"halted":false},"oos":{"ret":103.31,"cagr":40.27,"mdd":48.99,"sharpe":0.885,"wr":38.55,"trades":83,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"EMA","ma_type2":"SMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"fix_oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false},"bug_full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"bug_oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"fixed_regime_shield":{"full":{"ret":666.22,"cagr":48.57,"mdd":62.0,"sharpe":1.039,"wr":46.74,"trades":92,"halted":false},"oos":{"ret":213.28,"cagr":72.4,"mdd":44.93,"sharpe":1.354,"wr":51.43,"trades":35,"halted":false}}},"long_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":265.97,"cagr":28.69,"mdd":37.74,"sharpe":0.894,"wr":35.96,"trades":89,"halted":false},"oos":{"ret":106.17,"cagr":41.21,"mdd":29.79,"sharpe":1.166,"wr":35.29,"trades":34,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-5.61,"cagr":-1.12,"mdd":26.31,"sharpe":-0.094,"wr":25.0,"trades":4,"halted":true},"oos":{"ret":15.35,"cagr":7.05,"mdd":26.42,"sharpe":0.427,"wr":40.0,"trades":5,"halted":true}},"unfixed_code":{"full":{"ret":608.48,"cagr":46.32,"mdd":39.44,"sharpe":1.002,"wr":35.96,"trades":89,"halted":false},"oos":{"ret":112.04,"cagr":43.11,"mdd":39.44,"sharpe":0.969,"wr":35.29,"trades":34,"halted":false}},"fixed_code_same":{"full":{"ret":608.48,"cagr":46.32,"mdd":39.44,"sharpe":1.002,"wr":35.96,"trades":89,"halted":false},"oos":{"ret":112.04,"cagr":43.11,"mdd":39.44,"sharpe":0.969,"wr":35.29,"trades":34,"halted":false}},"close_trail_mult":3.5,"close_trail_bug":{"full":{"ret":170.46,"cagr":21.34,"mdd":41.98,"sharpe":0.66,"wr":37.04,"trades":108,"halted":false},"oos":{"ret":48.85,"cagr":20.89,"mdd":38.75,"sharpe":0.67,"wr":37.21,"trades":43,"halted":false}},"close_trail_fix":{"full":{"ret":146.4,"cagr":19.16,"mdd":41.54,"sharpe":0.619,"wr":37.27,"trades":110,"halted":false},"oos":{"ret":56.78,"cagr":23.92,"mdd":37.91,"sharpe":0.734,"wr":37.21,"trades":43,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"WMA","ma_type2":"DEMA","ma_len1":18,"ma_len2":50,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":608.48,"cagr":46.32,"mdd":39.44,"sharpe":1.002,"wr":35.96,"trades":89,"halted":false},"fix_oos":{"ret":112.04,"cagr":43.11,"mdd":39.44,"sharpe":0.969,"wr":35.29,"trades":34,"halted":false},"bug_full":{"ret":608.48,"cagr":46.32,"mdd":39.44,"sharpe":1.002,"wr":35.96,"trades":89,"halted":false},"bug_oos":{"ret":112.04,"cagr":43.11,"mdd":39.44,"sharpe":0.969,"wr":35.29,"trades":34,"halted":false}},"fixed_regime_shield":{"full":{"ret":244.37,"cagr":27.17,"mdd":41.48,"sharpe":0.742,"wr":36.49,"trades":74,"halted":false},"oos":{"ret":89.01,"cagr":35.48,"mdd":41.48,"sharpe":0.893,"wr":34.62,"trades":26,"halted":false}}},"short_only":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":222.61,"cagr":25.57,"mdd":23.14,"sharpe":0.985,"wr":54.76,"trades":126,"halted":false},"oos":{"ret":130.83,"cagr":49.03,"mdd":27.38,"sharpe":1.31,"wr":56.25,"trades":48,"halted":false}},"unfixed_maxdd20":{"full":{"ret":71.2,"cagr":11.02,"mdd":29.07,"sharpe":0.586,"wr":64.71,"trades":17,"halted":true},"oos":{"ret":-8.74,"cagr":-4.27,"mdd":21.84,"sharpe":-0.353,"wr":25.0,"trades":4,"halted":true}},"unfixed_code":{"full":{"ret":453.81,"cagr":39.48,"mdd":39.84,"sharpe":0.999,"wr":54.76,"trades":126,"halted":false},"oos":{"ret":196.25,"cagr":67.86,"mdd":30.81,"sharpe":1.453,"wr":56.25,"trades":48,"halted":false}},"fixed_code_same":{"full":{"ret":453.81,"cagr":39.48,"mdd":39.84,"sharpe":0.999,"wr":54.76,"trades":126,"halted":false},"oos":{"ret":196.25,"cagr":67.86,"mdd":30.81,"sharpe":1.453,"wr":56.25,"trades":48,"halted":false}},"close_trail_mult":1.0,"close_trail_bug":{"full":{"ret":148.39,"cagr":19.35,"mdd":42.93,"sharpe":0.667,"wr":55.91,"trades":127,"halted":false},"oos":{"ret":74.22,"cagr":30.31,"mdd":28.84,"sharpe":0.908,"wr":53.06,"trades":49,"halted":false}},"close_trail_fix":{"full":{"ret":126.56,"cagr":17.23,"mdd":43.13,"sharpe":0.62,"wr":56.69,"trades":127,"halted":false},"oos":{"ret":73.17,"cagr":29.94,"mdd":28.82,"sharpe":0.901,"wr":55.1,"trades":49,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":21,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":10,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":453.81,"cagr":39.48,"mdd":39.84,"sharpe":0.999,"wr":54.76,"trades":126,"halted":false},"fix_oos":{"ret":196.25,"cagr":67.86,"mdd":30.81,"sharpe":1.453,"wr":56.25,"trades":48,"halted":false},"bug_full":{"ret":453.81,"cagr":39.48,"mdd":39.84,"sharpe":0.999,"wr":54.76,"trades":126,"halted":false},"bug_oos":{"ret":196.25,"cagr":67.86,"mdd":30.81,"sharpe":1.453,"wr":56.25,"trades":48,"halted":false}},"fixed_regime_shield":{"full":{"ret":212.84,"cagr":24.82,"mdd":56.77,"sharpe":0.8,"wr":53.26,"trades":92,"halted":false},"oos":{"ret":133.12,"cagr":49.73,"mdd":31.14,"sharpe":1.318,"wr":54.29,"trades":35,"halted":false}}}},"split_asym_100":{"allow_flip":false,"unfixed_code":{"full":{"ret":3601.52,"cagr":101.79,"mdd":35.24,"sharpe":1.564,"wr":49.57,"trades":115,"halted":false},"oos":{"ret":372.8,"cagr":109.78,"mdd":32.3,"sharpe":1.653,"wr":48.84,"trades":43,"halted":false}},"fixed_code_same":{"full":{"ret":3601.52,"cagr":101.79,"mdd":35.24,"sharpe":1.564,"wr":49.57,"trades":115,"halted":false},"oos":{"ret":372.8,"cagr":109.78,"mdd":32.3,"sharpe":1.653,"wr":48.84,"trades":43,"halted":false}},"fixed_code_best":{"full":{"ret":3601.52,"cagr":101.79,"mdd":35.24,"sharpe":1.564,"wr":49.57,"trades":115,"halted":false},"oos":{"ret":372.8,"cagr":109.78,"mdd":32.3,"sharpe":1.653,"wr":48.84,"trades":43,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":523.38,"cagr":42.75,"mdd":21.83,"sharpe":1.361,"calmar":1.958,"trades":215},"oos":{"ret":143.38,"mdd":21.83,"sharpe":1.517}}}},"oos_verified":{"modes":{"unified_ls":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":496.17,"cagr":41.49,"mdd":36.59,"sharpe":1.282,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":255.88,"cagr":83.2,"mdd":29.85,"sharpe":1.857,"wr":52.5,"trades":40,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-26.23,"cagr":-5.74,"mdd":26.23,"sharpe":-0.823,"wr":0.0,"trades":3,"halted":true},"oos":{"ret":23.4,"cagr":10.55,"mdd":27.64,"sharpe":0.51,"wr":42.86,"trades":7,"halted":true}},"unfixed_code":{"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"fixed_code_same":{"full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"close_trail_mult":3.5,"close_trail_bug":{"full":{"ret":416.12,"cagr":37.58,"mdd":46.14,"sharpe":0.857,"wr":40.32,"trades":186,"halted":false},"oos":{"ret":141.02,"cagr":52.13,"mdd":46.14,"sharpe":1.042,"wr":41.03,"trades":78,"halted":false}},"close_trail_fix":{"full":{"ret":314.87,"cagr":31.86,"mdd":48.99,"sharpe":0.777,"wr":39.38,"trades":193,"halted":false},"oos":{"ret":103.31,"cagr":40.27,"mdd":48.99,"sharpe":0.885,"wr":38.55,"trades":83,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"EMA","ma_type2":"SMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":10,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"fix_oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false},"bug_full":{"ret":5185.43,"cagr":116.26,"mdd":39.45,"sharpe":1.695,"wr":48.96,"trades":96,"halted":false},"bug_oos":{"ret":689.77,"cagr":167.94,"mdd":39.45,"sharpe":2.01,"wr":52.5,"trades":40,"halted":false}},"fixed_regime_shield":{"full":{"ret":666.22,"cagr":48.57,"mdd":62.0,"sharpe":1.039,"wr":46.74,"trades":92,"halted":false},"oos":{"ret":213.28,"cagr":72.4,"mdd":44.93,"sharpe":1.354,"wr":51.43,"trades":35,"halted":false}}},"long_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":204.25,"cagr":24.15,"mdd":22.15,"sharpe":1.076,"wr":48.65,"trades":37,"halted":false},"oos":{"ret":107.77,"cagr":41.73,"mdd":11.88,"sharpe":1.58,"wr":63.64,"trades":11,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-19.38,"cagr":-4.1,"mdd":21.01,"sharpe":-0.771,"wr":0.0,"trades":3,"halted":true},"oos":{"ret":151.06,"cagr":55.12,"mdd":14.94,"sharpe":1.57,"wr":63.64,"trades":11,"halted":false}},"unfixed_code":{"full":{"ret":455.17,"cagr":39.55,"mdd":21.04,"sharpe":1.22,"wr":48.65,"trades":37,"halted":false},"oos":{"ret":151.06,"cagr":55.12,"mdd":14.94,"sharpe":1.57,"wr":63.64,"trades":11,"halted":false}},"fixed_code_same":{"full":{"ret":455.17,"cagr":39.55,"mdd":21.04,"sharpe":1.22,"wr":48.65,"trades":37,"halted":false},"oos":{"ret":151.06,"cagr":55.12,"mdd":14.94,"sharpe":1.57,"wr":63.64,"trades":11,"halted":false}},"close_trail_mult":2.5,"close_trail_bug":{"full":{"ret":62.58,"cagr":9.91,"mdd":20.55,"sharpe":0.565,"wr":52.63,"trades":38,"halted":false},"oos":{"ret":18.68,"cagr":8.51,"mdd":12.28,"sharpe":0.649,"wr":54.55,"trades":11,"halted":false}},"close_trail_fix":{"full":{"ret":71.25,"cagr":11.02,"mdd":17.15,"sharpe":0.612,"wr":55.26,"trades":38,"halted":false},"oos":{"ret":19.34,"cagr":8.8,"mdd":12.1,"sharpe":0.67,"wr":54.55,"trades":11,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"WMA","ma_type2":"HEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":5,"atr_len":28,"trail_stop_size":2.5,"trail_source":"Close","rr_exit":0.3,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":68.83,"cagr":10.72,"mdd":31.41,"sharpe":0.54,"wr":62.86,"trades":35,"halted":false},"fix_oos":{"ret":81.03,"cagr":32.72,"mdd":14.71,"sharpe":1.625,"wr":72.73,"trades":11,"halted":false},"bug_full":{"ret":75.26,"cagr":11.53,"mdd":31.7,"sharpe":0.566,"wr":62.86,"trades":35,"halted":false},"bug_oos":{"ret":80.15,"cagr":32.41,"mdd":14.83,"sharpe":1.61,"wr":72.73,"trades":11,"halted":false}},"fixed_regime_shield":{"full":{"ret":213.45,"cagr":24.87,"mdd":23.12,"sharpe":1.02,"wr":44.44,"trades":27,"halted":false},"oos":{"ret":103.78,"cagr":40.43,"mdd":14.94,"sharpe":1.441,"wr":71.43,"trades":7,"halted":false}}},"short_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":190.61,"cagr":23.05,"mdd":22.95,"sharpe":1.125,"wr":41.5,"trades":147,"halted":false},"oos":{"ret":96.85,"cagr":38.13,"mdd":28.74,"sharpe":1.219,"wr":42.37,"trades":59,"halted":false}},"unfixed_maxdd20":{"full":{"ret":126.69,"cagr":17.25,"mdd":22.35,"sharpe":1.003,"wr":57.14,"trades":21,"halted":true},"oos":{"ret":13.11,"cagr":6.05,"mdd":23.37,"sharpe":0.376,"wr":37.5,"trades":16,"halted":true}},"unfixed_code":{"full":{"ret":364.82,"cagr":34.81,"mdd":42.08,"sharpe":1.049,"wr":41.5,"trades":147,"halted":false},"oos":{"ret":120.64,"cagr":45.85,"mdd":33.49,"sharpe":1.228,"wr":42.37,"trades":59,"halted":false}},"fixed_code_same":{"full":{"ret":364.82,"cagr":34.81,"mdd":42.08,"sharpe":1.049,"wr":41.5,"trades":147,"halted":false},"oos":{"ret":120.64,"cagr":45.85,"mdd":33.49,"sharpe":1.228,"wr":42.37,"trades":59,"halted":false}},"close_trail_mult":1.0,"close_trail_bug":{"full":{"ret":36.59,"cagr":6.25,"mdd":39.21,"sharpe":0.426,"wr":31.85,"trades":157,"halted":false},"oos":{"ret":10.7,"cagr":4.97,"mdd":33.7,"sharpe":0.339,"wr":29.03,"trades":62,"halted":false}},"close_trail_fix":{"full":{"ret":28.46,"cagr":4.99,"mdd":41.31,"sharpe":0.36,"wr":35.9,"trades":156,"halted":false},"oos":{"ret":14.63,"cagr":6.73,"mdd":30.89,"sharpe":0.409,"wr":32.79,"trades":61,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"SMA","ma_type2":"HMA","ma_len1":18,"ma_len2":50,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":364.82,"cagr":34.81,"mdd":42.08,"sharpe":1.049,"wr":41.5,"trades":147,"halted":false},"fix_oos":{"ret":120.64,"cagr":45.85,"mdd":33.49,"sharpe":1.228,"wr":42.37,"trades":59,"halted":false},"bug_full":{"ret":364.82,"cagr":34.81,"mdd":42.08,"sharpe":1.049,"wr":41.5,"trades":147,"halted":false},"bug_oos":{"ret":120.64,"cagr":45.85,"mdd":33.49,"sharpe":1.228,"wr":42.37,"trades":59,"halted":false}},"fixed_regime_shield":{"full":{"ret":232.88,"cagr":26.34,"mdd":36.68,"sharpe":0.979,"wr":41.96,"trades":112,"halted":false},"oos":{"ret":94.39,"cagr":37.3,"mdd":23.0,"sharpe":1.26,"wr":41.3,"trades":46,"halted":false}}}},"split_asym_100":{"allow_flip":false,"unfixed_code":{"full":{"ret":2319.7,"cagr":85.78,"mdd":31.93,"sharpe":1.648,"wr":44.52,"trades":155,"halted":false},"oos":{"ret":516.86,"cagr":138.16,"mdd":23.37,"sharpe":2.144,"wr":49.18,"trades":61,"halted":false}},"fixed_code_same":{"full":{"ret":2319.7,"cagr":85.78,"mdd":31.93,"sharpe":1.648,"wr":44.52,"trades":155,"halted":false},"oos":{"ret":516.86,"cagr":138.16,"mdd":23.37,"sharpe":2.144,"wr":49.18,"trades":61,"halted":false}},"fixed_code_best":{"full":{"ret":708.75,"cagr":50.13,"mdd":35.94,"sharpe":1.239,"wr":45.62,"trades":160,"halted":false},"oos":{"ret":301.92,"cagr":94.15,"mdd":34.16,"sharpe":1.888,"wr":48.44,"trades":64,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":413.05,"cagr":37.44,"mdd":22.2,"sharpe":1.508,"calmar":1.686,"trades":184},"oos":{"ret":135.54,"mdd":11.12,"sharpe":1.913}}}}}},"1h":{"tv_default":{"full":{"ret":-3.57,"cagr":-0.74,"mdd":68.34,"sharpe":0.17,"wr":51.0,"trades":449,"halted":false},"oos":{"ret":12.52,"cagr":5.79,"mdd":50.72,"sharpe":0.344,"wr":47.94,"trades":194,"halted":false}},"tv_default_10k":{"full":{"ret":28.13,"cagr":5.15,"mdd":57.53,"sharpe":0.319,"wr":51.0,"trades":449,"halted":false},"oos":{"ret":26.7,"cagr":11.95,"mdd":34.06,"sharpe":0.521,"wr":47.94,"trades":194,"halted":false}},"tiers":{"max_return":{"modes":{"unified_ls":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":260.38,"cagr":29.69,"mdd":33.63,"sharpe":1.02,"wr":36.67,"trades":420,"halted":false},"oos":{"ret":106.9,"cagr":41.44,"mdd":70.13,"sharpe":0.931,"wr":35.91,"trades":181,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-22.82,"cagr":-5.12,"mdd":24.98,"sharpe":-0.704,"wr":11.11,"trades":9,"halted":true},"oos":{"ret":14.38,"cagr":6.62,"mdd":21.06,"sharpe":0.444,"wr":45.0,"trades":20,"halted":true}},"unfixed_code":{"full":{"ret":491.95,"cagr":43.43,"mdd":64.04,"sharpe":0.933,"wr":36.67,"trades":420,"halted":false},"oos":{"ret":96.85,"cagr":38.12,"mdd":64.04,"sharpe":0.868,"wr":35.91,"trades":181,"halted":false}},"fixed_code_same":{"full":{"ret":491.95,"cagr":43.43,"mdd":64.04,"sharpe":0.933,"wr":36.67,"trades":420,"halted":false},"oos":{"ret":96.85,"cagr":38.12,"mdd":64.04,"sharpe":0.868,"wr":35.91,"trades":181,"halted":false}},"close_trail_mult":2.5,"close_trail_bug":{"full":{"ret":-56.08,"cagr":-15.37,"mdd":87.11,"sharpe":-0.053,"wr":33.02,"trades":1260,"halted":false},"oos":{"ret":-28.03,"cagr":-14.52,"mdd":54.39,"sharpe":0.002,"wr":32.29,"trades":545,"halted":false}},"close_trail_fix":{"full":{"ret":-63.78,"cagr":-18.61,"mdd":89.35,"sharpe":-0.126,"wr":34.01,"trades":1235,"halted":false},"oos":{"ret":-24.97,"cagr":-12.8,"mdd":57.63,"sharpe":0.057,"wr":33.15,"trades":537,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"HMA","ma_type2":"EMA","ma_len1":8,"ma_len2":26,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":20,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":491.95,"cagr":43.43,"mdd":64.04,"sharpe":0.933,"wr":36.67,"trades":420,"halted":false},"fix_oos":{"ret":96.85,"cagr":38.12,"mdd":64.04,"sharpe":0.868,"wr":35.91,"trades":181,"halted":false},"bug_full":{"ret":491.95,"cagr":43.43,"mdd":64.04,"sharpe":0.933,"wr":36.67,"trades":420,"halted":false},"bug_oos":{"ret":96.85,"cagr":38.12,"mdd":64.04,"sharpe":0.868,"wr":35.91,"trades":181,"halted":false}},"fixed_regime_shield":{"full":{"ret":255.08,"cagr":29.3,"mdd":53.12,"sharpe":0.739,"wr":35.22,"trades":389,"halted":false},"oos":{"ret":192.87,"cagr":66.93,"mdd":32.86,"sharpe":1.21,"wr":38.75,"trades":160,"halted":false}}},"long_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":203.64,"cagr":25.26,"mdd":40.86,"sharpe":0.854,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":58.7,"cagr":24.64,"mdd":40.94,"sharpe":0.763,"wr":31.82,"trades":66,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-8.25,"cagr":-1.73,"mdd":20.55,"sharpe":-0.133,"wr":16.67,"trades":6,"halted":true},"oos":{"ret":7.66,"cagr":3.58,"mdd":23.21,"sharpe":0.278,"wr":37.5,"trades":8,"halted":true}},"unfixed_code":{"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false}},"fixed_code_same":{"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false}},"close_trail_mult":2.0,"close_trail_bug":{"full":{"ret":1.66,"cagr":0.34,"mdd":30.3,"sharpe":0.11,"wr":33.06,"trades":248,"halted":false},"oos":{"ret":27.51,"cagr":12.29,"mdd":14.99,"sharpe":0.656,"wr":36.27,"trades":102,"halted":false}},"close_trail_fix":{"full":{"ret":-12.82,"cagr":-2.74,"mdd":26.24,"sharpe":-0.05,"wr":33.06,"trades":248,"halted":false},"oos":{"ret":5.21,"cagr":2.45,"mdd":20.59,"sharpe":0.216,"wr":35.29,"trades":102,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":true,"trail_stop":false,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":1.0,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"fix_oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false},"bug_full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"bug_oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false}},"fixed_regime_shield":{"full":{"ret":-6.76,"cagr":-1.41,"mdd":64.0,"sharpe":0.204,"wr":29.17,"trades":120,"halted":false},"oos":{"ret":-49.03,"cagr":-27.49,"mdd":64.0,"sharpe":-0.526,"wr":24.49,"trades":49,"halted":false}}},"short_only":{"avoids_code_bug":false,"unfixed_fixed10k":{"full":{"ret":209.8,"cagr":25.78,"mdd":20.25,"sharpe":1.226,"wr":44.02,"trades":209,"halted":false},"oos":{"ret":78.6,"cagr":31.86,"mdd":26.99,"sharpe":1.132,"wr":41.3,"trades":92,"halted":false}},"unfixed_maxdd20":{"full":{"ret":20.72,"cagr":3.89,"mdd":22.76,"sharpe":0.424,"wr":50.0,"trades":8,"halted":true},"oos":{"ret":24.47,"cagr":11.0,"mdd":22.72,"sharpe":0.662,"wr":44.0,"trades":25,"halted":true}},"unfixed_code":{"full":{"ret":446.02,"cagr":41.1,"mdd":39.15,"sharpe":1.117,"wr":44.02,"trades":209,"halted":false},"oos":{"ret":86.51,"cagr":34.61,"mdd":39.15,"sharpe":1.007,"wr":41.3,"trades":92,"halted":false}},"fixed_code_same":{"full":{"ret":446.65,"cagr":41.13,"mdd":39.14,"sharpe":1.118,"wr":44.02,"trades":209,"halted":false},"oos":{"ret":86.55,"cagr":34.63,"mdd":39.14,"sharpe":1.008,"wr":41.3,"trades":92,"halted":false}},"close_trail_mult":2.5,"close_trail_bug":{"full":{"ret":191.13,"cagr":24.2,"mdd":34.59,"sharpe":0.812,"wr":48.17,"trades":218,"halted":false},"oos":{"ret":33.2,"cagr":14.65,"mdd":34.59,"sharpe":0.612,"wr":47.0,"trades":100,"halted":false}},"close_trail_fix":{"full":{"ret":226.88,"cagr":27.15,"mdd":33.91,"sharpe":0.883,"wr":48.62,"trades":218,"halted":false},"oos":{"ret":47.26,"cagr":20.27,"mdd":33.91,"sharpe":0.755,"wr":48.48,"trades":99,"halted":false}},"fixed_code_best":{"improved":false,"params":{"ma_type1":"SMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":2.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":446.65,"cagr":41.13,"mdd":39.14,"sharpe":1.118,"wr":44.02,"trades":209,"halted":false},"fix_oos":{"ret":86.55,"cagr":34.63,"mdd":39.14,"sharpe":1.008,"wr":41.3,"trades":92,"halted":false},"bug_full":{"ret":446.02,"cagr":41.1,"mdd":39.15,"sharpe":1.117,"wr":44.02,"trades":209,"halted":false},"bug_oos":{"ret":86.51,"cagr":34.61,"mdd":39.15,"sharpe":1.007,"wr":41.3,"trades":92,"halted":false}},"fixed_regime_shield":{"full":{"ret":407.93,"cagr":39.04,"mdd":40.13,"sharpe":1.145,"wr":43.95,"trades":157,"halted":false},"oos":{"ret":164.02,"cagr":58.88,"mdd":28.68,"sharpe":1.52,"wr":47.22,"trades":72,"halted":false}}}},"split_asym_100":{"allow_flip":false,"unfixed_code":{"full":{"ret":1660.91,"cagr":78.91,"mdd":40.52,"sharpe":1.416,"wr":39.82,"trades":226,"halted":false},"oos":{"ret":171.45,"cagr":60.99,"mdd":38.05,"sharpe":1.199,"wr":38.0,"trades":100,"halted":false}},"fixed_code_same":{"full":{"ret":1660.91,"cagr":78.91,"mdd":40.52,"sharpe":1.416,"wr":39.82,"trades":226,"halted":false},"oos":{"ret":171.45,"cagr":60.99,"mdd":38.05,"sharpe":1.199,"wr":38.0,"trades":100,"halted":false}},"fixed_code_best":{"full":{"ret":1660.91,"cagr":78.91,"mdd":40.52,"sharpe":1.416,"wr":39.82,"trades":226,"halted":false},"oos":{"ret":171.45,"cagr":60.99,"mdd":38.05,"sharpe":1.199,"wr":38.0,"trades":100,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":357.85,"cagr":36.17,"mdd":26.19,"sharpe":1.417,"calmar":1.381,"trades":354},"oos":{"ret":64.19,"mdd":26.19,"sharpe":1.073}}}},"oos_verified":{"modes":{"unified_ls":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":209.96,"cagr":25.79,"mdd":20.89,"sharpe":1.168,"wr":30.42,"trades":263,"halted":false},"oos":{"ret":87.61,"cagr":34.99,"mdd":29.43,"sharpe":1.051,"wr":26.89,"trades":119,"halted":false}},"unfixed_maxdd20":{"full":{"ret":79.0,"cagr":12.53,"mdd":21.14,"sharpe":0.742,"wr":42.42,"trades":33,"halted":true},"oos":{"ret":-2.69,"cagr":-1.29,"mdd":21.2,"sharpe":-0.115,"wr":25.0,"trades":8,"halted":true}},"unfixed_code":{"full":{"ret":422.5,"cagr":39.84,"mdd":35.68,"sharpe":1.086,"wr":30.42,"trades":263,"halted":false},"oos":{"ret":92.29,"cagr":36.59,"mdd":33.41,"sharpe":0.979,"wr":26.89,"trades":119,"halted":false}},"fixed_code_same":{"full":{"ret":422.5,"cagr":39.84,"mdd":35.68,"sharpe":1.086,"wr":30.42,"trades":263,"halted":false},"oos":{"ret":92.29,"cagr":36.59,"mdd":33.41,"sharpe":0.979,"wr":26.89,"trades":119,"halted":false}},"close_trail_mult":2.5,"close_trail_bug":{"full":{"ret":45.86,"cagr":7.96,"mdd":32.94,"sharpe":0.437,"wr":32.45,"trades":265,"halted":false},"oos":{"ret":12.74,"cagr":5.88,"mdd":27.21,"sharpe":0.342,"wr":29.41,"trades":119,"halted":false}},"close_trail_fix":{"full":{"ret":50.49,"cagr":8.64,"mdd":32.43,"sharpe":0.462,"wr":32.45,"trades":265,"halted":false},"oos":{"ret":23.37,"cagr":10.53,"mdd":28.35,"sharpe":0.498,"wr":29.41,"trades":119,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"SMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.0,"use_time_filter":true,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":388.37,"cagr":37.94,"mdd":40.33,"sharpe":0.992,"wr":26.92,"trades":260,"halted":false},"fix_oos":{"ret":105.11,"cagr":40.86,"mdd":40.33,"sharpe":1.005,"wr":24.58,"trades":118,"halted":false},"bug_full":{"ret":388.37,"cagr":37.94,"mdd":40.33,"sharpe":0.992,"wr":26.92,"trades":260,"halted":false},"bug_oos":{"ret":105.11,"cagr":40.86,"mdd":40.33,"sharpe":1.005,"wr":24.58,"trades":118,"halted":false}},"fixed_regime_shield":{"full":{"ret":308.45,"cagr":33.03,"mdd":39.27,"sharpe":0.988,"wr":31.17,"trades":231,"halted":false},"oos":{"ret":69.09,"cagr":28.46,"mdd":39.27,"sharpe":0.862,"wr":27.72,"trades":101,"halted":false}}},"long_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":203.64,"cagr":25.26,"mdd":40.86,"sharpe":0.854,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":58.7,"cagr":24.64,"mdd":40.94,"sharpe":0.763,"wr":31.82,"trades":66,"halted":false}},"unfixed_maxdd20":{"full":{"ret":-8.25,"cagr":-1.73,"mdd":20.55,"sharpe":-0.133,"wr":16.67,"trades":6,"halted":true},"oos":{"ret":7.66,"cagr":3.58,"mdd":23.21,"sharpe":0.278,"wr":37.5,"trades":8,"halted":true}},"unfixed_code":{"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false}},"fixed_code_same":{"full":{"ret":269.68,"cagr":30.37,"mdd":44.36,"sharpe":0.787,"wr":34.48,"trades":145,"halted":false},"oos":{"ret":35.1,"cagr":15.43,"mdd":44.36,"sharpe":0.538,"wr":31.82,"trades":66,"halted":false}},"close_trail_mult":2.0,"close_trail_bug":{"full":{"ret":1.66,"cagr":0.34,"mdd":30.3,"sharpe":0.11,"wr":33.06,"trades":248,"halted":false},"oos":{"ret":27.51,"cagr":12.29,"mdd":14.99,"sharpe":0.656,"wr":36.27,"trades":102,"halted":false}},"close_trail_fix":{"full":{"ret":-12.82,"cagr":-2.74,"mdd":26.24,"sharpe":-0.05,"wr":33.06,"trades":248,"halted":false},"oos":{"ret":5.21,"cagr":2.45,"mdd":20.59,"sharpe":0.216,"wr":35.29,"trades":102,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"VWMA","ma_type2":"DEMA","ma_len1":34,"ma_len2":144,"long_trades":true,"short_trades":false,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.5,"risk_m":3.0,"swing_lookback":7,"atr_len":14,"trail_stop_size":3.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":true,"time_filter_mode":"us_macro","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":115.97,"cagr":16.9,"mdd":40.92,"sharpe":0.562,"wr":43.37,"trades":166,"halted":false},"fix_oos":{"ret":63.42,"cagr":26.39,"mdd":37.21,"sharpe":0.715,"wr":41.67,"trades":72,"halted":false},"bug_full":{"ret":115.76,"cagr":16.88,"mdd":40.92,"sharpe":0.561,"wr":43.37,"trades":166,"halted":false},"bug_oos":{"ret":63.26,"cagr":26.33,"mdd":37.27,"sharpe":0.714,"wr":41.67,"trades":72,"halted":false}},"fixed_regime_shield":{"full":{"ret":-6.76,"cagr":-1.41,"mdd":64.0,"sharpe":0.204,"wr":29.17,"trades":120,"halted":false},"oos":{"ret":-49.03,"cagr":-27.49,"mdd":64.0,"sharpe":-0.526,"wr":24.49,"trades":49,"halted":false}}},"short_only":{"avoids_code_bug":true,"unfixed_fixed10k":{"full":{"ret":177.21,"cagr":22.97,"mdd":18.35,"sharpe":1.248,"wr":38.26,"trades":149,"halted":false},"oos":{"ret":78.25,"cagr":31.74,"mdd":25.52,"sharpe":1.2,"wr":36.92,"trades":65,"halted":false}},"unfixed_maxdd20":{"full":{"ret":54.45,"cagr":9.22,"mdd":21.09,"sharpe":0.645,"wr":37.5,"trades":40,"halted":true},"oos":{"ret":0.56,"cagr":0.27,"mdd":21.34,"sharpe":0.085,"wr":35.0,"trades":20,"halted":true}},"unfixed_code":{"full":{"ret":349.88,"cagr":35.66,"mdd":28.65,"sharpe":1.203,"wr":38.26,"trades":149,"halted":false},"oos":{"ret":95.81,"cagr":37.77,"mdd":27.79,"sharpe":1.184,"wr":36.92,"trades":65,"halted":false}},"fixed_code_same":{"full":{"ret":349.88,"cagr":35.66,"mdd":28.65,"sharpe":1.203,"wr":38.26,"trades":149,"halted":false},"oos":{"ret":95.81,"cagr":37.77,"mdd":27.79,"sharpe":1.184,"wr":36.92,"trades":65,"halted":false}},"close_trail_mult":2.5,"close_trail_bug":{"full":{"ret":106.16,"cagr":15.8,"mdd":21.78,"sharpe":0.841,"wr":40.94,"trades":149,"halted":false},"oos":{"ret":42.7,"cagr":18.48,"mdd":21.78,"sharpe":0.915,"wr":41.54,"trades":65,"halted":false}},"close_trail_fix":{"full":{"ret":99.99,"cagr":15.09,"mdd":23.97,"sharpe":0.819,"wr":40.67,"trades":150,"halted":false},"oos":{"ret":46.18,"cagr":19.85,"mdd":20.78,"sharpe":0.973,"wr":40.91,"trades":66,"halted":false}},"fixed_code_best":{"improved":true,"params":{"ma_type1":"EMA","ma_type2":"T3","ma_len1":34,"ma_len2":144,"long_trades":false,"short_trades":true,"use_limit":false,"trail_stop":true,"flip":false,"rnr":2.0,"risk_m":1.0,"swing_lookback":7,"atr_len":7,"trail_stop_size":2.5,"trail_source":"High/Low","rr_exit":0.5,"use_time_filter":false,"time_filter_mode":"tv_default","set_max_dd":false,"max_perc_dd":20.0,"fee_rate":0.00075},"fix_full":{"ret":276.58,"cagr":30.85,"mdd":38.78,"sharpe":1.0,"wr":40.82,"trades":147,"halted":false},"fix_oos":{"ret":149.16,"cagr":54.55,"mdd":29.24,"sharpe":1.45,"wr":42.86,"trades":63,"halted":false},"bug_full":{"ret":276.58,"cagr":30.85,"mdd":38.78,"sharpe":1.0,"wr":40.82,"trades":147,"halted":false},"bug_oos":{"ret":149.16,"cagr":54.55,"mdd":29.24,"sharpe":1.45,"wr":42.86,"trades":63,"halted":false}},"fixed_regime_shield":{"full":{"ret":437.56,"cagr":40.65,"mdd":26.33,"sharpe":1.391,"wr":41.18,"trades":119,"halted":false},"oos":{"ret":141.21,"cagr":52.18,"mdd":18.15,"sharpe":1.572,"wr":44.0,"trades":50,"halted":false}}}},"split_asym_100":{"allow_flip":false,"unfixed_code":{"full":{"ret":2347.09,"cagr":91.26,"mdd":45.35,"sharpe":1.562,"wr":38.36,"trades":219,"halted":false},"oos":{"ret":181.64,"cagr":63.85,"mdd":45.35,"sharpe":1.205,"wr":34.74,"trades":95,"halted":false}},"fixed_code_same":{"full":{"ret":2347.09,"cagr":91.26,"mdd":45.35,"sharpe":1.562,"wr":38.36,"trades":219,"halted":false},"oos":{"ret":181.64,"cagr":63.85,"mdd":45.35,"sharpe":1.205,"wr":34.74,"trades":95,"halted":false}},"fixed_code_best":{"full":{"ret":1169.67,"cagr":67.43,"mdd":39.46,"sharpe":1.265,"wr":45.08,"trades":244,"halted":false},"oos":{"ret":374.39,"cagr":110.1,"mdd":34.67,"sharpe":1.61,"wr":46.0,"trades":100,"halted":false}},"unfixed_2chart_50_50":{"full":{"ret":309.78,"cagr":33.14,"mdd":21.0,"sharpe":1.231,"calmar":1.578,"trades":294},"oos":{"ret":62.67,"mdd":21.0,"sharpe":0.976}}}}}}}};
+    let curTier = 'max_return';
+    let curSpMode = 'asym_auto';
+
+    function setSpTier(t, btn) {
+      curTier = t;
+      document.querySelectorAll('#spTierGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderSpPage();
+    }
+
+    function setSpMode(m, btn) {
+      curSpMode = m;
+      document.querySelectorAll('#spModeGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderSpPage();
+    }
+
+    function renderSpPage() {
+      const b = TK.best[curTier];
+      const cross = b.cross_dual_50_50;
+      const isCross = (curSpMode === 'cross_50_50');
+      const sameTf = (curSpMode === 'asym_auto' || isCross) ? (b.best_asym_tf || '4h') : curSpMode;
+      const longTf = isCross ? cross.long_tf : sameTf;
+      const shortTf = isCross ? cross.short_tf : sameTf;
+
+      const lngObj = TK.by_tf[longTf][curTier].long_only;
+      const shtObj = TK.by_tf[shortTf][curTier].short_only;
+      const asymObj = TK.by_tf[sameTf][curTier].split_asym_100;
+      const dualSameObj = TK.by_tf[sameTf][curTier].split_dual_50_50;
+      const uniSameObj = TK.by_tf[sameTf][curTier].unified_ls;
+
+      const bSame = TK.bugs[sameTf].tiers[curTier];
+      const bLong = TK.bugs[longTf].tiers[curTier].modes.long_only;
+      const bShort = TK.bugs[shortTf].tiers[curTier].modes.short_only;
+      const bAsym = bSame.split_asym_100;
+      const bUni = bSame.modes.unified_ls;
+
+      const dualShow = isCross ? cross : dualSameObj;
+
+      document.getElementById('spKpiGrid').innerHTML = `
+        <div class="hl-cell">
+          <div class="hl-label">롱 차트 시간 / 숏 차트 시간</div>
+          <div class="hl-value pos">${longTf.toUpperCase()} / ${shortTf.toUpperCase()}</div>
+          <div class="hl-sub">${isCross ? '교차 타임프레임 2차트 50:50 모드' : '동일 차트 100% 비대칭 분리 가능'}</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">비대칭 분리 100% (버그수정 Pine v5)</div>
+          <div class="hl-value ${clsPnL(bAsym.fixed_code_same.full.ret)}">${fmt1(bAsym.fixed_code_same.full.ret)}</div>
+          <div class="hl-sub">${sameTf.toUpperCase()} · OOS ${fmt1(bAsym.fixed_code_same.oos.ret)} · MDD -${bAsym.fixed_code_same.full.mdd.toFixed(1)}%</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">원본 2차트 무수정 분리 (50:50)</div>
+          <div class="hl-value ${clsPnL(dualShow.full.ret)}">${fmt1(dualShow.full.ret)}</div>
+          <div class="hl-sub">OOS ${fmt1(dualShow.oos.ret)} · MDD -${dualShow.full.mdd.toFixed(1)}%</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">롱 단독 (${longTf.toUpperCase()})</div>
+          <div class="hl-value ${clsPnL(lngObj.full.ret)}">${fmt1(lngObj.full.ret)}</div>
+          <div class="hl-sub">OOS ${fmt1(lngObj.oos.ret)} · MDD -${lngObj.full.mdd.toFixed(1)}% · ${lngObj.full.trades}회</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">숏 단독 (${shortTf.toUpperCase()})</div>
+          <div class="hl-value ${clsPnL(shtObj.full.ret)}">${fmt1(shtObj.full.ret)}</div>
+          <div class="hl-sub">OOS ${fmt1(shtObj.oos.ret)} · MDD -${shtObj.full.mdd.toFixed(1)}% · ${shtObj.full.trades}회</div>
+        </div>
+      `;
+
+      document.getElementById('spReplicaDesc').innerHTML = isCross
+        ? `교차 타임프레임 분리 모드: <strong>롱 차트는 ${tfKo(longTf)}</strong>, <strong>숏 차트는 ${tfKo(shortTf)}</strong>로 차트 2개를 각각 열어 자본을 50:50 배분해 입력하세요.`
+        : `동일 타임프레임(${tfKo(sameTf)}) 분리 모드: 원본 Bj Bot 2개 차트(50:50)에 좌·우 값을 각각 넣거나, 하단 <strong>비대칭 분리 100% Pine v5</strong>를 ${tfKo(sameTf)} 차트 1개에 붙여넣으세요 (비대칭 결합 시 Allow Flip = <strong>${asymObj.allow_flip ? 'ON' : 'OFF'}</strong> 권장).`;
+
+      const leftHtml = renderTvInputReplica({
+        params: lngObj.params,
+        tf: longTf,
+        roleTitle: `Bj Bot [1번 차트: ${TK.short} 롱(Long) 전용]`,
+        roleSub: 'Detect Long 체크 · Detect Short 반드시 해제',
+        metricsSub: `롱 단독 ${fmt1(lngObj.full.ret)} · OOS ${fmt1(lngObj.oos.ret)} · MDD -${lngObj.full.mdd.toFixed(1)}%`,
+        longHint: '필수 체크 (롱 전용)',
+        shortHint: '필수 해제 (롱 단독 봇)',
+        flipHint: '단독 봇 해제 (1차트 비대칭 Pine 시 ' + (asymObj.allow_flip ? 'ON' : 'OFF') + ')'
+      });
+
+      const rightHtml = renderTvInputReplica({
+        params: shtObj.params,
+        tf: shortTf,
+        roleTitle: `Bj Bot [2번 차트: ${TK.short} 숏(Short) 전용]`,
+        roleSub: 'Detect Long 반드시 해제 · Detect Short 체크',
+        metricsSub: `숏 단독 ${fmt1(shtObj.full.ret)} · OOS ${fmt1(shtObj.oos.ret)} · MDD -${shtObj.full.mdd.toFixed(1)}%`,
+        longHint: '필수 해제 (숏 단독 봇)',
+        shortHint: '필수 체크 (숏 전용)',
+        flipHint: '단독 봇 해제 (1차트 비대칭 Pine 시 ' + (asymObj.allow_flip ? 'ON' : 'OFF') + ')'
+      });
+
+      document.getElementById('spDualWrap').innerHTML = leftHtml + rightHtml;
+
+      const spRows = [
+        ['롱 단독 · 고정 $10,000 방치 (미수정)', `${longTf.toUpperCase()} 원본 속성 미수정 (복리 미적용)`, bLong.unfixed_fixed10k.full, bLong.unfixed_fixed10k.oos],
+        ['롱 단독 · 원본 코드 100% → 버그 수정', `${longTf.toUpperCase()} 원본 ${fmt1(bLong.unfixed_code.full.ret)} → 코드 수정 ${fmt1(bLong.fixed_code_same.full.ret)} (수정 최고값 ${fmt1(bLong.fixed_code_best.fix_full.ret)})`, bLong.fixed_code_same.full, bLong.fixed_code_same.oos],
+        ['숏 단독 · 고정 $10,000 방치 (미수정)', `${shortTf.toUpperCase()} 원본 속성 미수정 (복리 미적용)`, bShort.unfixed_fixed10k.full, bShort.unfixed_fixed10k.oos],
+        ['숏 단독 · 원본 코드 100% → 버그 수정', `${shortTf.toUpperCase()} 원본 ${fmt1(bShort.unfixed_code.full.ret)} → 코드 수정 ${fmt1(bShort.fixed_code_same.full.ret)} (수정 최고값 ${fmt1(bShort.fixed_code_best.fix_full.ret)})`, bShort.fixed_code_same.full, bShort.fixed_code_same.oos],
+        ['결합 ① 버그·구조 미수정 1차트 통합', `원본 Bj Bot 단일 차트(${sameTf.toUpperCase()})는 롱/숏 동일 설정만 가능`, bUni.unfixed_code.full, bUni.unfixed_code.oos],
+        ['결합 ② 버그·구조 미수정 2차트 50:50 분리', `원본 Bj Bot 2개 차트(${sameTf.toUpperCase()} 롱50% + 숏50%, 교차 50:50은 ${fmt1(cross.full.ret)})`, bAsym.unfixed_2chart_50_50.full, bAsym.unfixed_2chart_50_50.oos],
+        ['결합 ③ 버그 수정 + 비대칭 100% 분리 Pine v5', `1개 차트(${sameTf.toUpperCase()}) 100% 복리 + 롱/숏 개별 최적값 + 코드 버그 수정 완료`, bAsym.fixed_code_same.full, bAsym.fixed_code_same.oos],
+        ['결합 ④ 버그 수정 재탐색 비대칭 100% 최고값', `버그 수정 엔진 기준 롱·숏 최고 청산 조합 결합 시 (${sameTf.toUpperCase()})`, bAsym.fixed_code_best.full, bAsym.fixed_code_best.oos]
+      ];
+
+      document.getElementById('spBugBody').innerHTML = spRows.map(r => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td style="color:var(--muted);">${r[1]}</td>
+          <td class="num ${clsPnL(r[2].ret)}"><strong>${fmt1(r[2].ret)}</strong></td>
+          <td class="num ${clsPnL(r[3].ret)}">${fmt1(r[3].ret)}</td>
+          <td class="num neg">-${Number(r[2].mdd).toFixed(1)}%</td>
+          <td class="num">SR ${Number(r[2].sharpe).toFixed(2)} · ${r[2].trades}회</td>
+        </tr>
+      `).join('');
+
+      const codePl = TK.by_tf[sameTf][curTier].long_only.params;
+      const codePs = TK.by_tf[sameTf][curTier].short_only.params;
+      document.getElementById('spCodeTitle').textContent = `Bj_Bot_Asymmetric_Split_${TK.short}_${sameTf.toUpperCase()}_v5.pine`;
+      document.getElementById('spCodeDesc').textContent = isCross
+        ? `참고: 1개 차트 비대칭 통합 코드는 동일 차트 시간(${tfKo(sameTf)}) 기준 롱·숏 최적값을 사전 입력합니다. 교차 타임프레임(롱 ${longTf.toUpperCase()} + 숏 ${shortTf.toUpperCase()})으로 돌릴 때는 위 좌·우 인풋 창을 각각 별도 차트에 입력하세요.`
+        : `${TK.short} ${tfKo(sameTf)} 차트 1개에 바로 붙여넣을 수 있도록 위 롱·숏 최적값과 5대 버그 수정이 모두 사전 입력되어 있습니다.`;
+      document.getElementById('spCodeEl').textContent = buildCoinSplitPineJs(TK.short, sameTf, codePl, codePs, asymObj.allow_flip);
+    }
+
+    function bootPage() { renderSpPage(); }
+    (function initCommon() {
+      applyLocalLinks();
+      let savedBg = 'white';
+      try { savedBg = localStorage.getItem('dj_crypto_bg') || 'white'; } catch (e) {}
+      if (!['white', 'warm', 'soft', 'dark'].includes(savedBg)) savedBg = 'white';
+      setCryptoBg(savedBg);
+      if (typeof bootPage === 'function') bootPage();
+    })();
+  </script>
+</body>
+</html>

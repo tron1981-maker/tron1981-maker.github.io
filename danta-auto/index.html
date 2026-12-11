@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>자동 매매 내역 · Dongju QUNT Lab 실전 단타</title>
+  <link id="dj-qunt-favicon-ico" rel="icon" href="/favicon.ico" sizes="any" />
+  <link id="dj-qunt-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link id="dj-qunt-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #ffffff; --card: #ffffff; --panel: #f7f8fa; --surface: #f7f8fa; --border: #e3e7ef; --border-strong: #cbd3e1;
+      --text: #0c1220; --muted: #525d70; --accent: #047857; --blue: #163d82;
+      --pos: #047857; --pos-bg: #ecfdf5; --pos-bd: #a7f3d0;
+      --neg: #be123c; --neg-bg: #fef2f2; --neg-bd: #fecaca;
+      --warn: #b45309; --warn-bg: #fffbeb; --warn-bd: #fde68a;
+    }
+    html[data-bg="warm"] { --bg: #faf8f5; --card: #ffffff; --panel: #f3efe8; --surface: #f3efe8; --border: #e6dfd4; --border-strong: #d4cab9; --text: #1c1917; --muted: #57534e; }
+    html[data-bg="soft"] { --bg: #f1f5f9; --card: #ffffff; --panel: #e6ecf3; --surface: #e6ecf3; --border: #cbd5e1; --border-strong: #94a3b8; }
+    html[data-bg="dark"] {
+      --bg: #0b1120; --card: #0f172a; --panel: #131f35; --surface: #131f35; --border: #1e293b; --border-strong: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #34d399; --blue: #60a5fa;
+      --pos: #34d399; --pos-bg: rgba(16,185,129,0.14); --pos-bd: rgba(16,185,129,0.35);
+      --neg: #fb7185; --neg-bg: rgba(244,63,94,0.14); --neg-bd: rgba(244,63,94,0.35);
+      --warn: #fbbf24; --warn-bg: rgba(245,158,11,0.14); --warn-bd: rgba(245,158,11,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0 0 72px; background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.6;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .dw-wrap { max-width: 1220px; margin: 0 auto; padding: 32px 24px 0; }
+    .dw-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .dw-head > div:first-child { flex: 1 1 560px; min-width: 0; }
+    .dw-head h1 { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    .dw-head p { margin: 6px 0 0; font-size: 0.9375rem; color: var(--muted); }
+    .dw-meta { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .dw-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .dw-kpi {
+      background: transparent; border-right: 1px solid var(--border); padding: 16px 18px;
+    }
+    .dw-kpi:last-child { border-right: none; }
+    .dw-kpi-lbl { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+    .dw-kpi-val { font-size: 1.375rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .dw-kpi-sub { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos) !important; }
+    .neg { color: var(--neg) !important; }
+    .neu { color: var(--text) !important; }
+    .dw-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .dw-card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .dw-card h2 { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; }
+    .dw-card-sub { font-size: 0.8125rem; color: var(--muted); }
+    .dw-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .dw-badge.pass { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-bd); }
+    .dw-badge.wait { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .dw-badge.loss { background: var(--neg-bg); color: var(--neg); border-color: var(--neg-bd); }
+    .dw-badge.auto { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-bd); }
+    .dw-badge.manual { background: rgba(22,61,130,0.08); color: var(--blue); border-color: rgba(22,61,130,0.28); }
+    .dw-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 2px; margin-bottom: 16px;
+      padding: 3px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dw-tab {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8125rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+      text-decoration: none;
+    }
+    .dw-tab:hover { color: var(--text); }
+    .dw-tab.active { background: var(--card); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(12,18,32,0.08); }
+    html[data-bg="dark"] .dw-tab.active { background: var(--blue); color: #0b1120; }
+    .dw-table-wrap { overflow-x: auto; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); }
+    table.dw-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    table.dw-table th, table.dw-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+    }
+    table.dw-table th {
+      background: var(--surface); color: var(--muted); font-size: 0.8125rem; font-weight: 700;
+    }
+    table.dw-table tr:last-child td { border-bottom: none; }
+    table.dw-table tbody tr:hover td { background: var(--surface); }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .dw-link { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .dw-link:hover { text-decoration: underline; }
+    .dw-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 860px) {
+      .dw-wrap { padding: 24px 16px 0; }
+      .dw-grid-2 { grid-template-columns: 1fr; }
+      .dw-kpi { border-right: none; border-bottom: 1px solid var(--border); }
+      .dw-kpi:last-child { border-bottom: none; }
+    }
+    .dw-chart-box { position: relative; height: 290px; width: 100%; }
+    .dw-gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 14px; }
+    .dw-gate-item {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 12px 14px;
+    }
+    .dw-gate-item.ok { border-color: var(--pos-bd); background: var(--pos-bg); }
+    .dw-gate-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 0.8125rem; }
+    .dw-gate-meta { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .dw-progress { height: 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
+    .dw-progress-bar { height: 100%; background: var(--accent); transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .dw-banner {
+      border: 1px solid var(--warn-bd); border-left: 3px solid var(--warn); background: var(--warn-bg); color: var(--text);
+      border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 18px; font-size: 0.8125rem;
+    }
+    .dw-banner.pass { border-color: var(--pos-bd); border-left-color: var(--pos); background: var(--pos-bg); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+
+</head>
+<body>
+
+<link id="dj-qunt-font-preconnect1" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link id="dj-qunt-font-css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style id="dj-qunt-unified-style">
+  :root {
+    --dj-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #ffffff; --panel: #ffffff; --card: #ffffff; --surface: #f7f8fa;
+    --border: #e3e7ef; --card-border: #eef2f6; --border-strong: #cbd3e1;
+    --background: #ffffff; --foreground: #0c1220; --text: #0c1220; --muted: #525d70; --muted-foreground: #525d70;
+    --primary: #163d82; --primary-foreground: #ffffff; --accent: #163d82;
+  }
+  html, body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0 0 72px !important;
+    font-family: var(--dj-font);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+  html[data-bg="warm"], html[data-bg="warm"] body { background-color: #faf8f5 !important; color: #1c1917 !important; --bg: #faf8f5; --background: #faf8f5; --panel: #ffffff; --card: #ffffff; --surface: #f3efe8; --border: #e6dfd4; --text: #1c1917; --foreground: #1c1917; --muted: #57534e; --muted-foreground: #57534e; --accent: #1d4078; --primary: #1d4078; }
+  html[data-bg="soft"], html[data-bg="soft"] body { background-color: #f1f5f9 !important; color: #0c1220 !important; --bg: #f1f5f9; --background: #f1f5f9; --panel: #ffffff; --card: #ffffff; --surface: #e6ecf3; --border: #cbd5e1; --text: #0c1220; --foreground: #0c1220; --muted: #475569; --muted-foreground: #475569; --accent: #163d82; --primary: #163d82; }
+  html[data-bg="dark"], html[data-bg="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; --bg: #0b1120; --background: #0b1120; --panel: #0f172a; --card: #0f172a; --surface: #131f35; --border: #1e293b; --card-border: #1e293b; --border-strong: #334155; --text: #f1f5f9; --foreground: #f1f5f9; --muted: #94a3b8; --muted-foreground: #94a3b8; --primary: #60a5fa; --accent: #60a5fa; }
+  html[data-bg="dark"] .kpi-card, html[data-bg="dark"] .chart-box, html[data-bg="dark"] .table-card, html[data-bg="dark"] .stat-card, html[data-bg="dark"] .gen-card, html[data-bg="dark"] .filter-bar, html[data-bg="dark"] .table-wrap, html[data-bg="dark"] .box, html[data-bg="dark"] .kpis .card, html[data-bg="dark"] .topbar, html[data-bg="dark"] article { background: #0f172a !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+  html[data-bg="dark"] h1, html[data-bg="dark"] h2, html[data-bg="dark"] h3, html[data-bg="dark"] .kpi-val, html[data-bg="dark"] .val, html[data-bg="dark"] table, html[data-bg="dark"] td { color: #f1f5f9 !important; border-color: #1e293b !important; }
+  html[data-bg="dark"] .lbl, html[data-bg="dark"] .sub, html[data-bg="dark"] .subtitle, html[data-bg="dark"] .kpi-label, html[data-bg="dark"] .kpi-sub { color: #94a3b8 !important; }
+  html[data-bg="dark"] th { background: #131f35 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+  html[data-bg="dark"] tr:hover td { background: #131f35 !important; }
+  html[data-bg="dark"] .autopsy-banner { background: #131f35 !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+
+  /* 하위 페이지 내부의 중복 배경색 스위처 바 숨김 */
+  .bg-pill-bar, .bg-switcher, .topbar .bg-bar, .header .bg-bar { display: none !important; }
+  .container, .page-inner, .wrap, .dw-wrap { font-family: var(--dj-font); }
+
+  /* Universal Subpage Body Harmonization (Swiss Institutional Quant) */
+  .container, body > .wrap, .page-inner { max-width: 1220px !important; margin: 0 auto !important; padding: 28px 24px 0 !important; font-family: var(--dj-font) !important; }
+  .header, .hdr { background: transparent !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 20px !important; margin-bottom: 24px !important; }
+  .header h1, .hdr h1 { font-size: clamp(1.5rem, 2.3vw, 2rem) !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1.25 !important; color: var(--text) !important; }
+  .subtitle, .hdr .sub { color: var(--muted) !important; font-size: 0.875rem !important; }
+  .kpi-grid, .kpis { gap: 12px !important; margin-bottom: 24px !important; }
+  .kpi-card, .kpis .card { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: none !important; padding: 14px 16px !important; }
+  .kpi-val, .kpis .val, .mono { font-family: var(--dj-font) !important; font-variant-numeric: tabular-nums !important; }
+  .kpi-label, .kpis .lbl { color: var(--muted) !important; font-size: 0.75rem !important; font-weight: 600 !important; }
+  .chart-box, .table-card, .box { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; box-shadow: none !important; }
+  table { font-variant-numeric: tabular-nums; }
+  .badge-info { background: #eef3fb !important; color: #163d82 !important; border-color: rgba(22, 61, 130, 0.22) !important; }
+  html[data-bg="dark"] .badge-info { background: rgba(96, 165, 250, 0.14) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.3) !important; }
+  .pos { color: #047857 !important; }
+  .neg { color: #be123c !important; }
+  html[data-bg="dark"] .pos { color: #34d399 !important; }
+  html[data-bg="dark"] .neg { color: #fb7185 !important; }
+
+  #dj-qunt-unified-header {
+    position: sticky; top: 0; z-index: 9995;
+    background: var(--bg); color: var(--text);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--border);
+    font-family: var(--dj-font);
+    line-height: 1.4;
+  }
+  #dj-qunt-unified-header * { box-sizing: border-box; }
+  #dj-qunt-unified-header .dj-u-row1 {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  #dj-qunt-unified-header .dj-u-brand {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    color: var(--text); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-dot {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--text); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav {
+    display: flex; align-items: stretch; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-d1-nav::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d1-btn {
+    border: none; background: transparent; font-family: inherit;
+    font-size: 0.875rem; font-weight: 700; color: var(--muted);
+    padding: 16px 14px; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d1-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d1-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #dj-qunt-unified-header .dj-u-crypto-link {
+    display: inline-flex; align-items: center; text-decoration: none;
+    font-size: 0.8125rem; font-weight: 700; color: #0d5c4d; background: #e9f5f2;
+    border: 1px solid #b5ded4; padding: 6px 11px; border-radius: 7px;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #0d5c4d; color: #ffffff; border-color: #0d5c4d; }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link { color: #34d399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-crypto-link:hover { background: #34d399; color: #0b1120; border-color: #34d399; }
+
+  #dj-qunt-unified-header .dj-u-bgbar {
+    display: inline-flex; align-items: center; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface); padding: 2px; flex-shrink: 0;
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn {
+    border: none; background: transparent; color: var(--muted); font-family: inherit;
+    font-size: 0.8125rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-bgbtn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-bgbtn.active {
+    background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08);
+  }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-u-bgbtn.active { background: #60a5fa; color: #0b1120; }
+
+  #dj-qunt-unified-header .dj-u-row2 {
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row2-in {
+    max-width: 1220px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; overflow-x: auto; scrollbar-width: none;
+  }
+  #dj-qunt-unified-header .dj-u-row2-in::-webkit-scrollbar { display: none; }
+  #dj-qunt-unified-header .dj-u-d2-group {
+    display: none; align-items: center; gap: 4px;
+  }
+  #dj-qunt-unified-header .dj-u-d2-group.active {
+    display: flex;
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 10px 12px; white-space: nowrap; display: inline-flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dj-qunt-unified-header .dj-u-d2-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-u-d2-btn.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+
+  #dj-qunt-unified-header .dj-u-row3 {
+    background: var(--bg); border-top: 1px solid var(--border);
+  }
+  #dj-qunt-unified-header .dj-u-row3-in {
+    max-width: 1220px; margin: 0 auto; padding: 7px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; font-size: 0.8125rem;
+  }
+  #dj-qunt-unified-header .dj-bc-trail {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted);
+  }
+  #dj-qunt-unified-header .dj-bc-trail a {
+    text-decoration: none; color: var(--muted); font-weight: 500;
+  }
+  #dj-qunt-unified-header .dj-bc-trail a:hover { color: var(--accent); text-decoration: underline; }
+  #dj-qunt-unified-header .dj-bc-cur { color: var(--text); font-weight: 700; }
+  #dj-qunt-unified-header .dj-u-row3-right {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  }
+
+  #dj-qunt-unified-header .dj-sib-group {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+  }
+  #dj-qunt-unified-header .dj-sib-btn {
+    text-decoration: none; font-size: 0.8125rem; font-weight: 600; color: var(--muted);
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  #dj-qunt-unified-header .dj-sib-btn:hover { color: var(--text); }
+  #dj-qunt-unified-header .dj-sib-btn.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 1px 2px rgba(12, 18, 32, 0.08); }
+  html[data-bg="dark"] #dj-qunt-unified-header .dj-sib-btn.active { background: #60a5fa; color: #0b1120; }
+
+  @media (max-width: 1040px) {
+    #dj-qunt-unified-header .dj-u-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { order: 3; width: 100%; border-top: 1px solid var(--border); }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 11px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 18px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 18px; }
+  }
+  @media (max-width: 780px) {
+    #dj-qunt-unified-header { position: static; }
+    #dj-qunt-unified-header .dj-u-row1 { padding: 10px 16px; }
+    #dj-qunt-unified-header .dj-u-d1-nav { flex-wrap: wrap; overflow-x: visible; padding-top: 4px; }
+    #dj-qunt-unified-header .dj-u-d1-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row2-in { padding: 0 16px; }
+    #dj-qunt-unified-header .dj-u-d2-group.active { flex-wrap: wrap; }
+    #dj-qunt-unified-header .dj-u-d2-btn { padding: 8px 10px; }
+    #dj-qunt-unified-header .dj-u-row3-in { padding: 7px 16px; }
+    .container, body > .wrap, .page-inner { padding: 20px 16px 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  @media print { #dj-qunt-unified-header { display: none !important; } }
+</style>
+<header id="dj-qunt-unified-header" data-has-home-nav="1" data-has-bg-switcher="1" data-active-d1="danta" data-active-menu="danta-auto" data-page-title="자동 매매 내역" data-parent-title="" data-parent-url="">
+  <div class="dj-u-row1">
+    <a class="dj-u-brand" href="https://tron1981-maker.github.io/dj-qunt/">
+      <span class="dj-u-dot">DJ</span>
+      <span>Dongju QUNT Lab</span>
+    </a>
+    <nav class="dj-u-d1-nav" aria-label="1뎁스 대분류">
+      <button type="button" class="dj-u-d1-btn active" data-d1="danta" onclick="window.__switchDepth1('danta', this)">실전 단타</button><button type="button" class="dj-u-d1-btn " data-d1="perf" onclick="window.__switchDepth1('perf', this)">테이프 · 엔진 성적</button><button type="button" class="dj-u-d1-btn " data-d1="chief" onclick="window.__switchDepth1('chief', this)">군단장 리그</button><button type="button" class="dj-u-d1-btn " data-d1="research" onclick="window.__switchDepth1('research', this)">알고리즘 · 리포트</button>
+    </nav>
+    <a class="dj-u-crypto-link" href="/crypto/">암호화폐 영역 ↗</a>
+    <div class="dj-u-bgbar" role="group" aria-label="배경색 변경">
+      <button type="button" class="dj-u-bgbtn active" onclick="window.__setDocBg('white', this)">화이트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('warm', this)">웜톤</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('soft', this)">소프트</button>
+      <button type="button" class="dj-u-bgbtn" onclick="window.__setDocBg('dark', this)">다크</button>
+    </div>
+  </div>
+  <div class="dj-u-row2">
+    <div class="dj-u-row2-in" aria-label="연구·랭킹 중분류">
+      <nav class="dj-u-d2-group active" data-d1="danta" aria-label="실전 단타"><a class="dj-u-d2-btn " data-menu="danta-daily" href="https://tron1981-maker.github.io/danta-daily/">일별 단타 내역</a><a class="dj-u-d2-btn " data-menu="danta-engine-daily" href="https://tron1981-maker.github.io/engine-daily/?source=danta">엔진별 일일 수익률</a><a class="dj-u-d2-btn active" data-menu="danta-auto" href="https://tron1981-maker.github.io/danta-auto/">자동 매매</a><a class="dj-u-d2-btn " data-menu="danta-manual" href="https://tron1981-maker.github.io/danta-manual/">수동 매매</a><a class="dj-u-d2-btn " data-menu="danta-compare" href="https://tron1981-maker.github.io/danta-compare/">자동 vs 수동 비교</a><a class="dj-u-d2-btn " data-menu="danta-charts" href="https://tron1981-maker.github.io/danta-charts/">단타 수익 그래프</a></nav><nav class="dj-u-d2-group" data-d1="perf" aria-label="테이프 · 엔진 성적"><a class="dj-u-d2-btn " data-menu="tape-replay" href="https://tron1981-maker.github.io/tape-replay/">테이프 종목분석</a><a class="dj-u-d2-btn " data-menu="engine-daily" href="https://tron1981-maker.github.io/engine-daily/">엔진별 일일 수익률</a><a class="dj-u-d2-btn " data-menu="engine-rank-chart" href="https://tron1981-maker.github.io/engine-rank-chart/">엔진 순위 차트</a><a class="dj-u-d2-btn " data-menu="retired-engines" href="https://tron1981-maker.github.io/retired-engines/">폐기 · 휴면 보관소</a><a class="dj-u-d2-btn " data-menu="ranking-period" href="https://tron1981-maker.github.io/dj-qunt/#ranking-period">기간별 수익률</a><a class="dj-u-d2-btn " data-menu="ranking-pre" href="https://tron1981-maker.github.io/dj-qunt/#ranking-pre">프리장 랭킹</a><a class="dj-u-d2-btn " data-menu="ranking-reg" href="https://tron1981-maker.github.io/dj-qunt/#ranking-reg">본장 랭킹</a></nav><nav class="dj-u-d2-group" data-d1="chief" aria-label="군단장 리그"><a class="dj-u-d2-btn " data-menu="chief-league" href="https://tron1981-maker.github.io/chief-league/">군단장 수익률 · 1년 관찰</a><a class="dj-u-d2-btn " data-menu="chief-commands" href="https://tron1981-maker.github.io/chief-commands/">일일 작전 · 티커 지휘소</a><a class="dj-u-d2-btn " data-menu="chief-rosters" href="https://tron1981-maker.github.io/chief-rosters/">5인 진용 · 인물 도감</a></nav><nav class="dj-u-d2-group" data-d1="research" aria-label="알고리즘 · 리포트"><a class="dj-u-d2-btn " data-menu="algo" href="https://tron1981-maker.github.io/dj-qunt/#algo">버전별 알고리즘</a><a class="dj-u-d2-btn " data-menu="reports" href="https://tron1981-maker.github.io/dj-qunt/#reports">인터랙티브 리포트</a></nav>
+    </div>
+  </div>
+  <div class="dj-u-row3">
+    <div class="dj-u-row3-in">
+      <div class="dj-bc-trail"><a href="https://tron1981-maker.github.io/dj-qunt/">Dongju QUNT Lab 홈</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/danta-auto/" id="djBcDepth1">실전 단타</a><span class="dj-sep">›</span><a href="https://tron1981-maker.github.io/danta-auto/">자동 매매</a><span class="dj-sep">›</span><span class="dj-bc-cur">자동 매매 내역</span></div>
+      <div class="dj-u-row3-right">
+        <div class="dj-sib-group"><a class="dj-sib-btn" href="/engine-daily/?source=danta">엔진별 일일 수익률 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<script id="dj-qunt-unified-script">
+  window.__switchDepth1 = function(d1) {
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d1-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-d1') === d1);
+    });
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-group').forEach(g => {
+      g.classList.toggle('active', g.getAttribute('data-d1') === d1);
+    });
+  };
+  (function() {
+    try {
+      var hdr = document.getElementById('dj-qunt-unified-header');
+      if (hdr && hdr.getAttribute('data-active-menu') === 'engine-daily') {
+        var sp = new URLSearchParams(location.search || '');
+        if (sp.get('source') === 'danta') {
+          window.__switchDepth1('danta');
+          document.querySelectorAll('#dj-qunt-unified-header .dj-u-d2-btn').forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('data-menu') === 'danta-engine-daily');
+          });
+          var bc1 = document.getElementById('djBcDepth1');
+          if (bc1) { bc1.textContent = '실전 단타'; bc1.href = '/danta-daily/'; }
+        }
+      }
+    } catch (e) {}
+  })();
+  window.__setDocBg = function(mode, btn) {
+    if (mode === 'white') {
+      document.documentElement.removeAttribute('data-bg');
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.setAttribute('data-bg', mode);
+      document.documentElement.classList.toggle('light', mode !== 'dark');
+    }
+    document.querySelectorAll('#dj-qunt-unified-header .dj-u-bgbtn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const shell = document.getElementById('appShell');
+    if (shell) shell.setAttribute('data-bg', mode);
+    if (typeof window.setBgMode === 'function') {
+      try { window.setBgMode(mode, null); } catch (e) {}
+    }
+    if (window.Plotly) {
+      const isDark = mode === 'dark';
+      const paper = isDark ? '#0f172a' : '#ffffff';
+      const plot = isDark ? '#0b1120' : '#ffffff';
+      const fc = isDark ? '#f1f5f9' : '#0c1220';
+      document.querySelectorAll('.js-plotly-plot').forEach(gd => {
+        try { Plotly.relayout(gd, { paper_bgcolor: paper, plot_bgcolor: plot, 'font.color': fc }); } catch (e) {}
+      });
+    }
+    window.dispatchEvent(new Event('themechange'));
+  };
+  document.documentElement.classList.add('light');
+</script>
+
+<script>
+  window.__dwCharts = window.__dwCharts || [];
+  function _chartTheme() {
+    const dark = document.documentElement.getAttribute('data-bg') === 'dark';
+    return {
+      text: dark ? '#f1f5f9' : '#0c1220',
+      muted: dark ? '#94a3b8' : '#525d70',
+      grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(12,18,32,0.08)',
+      accent: dark ? '#60a5fa' : '#163d82',
+      pos: dark ? '#34d399' : '#047857',
+      neg: dark ? '#fb7185' : '#be123c',
+    };
+  }
+  window.addEventListener('themechange', () => {
+    const t = _chartTheme();
+    window.__dwCharts.forEach(ch => {
+      try {
+        if (ch.options.scales) {
+          Object.values(ch.options.scales).forEach(s => {
+            if (s.ticks) s.ticks.color = t.muted;
+            if (s.grid) s.grid.color = t.grid;
+          });
+        }
+        if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+          ch.options.plugins.legend.labels.color = t.text;
+        }
+        ch.update();
+      } catch (e) {}
+    });
+  });
+</script>
+<main class="dw-wrap">
+
+    <div class="dw-head">
+      <div>
+        <h1>자동 매매 전용 내역 (Auto Scalping)</h1>
+        <p><code>자동단타</code>·<code>나스닥하락</code>·<code>프리마켓스캔</code>·<code>프리마켓테이프</code> 태그로 시스템이 진입·청산한 거래만 분리 집계합니다.</p>
+      </div>
+      <div class="dw-meta">업데이트: 2026-12-12 00:45:52 KST</div>
+    </div>
+
+    
+    <section class="dw-card">
+      <div class="dw-card-head">
+        <div>
+          <h2>실계좌 전환 판단 게이트 (Go-Live 6-Gate Scorecard)</h2>
+          <div class="dw-card-sub">자동 매매 페이퍼 트레이딩 실전 투입 근거 점검 — 6개 항목 모두 통과 시 실돈 전환 검토</div>
+        </div>
+        <span class="dw-badge wait">WAIT · 추가 페이퍼 검증 필요 (4/6)</span>
+      </div>
+      <div class="dw-progress"><div class="dw-progress-bar" style="width:67%;"></div></div>
+      <div class="dw-gate-grid">
+            <div class="dw-gate-item ok">
+              <div class="dw-gate-top">
+                <span>G1. 최소 통계 표본 확보</span>
+                <span class="dw-badge pass">통과</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>자동 ≥ 30건 &amp; ≥ 10거래일</b> · 현재: <b>51건 · 13거래일</b></div>
+              <div class="dw-gate-meta">통계적 최소 표본 충족</div>
+            </div>
+            
+            <div class="dw-gate-item ">
+              <div class="dw-gate-top">
+                <span>G2. Profit Factor (총이익/총손실)</span>
+                <span class="dw-badge wait">미달</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>PF ≥ 1.50</b> · 현재: <b>1.35</b></div>
+              <div class="dw-gate-meta">손절 관리 및 익절 기대치 개선 필요</div>
+            </div>
+            
+            <div class="dw-gate-item ok">
+              <div class="dw-gate-top">
+                <span>G3. 건당 기대값 (평균 수익률)</span>
+                <span class="dw-badge pass">통과</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>&gt; +0.30% / 거래</b> · 현재: <b>+0.41%</b></div>
+              <div class="dw-gate-meta">수수료·슬리피지 감안 양의 기대값 확보</div>
+            </div>
+            
+            <div class="dw-gate-item ok">
+              <div class="dw-gate-top">
+                <span>G4. 최대 낙폭 (MDD · $1,000 기준)</span>
+                <span class="dw-badge pass">통과</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>MDD ≤ 10.0%</b> · 현재: <b>1.34% (-$13.39)</b></div>
+              <div class="dw-gate-meta">자금 방어선 내 안정 유지</div>
+            </div>
+            
+            <div class="dw-gate-item ok">
+              <div class="dw-gate-top">
+                <span>G5. 승률 또는 손익비 우위</span>
+                <span class="dw-badge pass">통과</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>승률 ≥ 50% 또는 손익비 ≥ 1.80</b> · 현재: <b>승률 51.0% · 손익비 1.21:1</b></div>
+              <div class="dw-gate-meta">승률 또는 손익비 기준 통과</div>
+            </div>
+            
+            <div class="dw-gate-item ">
+              <div class="dw-gate-top">
+                <span>G6. 수동 매매 대비 우위 ($100 정규화)</span>
+                <span class="dw-badge wait">미달</span>
+              </div>
+              <div class="dw-gate-meta">목표: <b>자동 우위 (PF 또는 건당 수익률)</b> · 현재: <b>자동 PF 1.32 / 기대값 +0.41% vs 수동 PF 1.38 / +1.17%</b></div>
+              <div class="dw-gate-meta">수동 매매 대비 우위 입증 필요</div>
+            </div>
+            </div>
+    </section>
+    
+
+    <div class="dw-kpi-grid">
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">자동 매매 누적 손익</div>
+        <div class="dw-kpi-val pos">+$15.41</div>
+        <div class="dw-kpi-sub">총 투자금 $3,620.01 · ROI +0.43%</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">체결 수 / 승률</div>
+        <div class="dw-kpi-val">51건 (51.0%)</div>
+        <div class="dw-kpi-sub">26승 24패 · 13거래일</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">Profit Factor / 손익비</div>
+        <div class="dw-kpi-val">1.35 / 1.21:1</div>
+        <div class="dw-kpi-sub">건당 기대값 +0.41% · 평균보유 20.0분</div>
+      </div>
+      <div class="dw-kpi">
+        <div class="dw-kpi-lbl">최대낙폭 ($1,000 기준)</div>
+        <div class="dw-kpi-val neg">-1.34%</div>
+        <div class="dw-kpi-sub">최대 낙폭액 -$13.39 · 최장 연승/연패 7/4</div>
+      </div>
+    </div>
+
+    <div class="dw-grid-2">
+      
+    <div class="dw-card">
+      <div class="dw-card-head"><h2>자동 전략 엔진별 성과</h2></div>
+      <div class="dw-table-wrap">
+        <table class="dw-table">
+          <thead><tr><th>전략 엔진</th><th class="num">건수</th><th class="num">승률</th><th class="num">총 투자금</th><th class="num">실현손익</th><th class="num">건당 평균수익률</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>nasdaq_bear</b></td>
+              <td class="num">14건 (8승 6패)</td>
+              <td class="num">57.1%</td>
+              <td class="num">$1,134.50</td>
+              <td class="num pos"><b>+$24.13</b></td>
+              <td class="num pos">+2.18%</td>
+            </tr>
+            
+            <tr>
+              <td><b>v_06</b></td>
+              <td class="num">4건 (2승 1패)</td>
+              <td class="num">50.0%</td>
+              <td class="num">$338.82</td>
+              <td class="num pos"><b>+$0.09</b></td>
+              <td class="num pos">+0.20%</td>
+            </tr>
+            
+            <tr>
+              <td><b>v_31</b></td>
+              <td class="num">33건 (16승 17패)</td>
+              <td class="num">48.5%</td>
+              <td class="num">$2,146.69</td>
+              <td class="num neg"><b>-$8.81</b></td>
+              <td class="num neg">-0.32%</td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+    
+      
+    <div class="dw-card">
+      <div class="dw-card-head"><h2>자동 청산 사유별 성과</h2></div>
+      <div class="dw-table-wrap">
+        <table class="dw-table">
+          <thead><tr><th>청산 사유</th><th class="num">건수</th><th class="num">승률</th><th class="num">총 투자금</th><th class="num">실현손익</th><th class="num">건당 평균수익률</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>목표 익절</b></td>
+              <td class="num">18건 (18승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$1,109.26</td>
+              <td class="num pos"><b>+$35.54</b></td>
+              <td class="num pos">+3.21%</td>
+            </tr>
+            
+            <tr>
+              <td><b>트레일링 스탑</b></td>
+              <td class="num">5건 (5승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$410.00</td>
+              <td class="num pos"><b>+$11.85</b></td>
+              <td class="num pos">+2.98%</td>
+            </tr>
+            
+            <tr>
+              <td><b>EOD_SESSION_CLOSE</b></td>
+              <td class="num">1건 (1승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$85.00</td>
+              <td class="num pos"><b>+$9.02</b></td>
+              <td class="num pos">+10.61%</td>
+            </tr>
+            
+            <tr>
+              <td><b>평균회귀 익절</b></td>
+              <td class="num">2건 (2승 0패)</td>
+              <td class="num">100.0%</td>
+              <td class="num">$138.82</td>
+              <td class="num pos"><b>+$2.57</b></td>
+              <td class="num pos">+1.64%</td>
+            </tr>
+            
+            <tr>
+              <td><b>VWAP_BREAK_SL</b></td>
+              <td class="num">2건 (0승 2패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$185.07</td>
+              <td class="num neg"><b>-$2.10</b></td>
+              <td class="num neg">-1.14%</td>
+            </tr>
+            
+            <tr>
+              <td><b>오전장 종료 청산</b></td>
+              <td class="num">2건 (0승 1패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$200.00</td>
+              <td class="num neg"><b>-$2.48</b></td>
+              <td class="num neg">-1.24%</td>
+            </tr>
+            
+            <tr>
+              <td><b>정체 컷</b></td>
+              <td class="num">2건 (0승 2패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$326.50</td>
+              <td class="num neg"><b>-$2.76</b></td>
+              <td class="num neg">-1.04%</td>
+            </tr>
+            
+            <tr>
+              <td><b>UND_VWAP_RECLAIM_SL</b></td>
+              <td class="num">6건 (0승 6패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$484.50</td>
+              <td class="num neg"><b>-$11.88</b></td>
+              <td class="num neg">-2.49%</td>
+            </tr>
+            
+            <tr>
+              <td><b>손절 매도</b></td>
+              <td class="num">13건 (0승 13패)</td>
+              <td class="num">0.0%</td>
+              <td class="num">$680.86</td>
+              <td class="num neg"><b>-$24.35</b></td>
+              <td class="num neg">-3.38%</td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+    
+    </div>
+
+    <section class="dw-card">
+      <div class="dw-card-head">
+        <h2>자동 매매 전체 체결 내역 (51건)</h2>
+        <a class="dw-link" href="/danta-compare/">수동 매매와 비교 분석 보기 →</a>
+      </div>
+      
+    <div class="dw-table-wrap">
+      <table class="dw-table">
+        <thead>
+          <tr>
+            <th>미국장 일자(ET)</th>
+            <th>진입→청산(ET)</th>
+            
+            <th>종목</th>
+            <th>엔진</th>
+            <th class="num">평단→청산가</th>
+            <th class="num">투자금</th>
+            <th class="num">실현손익</th>
+            <th class="num">수익률</th>
+            <th class="num">$100 환산</th>
+            <th>청산 사유</th>
+            <th>태그</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금)</a></td>
+              <td>10:35:33 → 10:38:06 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>GVH</b> <span style="color:var(--muted);font-size:11px;">글로버벤드</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.9515 → $0.9850</td>
+              <td class="num">$41.45</td>
+              <td class="num pos"><b>+$1.46</b></td>
+              <td class="num pos"><b>+3.52%</b></td>
+              <td class="num pos">$+3.52</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금)</a></td>
+              <td>10:09:58 → 10:18:19 <span style="color:var(--muted);font-size:11px;">(8분)</span></td>
+              
+              <td><b>BRNX</b> <span style="color:var(--muted);font-size:11px;">브렌엑스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.7252 → $0.7087</td>
+              <td class="num">$62.81</td>
+              <td class="num neg"><b>-$1.43</b></td>
+              <td class="num neg"><b>-2.28%</b></td>
+              <td class="num neg">$-2.28</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금)</a></td>
+              <td>10:04:17 → 10:06:12 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>WNW</b> <span style="color:var(--muted);font-size:11px;">메이우 테크놀로지</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.6500 → $1.6300</td>
+              <td class="num">$85.07</td>
+              <td class="num neg"><b>-$1.03</b></td>
+              <td class="num neg"><b>-1.21%</b></td>
+              <td class="num neg">$-1.21</td>
+              <td>VWAP_BREAK_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금)</a></td>
+              <td>09:49:55 → 09:54:10 <span style="color:var(--muted);font-size:11px;">(4분)</span></td>
+              
+              <td><b>OLOX</b> <span style="color:var(--muted);font-size:11px;">올레녹스 인더스트리즈</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.3401 → $0.3655</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$2.99</b></td>
+              <td class="num pos"><b>+7.47%</b></td>
+              <td class="num pos">$+7.47</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-11/">2026-12-11 (금)</a></td>
+              <td>09:35:13 → 09:37:55 <span style="color:var(--muted);font-size:11px;">(3분)</span></td>
+              
+              <td><b>XTLB</b> <span style="color:var(--muted);font-size:11px;">XTL 바이오파머슈티컬스(ADR)</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.7500 → $1.7100</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$0.91</b></td>
+              <td class="num neg"><b>-2.29%</b></td>
+              <td class="num neg">$-2.29</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목)</a></td>
+              <td>10:19:23 → 18:57:58 <span style="color:var(--muted);font-size:11px;">(519분)</span></td>
+              
+              <td><b>CORD</b> <span style="color:var(--muted);font-size:11px;">CORD</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$3.7700 → $4.1700</td>
+              <td class="num">$85.00</td>
+              <td class="num pos"><b>+$9.02</b></td>
+              <td class="num pos"><b>+10.61%</b></td>
+              <td class="num pos">$+10.61</td>
+              <td>EOD_SESSION_CLOSE</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목)</a></td>
+              <td>10:20:20 → 11:08:05 <span style="color:var(--muted);font-size:11px;">(48분)</span></td>
+              
+              <td><b>APLZ</b> <span style="color:var(--muted);font-size:11px;">APLZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$36.8400 → $38.1000</td>
+              <td class="num">$70.00</td>
+              <td class="num pos"><b>+$2.39</b></td>
+              <td class="num pos"><b>+3.42%</b></td>
+              <td class="num pos">$+3.42</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목)</a></td>
+              <td>10:20:24 → 10:31:01 <span style="color:var(--muted);font-size:11px;">(11분)</span></td>
+              
+              <td><b>SMCZ</b> <span style="color:var(--muted);font-size:11px;">SMCZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$8.1500 → $8.7800</td>
+              <td class="num">$85.00</td>
+              <td class="num pos"><b>+$6.57</b></td>
+              <td class="num pos"><b>+7.73%</b></td>
+              <td class="num pos">$+7.73</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목)</a></td>
+              <td>09:40:28 → 09:41:04 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>RETO</b> <span style="color:var(--muted);font-size:11px;">리토 에코 솔루션스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.1771 → $0.1722</td>
+              <td class="num">$68.06</td>
+              <td class="num neg"><b>-$1.88</b></td>
+              <td class="num neg"><b>-2.77%</b></td>
+              <td class="num neg">$-2.77</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-10/">2026-12-10 (목)</a></td>
+              <td>09:39:32 → 09:40:36 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>LAES</b> <span style="color:var(--muted);font-size:11px;">실SQ</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$3.7900 → $3.6900</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$1.06</b></td>
+              <td class="num neg"><b>-2.64%</b></td>
+              <td class="num neg">$-2.64</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-08/">2026-12-08 (화)</a></td>
+              <td>09:37:54 → 09:38:50 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>SOXL</b> <span style="color:var(--muted);font-size:11px;">SOXL</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$34.4600 → $34.0900</td>
+              <td class="num">$100.00</td>
+              <td class="num neg"><b>-$1.07</b></td>
+              <td class="num neg"><b>-1.07%</b></td>
+              <td class="num neg">$-1.07</td>
+              <td>VWAP_BREAK_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-08/">2026-12-08 (화)</a></td>
+              <td>09:36:28 → 09:36:49 <span style="color:var(--muted);font-size:11px;">(0분)</span></td>
+              
+              <td><b>AXTX</b> <span style="color:var(--muted);font-size:11px;">AXTX</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$4.1400 → $4.2000</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$1.45</b></td>
+              <td class="num pos"><b>+1.45%</b></td>
+              <td class="num pos">$+1.45</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔">자동단타, 프리마켓스캔</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-07/">2026-12-07 (월)</a></td>
+              <td>09:38:29 → 09:58:08 <span style="color:var(--muted);font-size:11px;">(20분)</span></td>
+              
+              <td><b>SMCZ</b> <span style="color:var(--muted);font-size:11px;">SMCZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$9.1000 → $8.8100</td>
+              <td class="num">$85.00</td>
+              <td class="num neg"><b>-$2.71</b></td>
+              <td class="num neg"><b>-3.19%</b></td>
+              <td class="num neg">$-3.19</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔, 나스닥하락">자동단타, 프리마켓스캔, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-07/">2026-12-07 (월)</a></td>
+              <td>09:38:24 → 09:45:32 <span style="color:var(--muted);font-size:11px;">(7분)</span></td>
+              
+              <td><b>SQQQ</b> <span style="color:var(--muted);font-size:11px;">SQQQ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$47.1100 → $46.4400</td>
+              <td class="num">$100.00</td>
+              <td class="num neg"><b>-$1.42</b></td>
+              <td class="num neg"><b>-1.42%</b></td>
+              <td class="num neg">$-1.42</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔, 나스닥하락">자동단타, 프리마켓스캔, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-07/">2026-12-07 (월)</a></td>
+              <td>09:38:26 → 09:42:24 <span style="color:var(--muted);font-size:11px;">(4분)</span></td>
+              
+              <td><b>APLZ</b> <span style="color:var(--muted);font-size:11px;">APLZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$33.0000 → $31.5500</td>
+              <td class="num">$70.00</td>
+              <td class="num neg"><b>-$3.08</b></td>
+              <td class="num neg"><b>-4.39%</b></td>
+              <td class="num neg">$-4.39</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔, 나스닥하락">자동단타, 프리마켓스캔, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-07/">2026-12-07 (월)</a></td>
+              <td>09:37:31 → 09:37:49 <span style="color:var(--muted);font-size:11px;">(0분)</span></td>
+              
+              <td><b>LAES</b> <span style="color:var(--muted);font-size:11px;">실SQ</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$3.8500 → $3.9000</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.52</b></td>
+              <td class="num pos"><b>+1.30%</b></td>
+              <td class="num pos">$+1.30</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-04/">2026-12-04 (금)</a></td>
+              <td>09:39:47 → 10:53:50 <span style="color:var(--muted);font-size:11px;">(74분)</span></td>
+              
+              <td><b>APLZ</b> <span style="color:var(--muted);font-size:11px;">APLZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$27.2000 → $28.3000</td>
+              <td class="num">$70.00</td>
+              <td class="num pos"><b>+$2.83</b></td>
+              <td class="num pos"><b>+4.04%</b></td>
+              <td class="num pos">$+4.04</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-04/">2026-12-04 (금)</a></td>
+              <td>09:39:45 → 10:10:43 <span style="color:var(--muted);font-size:11px;">(31분)</span></td>
+              
+              <td><b>SQQQ</b> <span style="color:var(--muted);font-size:11px;">SQQQ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$43.6500 → $44.5200</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$1.99</b></td>
+              <td class="num pos"><b>+1.99%</b></td>
+              <td class="num pos">$+1.99</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-04/">2026-12-04 (금)</a></td>
+              <td>09:39:49 → 09:54:00 <span style="color:var(--muted);font-size:11px;">(14분)</span></td>
+              
+              <td><b>SMCZ</b> <span style="color:var(--muted);font-size:11px;">SMCZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$7.8900 → $8.0600</td>
+              <td class="num">$85.00</td>
+              <td class="num pos"><b>+$1.83</b></td>
+              <td class="num pos"><b>+2.15%</b></td>
+              <td class="num pos">$+2.15</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-04/">2026-12-04 (금)</a></td>
+              <td>09:38:28 → 09:42:29 <span style="color:var(--muted);font-size:11px;">(4분)</span></td>
+              
+              <td><b>NBIZ</b> <span style="color:var(--muted);font-size:11px;">NBIZ</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$40.2000 → $39.3000</td>
+              <td class="num">$40.20</td>
+              <td class="num neg"><b>-$0.90</b></td>
+              <td class="num neg"><b>-2.24%</b></td>
+              <td class="num neg">$-2.24</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-03/">2026-12-03 (목)</a></td>
+              <td>10:05:58 → 10:15:31 <span style="color:var(--muted);font-size:11px;">(10분)</span></td>
+              
+              <td><b>IONQ</b> <span style="color:var(--muted);font-size:11px;">아이온큐</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$32.3200 → $32.7700</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$1.39</b></td>
+              <td class="num pos"><b>+1.39%</b></td>
+              <td class="num pos">$+1.39</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-03/">2026-12-03 (목)</a></td>
+              <td>09:51:42 → 09:56:56 <span style="color:var(--muted);font-size:11px;">(5분)</span></td>
+              
+              <td><b>MSTZ</b> <span style="color:var(--muted);font-size:11px;">MSTZ</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$8.4900 → $8.3600</td>
+              <td class="num">$100.00</td>
+              <td class="num neg"><b>-$1.53</b></td>
+              <td class="num neg"><b>-1.53%</b></td>
+              <td class="num neg">$-1.53</td>
+              <td>정체 컷</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-03/">2026-12-03 (목)</a></td>
+              <td>09:41:11 → 09:43:09 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>BFLR</b> <span style="color:var(--muted);font-size:11px;">블루플레어</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.0174 → $0.0170</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$0.92</b></td>
+              <td class="num neg"><b>-2.30%</b></td>
+              <td class="num neg">$-2.30</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-03/">2026-12-03 (목)</a></td>
+              <td>09:38:38 → 09:39:14 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>QTEX</b> <span style="color:var(--muted);font-size:11px;">큐트렉스 퀀텀</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.0700 → $1.0400</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$1.12</b></td>
+              <td class="num neg"><b>-2.80%</b></td>
+              <td class="num neg">$-2.80</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:53:50 → 09:59:33 <span style="color:var(--muted);font-size:11px;">(6분)</span></td>
+              
+              <td><b>BE</b> <span style="color:var(--muted);font-size:11px;">블룸 에너지</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$226.5000 → $225.2700</td>
+              <td class="num">$226.50</td>
+              <td class="num neg"><b>-$1.23</b></td>
+              <td class="num neg"><b>-0.54%</b></td>
+              <td class="num neg">$-0.54</td>
+              <td>정체 컷</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:51:10 → 09:52:26 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>PARA</b> <span style="color:var(--muted);font-size:11px;">반자이 인터내셔널</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$2.9900 → $3.0600</td>
+              <td class="num">$60.26</td>
+              <td class="num pos"><b>+$1.41</b></td>
+              <td class="num pos"><b>+2.34%</b></td>
+              <td class="num pos">$+2.34</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:45:26 → 09:47:06 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>TDIC</b> <span style="color:var(--muted);font-size:11px;">드림랜드</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.7500 → $1.7100</td>
+              <td class="num">$80.57</td>
+              <td class="num neg"><b>-$1.84</b></td>
+              <td class="num neg"><b>-2.29%</b></td>
+              <td class="num neg">$-2.29</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:42:45 → 09:44:40 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>GLAS</b> <span style="color:var(--muted);font-size:11px;">글래스 하우스 브랜즈</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.6700 → $1.7000</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.72</b></td>
+              <td class="num pos"><b>+1.80%</b></td>
+              <td class="num pos">$+1.80</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:41:20 → 09:42:17 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>CBRG</b> <span style="color:var(--muted);font-size:11px;">CBRG</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.9434 → $0.9576</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.60</b></td>
+              <td class="num pos"><b>+1.51%</b></td>
+              <td class="num pos">$+1.51</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:38:36 → 09:39:01 <span style="color:var(--muted);font-size:11px;">(0분)</span></td>
+              
+              <td><b>SRFM</b> <span style="color:var(--muted);font-size:11px;">서프 에어 모빌리티</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.4997 → $0.5094</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.78</b></td>
+              <td class="num pos"><b>+1.94%</b></td>
+              <td class="num pos">$+1.94</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:36:27 → 09:37:27 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>AMBR</b> <span style="color:var(--muted);font-size:11px;">앰버 인터내셔널 홀딩(ADR)</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.8231 → $0.8500</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$1.31</b></td>
+              <td class="num pos"><b>+3.27%</b></td>
+              <td class="num pos">$+3.27</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-12-01/">2026-12-01 (화)</a></td>
+              <td>09:35:37 → 09:36:18 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>DRUG</b> <span style="color:var(--muted);font-size:11px;">브라이트 마인즈 바이오사이언시스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$30.4000 → $30.8800</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.63</b></td>
+              <td class="num pos"><b>+1.58%</b></td>
+              <td class="num pos">$+1.58</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-27/">2026-11-27 (금)</a></td>
+              <td>10:18:57 → 10:19:11 <span style="color:var(--muted);font-size:11px;">(0분)</span></td>
+              
+              <td><b>WETO</b> <span style="color:var(--muted);font-size:11px;">위투어 로보틱스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.6751 → $0.6852</td>
+              <td class="num">$98.25</td>
+              <td class="num pos"><b>+$1.47</b></td>
+              <td class="num pos"><b>+1.50%</b></td>
+              <td class="num pos">$+1.50</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-27/">2026-11-27 (금)</a></td>
+              <td>09:35:29 → 09:36:38 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>AREC</b> <span style="color:var(--muted);font-size:11px;">아메리칸 리소시스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.9123 → $0.9358</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$1.03</b></td>
+              <td class="num pos"><b>+2.58%</b></td>
+              <td class="num pos">$+2.58</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-25/">2026-11-25 (수)</a></td>
+              <td>09:35:07 → 09:53:58 <span style="color:var(--muted);font-size:11px;">(19분)</span></td>
+              
+              <td><b>CORD</b> <span style="color:var(--muted);font-size:11px;">CORD</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$5.7800 → $5.6500</td>
+              <td class="num">$85.00</td>
+              <td class="num neg"><b>-$1.91</b></td>
+              <td class="num neg"><b>-2.25%</b></td>
+              <td class="num neg">$-2.25</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-25/">2026-11-25 (수)</a></td>
+              <td>09:35:05 → 09:53:58 <span style="color:var(--muted);font-size:11px;">(19분)</span></td>
+              
+              <td><b>SMCZ</b> <span style="color:var(--muted);font-size:11px;">SMCZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$11.0100 → $10.7700</td>
+              <td class="num">$85.00</td>
+              <td class="num neg"><b>-$1.85</b></td>
+              <td class="num neg"><b>-2.18%</b></td>
+              <td class="num neg">$-2.18</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-25/">2026-11-25 (수)</a></td>
+              <td>09:35:01 → 09:52:58 <span style="color:var(--muted);font-size:11px;">(18분)</span></td>
+              
+              <td><b>APLZ</b> <span style="color:var(--muted);font-size:11px;">APLZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$53.6200 → $52.8000</td>
+              <td class="num">$59.50</td>
+              <td class="num neg"><b>-$0.91</b></td>
+              <td class="num neg"><b>-1.53%</b></td>
+              <td class="num neg">$-1.53</td>
+              <td>UND_VWAP_RECLAIM_SL</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-24/">2026-11-24 (화)</a></td>
+              <td>09:36:19 → 11:02:07 <span style="color:var(--muted);font-size:11px;">(86분)</span></td>
+              
+              <td><b>APLZ</b> <span style="color:var(--muted);font-size:11px;">APLZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$40.9900 → $46.0100</td>
+              <td class="num">$70.00</td>
+              <td class="num pos"><b>+$8.57</b></td>
+              <td class="num pos"><b>+12.25%</b></td>
+              <td class="num pos">$+12.25</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-24/">2026-11-24 (화)</a></td>
+              <td>09:35:26 → 10:38:13 <span style="color:var(--muted);font-size:11px;">(63분)</span></td>
+              
+              <td><b>SMCZ</b> <span style="color:var(--muted);font-size:11px;">SMCZ</span></td>
+              <td><code>nasdaq_bear</code></td>
+              <td class="num">$9.3900 → $9.7000</td>
+              <td class="num">$85.00</td>
+              <td class="num pos"><b>+$2.81</b></td>
+              <td class="num pos"><b>+3.30%</b></td>
+              <td class="num pos">$+3.30</td>
+              <td>트레일링 스탑</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 나스닥하락">자동단타, 나스닥하락</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-24/">2026-11-24 (화)</a></td>
+              <td>09:41:02 → 09:45:25 <span style="color:var(--muted);font-size:11px;">(4분)</span></td>
+              
+              <td><b>MUZ</b> <span style="color:var(--muted);font-size:11px;">MUZ</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$11.1100 → $10.8600</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$0.90</b></td>
+              <td class="num neg"><b>-2.25%</b></td>
+              <td class="num neg">$-2.25</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓테이프">자동단타, 프리마켓테이프</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목)</a></td>
+              <td>10:18:18 → 10:23:54 <span style="color:var(--muted);font-size:11px;">(6분)</span></td>
+              
+              <td><b>YMAT</b> <span style="color:var(--muted);font-size:11px;">J 스타 홀딩</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.0000 → $1.0200</td>
+              <td class="num">$100.00</td>
+              <td class="num pos"><b>+$2.00</b></td>
+              <td class="num pos"><b>+2.00%</b></td>
+              <td class="num pos">$+2.00</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목)</a></td>
+              <td>10:08:59 → 10:15:25 <span style="color:var(--muted);font-size:11px;">(6분)</span></td>
+              
+              <td><b>GMM</b> <span style="color:var(--muted);font-size:11px;">글로벌 모페이 AI</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.9100 → $1.8300</td>
+              <td class="num">$90.02</td>
+              <td class="num neg"><b>-$3.77</b></td>
+              <td class="num neg"><b>-4.19%</b></td>
+              <td class="num neg">$-4.19</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔">자동단타, 프리마켓스캔</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목)</a></td>
+              <td>09:49:08 → 09:49:43 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>MRKR</b> <span style="color:var(--muted);font-size:11px;">마커 테라퓨틱스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.1800 → $1.0300</td>
+              <td class="num">$59.20</td>
+              <td class="num neg"><b>-$7.53</b></td>
+              <td class="num neg"><b>-12.71%</b></td>
+              <td class="num neg">$-12.71</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목)</a></td>
+              <td>09:40:47 → 09:41:54 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>NCPL</b> <span style="color:var(--muted);font-size:11px;">넷캐피탈</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$3.3300 → $3.2500</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$0.96</b></td>
+              <td class="num neg"><b>-2.40%</b></td>
+              <td class="num neg">$-2.40</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-19/">2026-11-19 (목)</a></td>
+              <td>09:37:25 → 09:38:35 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>LASE</b> <span style="color:var(--muted);font-size:11px;">레이저 포토닉스</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$0.5041 → $0.4898</td>
+              <td class="num">$40.00</td>
+              <td class="num neg"><b>-$1.13</b></td>
+              <td class="num neg"><b>-2.84%</b></td>
+              <td class="num neg">$-2.84</td>
+              <td>손절 매도</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-18/">2026-11-18 (수)</a></td>
+              <td>10:09:36 → 10:09:57 <span style="color:var(--muted);font-size:11px;">(0분)</span></td>
+              
+              <td><b>GMM</b> <span style="color:var(--muted);font-size:11px;">글로벌 모페이 AI</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$1.6300 → $1.6600</td>
+              <td class="num">$94.30</td>
+              <td class="num pos"><b>+$1.74</b></td>
+              <td class="num pos"><b>+1.84%</b></td>
+              <td class="num pos">$+1.84</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-18/">2026-11-18 (수)</a></td>
+              <td>09:40:26 → 09:41:14 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>AKAN</b> <span style="color:var(--muted);font-size:11px;">어칸다</span></td>
+              <td><code>v_31</code></td>
+              <td class="num">$2.6600 → $2.7200</td>
+              <td class="num">$40.00</td>
+              <td class="num pos"><b>+$0.90</b></td>
+              <td class="num pos"><b>+2.26%</b></td>
+              <td class="num pos">$+2.26</td>
+              <td>목표 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 프리마켓스캔">자동단타, 프리마켓스캔</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-17/">2026-11-17 (화)</a></td>
+              <td>11:57:18 → 11:58:06 <span style="color:var(--muted);font-size:11px;">(1분)</span></td>
+              
+              <td><b>NFE</b> <span style="color:var(--muted);font-size:11px;">뉴 포트리스 에너지</span></td>
+              <td><code>v_06</code></td>
+              <td class="num">$3.6100 → $3.6100</td>
+              <td class="num">$100.00</td>
+              <td class="num neu"><b>$0.00</b></td>
+              <td class="num neu"><b>-0.00%</b></td>
+              <td class="num neu">$-0.00</td>
+              <td>오전장 종료 청산</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-17/">2026-11-17 (화)</a></td>
+              <td>11:55:11 → 11:58:06 <span style="color:var(--muted);font-size:11px;">(3분)</span></td>
+              
+              <td><b>MPU</b> <span style="color:var(--muted);font-size:11px;">메가 매트릭스</span></td>
+              <td><code>v_06</code></td>
+              <td class="num">$1.6900 → $1.7300</td>
+              <td class="num">$90.08</td>
+              <td class="num pos"><b>+$2.13</b></td>
+              <td class="num pos"><b>+2.37%</b></td>
+              <td class="num pos">$+2.37</td>
+              <td>평균회귀 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-17/">2026-11-17 (화)</a></td>
+              <td>11:53:48 → 11:58:05 <span style="color:var(--muted);font-size:11px;">(4분)</span></td>
+              
+              <td><b>GLAS</b> <span style="color:var(--muted);font-size:11px;">글래스 하우스 브랜즈</span></td>
+              <td><code>v_06</code></td>
+              <td class="num">$1.6100 → $1.5700</td>
+              <td class="num">$100.00</td>
+              <td class="num neg"><b>-$2.48</b></td>
+              <td class="num neg"><b>-2.48%</b></td>
+              <td class="num neg">$-2.48</td>
+              <td>오전장 종료 청산</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            
+            <tr>
+              <td><a class="dw-link" href="/danta-daily/2026-11-17/">2026-11-17 (화)</a></td>
+              <td>11:52:50 → 11:54:50 <span style="color:var(--muted);font-size:11px;">(2분)</span></td>
+              
+              <td><b>RAIN</b> <span style="color:var(--muted);font-size:11px;">레인 인핸스먼트 테크놀로지스</span></td>
+              <td><code>v_06</code></td>
+              <td class="num">$1.1000 → $1.1100</td>
+              <td class="num">$48.74</td>
+              <td class="num pos"><b>+$0.44</b></td>
+              <td class="num pos"><b>+0.91%</b></td>
+              <td class="num pos">$+0.91</td>
+              <td>평균회귀 익절</td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="자동단타, 급상승">자동단타, 급상승</td>
+            </tr>
+            </tbody>
+      </table>
+    </div>
+    
+    </section>
+    
+<footer style="margin-top:44px;padding-top:18px;border-top:1px solid var(--border);text-align:center;font-size:0.8125rem;color:var(--muted);">
+  본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+</footer>
+</main>
+</body>
+</html>

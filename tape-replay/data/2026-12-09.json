@@ -1,0 +1,2975 @@
+{
+  "date_et": "2026-12-09",
+  "weekday_kr": "수",
+  "date_label_kr": "2026-12-09 (수)",
+  "kst_window_desc": "미국장 2026-12-09 (수) ET · 한국시간 12/9(수) 18:00 ~ 12/10(목) 06:00",
+  "early_close_note": "",
+  "generated_at": "2026-12-10T09:09:09",
+  "premarket_hours": 5.5,
+  "regular_hours": 0.95,
+  "regime": {
+    "date_et": "2026-12-09",
+    "trend_regime": "BEAR_TREND",
+    "vol_regime": "VIX_NORMAL",
+    "rate_regime": "RATE_SPIKE_SHOCK",
+    "intraday_ndx": "NDX_UP",
+    "smallcap_heat": "HOT",
+    "composite_label": "BEAR_TREND__VIX_NORMAL",
+    "label_kr": "하락장 · 보통변동 · 금리쇼크·방어",
+    "metrics": {
+      "spy_ret_pct": 0.05,
+      "qqq_ret_pct": 0.61,
+      "soxx_ret_pct": 3.51,
+      "vix_close": 20.73,
+      "spy_vol20_pct": 26.51,
+      "high_gap_count": 5
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "AUID",
+      "buckets": [
+        "high_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 330,
+      "rg_bars": 391,
+      "pm_open": 0.495,
+      "pm_close": 0.5431,
+      "pm_change_pct": 9.72,
+      "rg_open": 0.54,
+      "rg_close": 0.4265,
+      "rg_change_pct": -21.02,
+      "rg_high": 0.619,
+      "rg_low": 0.335,
+      "rg_volume": 226993416.0
+    },
+    {
+      "symbol": "CODX",
+      "buckets": [
+        "high_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 30,
+      "rg_bars": 387,
+      "pm_open": 1.16,
+      "pm_close": 2.69,
+      "pm_change_pct": 131.9,
+      "rg_open": 2.6799,
+      "rg_close": 1.32,
+      "rg_change_pct": -50.74,
+      "rg_high": 2.8599,
+      "rg_low": 1.15,
+      "rg_volume": 68685419.0
+    },
+    {
+      "symbol": "FAMI",
+      "buckets": [
+        "high_gap",
+        "liquidity",
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 320,
+      "rg_bars": 367,
+      "pm_open": 0.3103,
+      "pm_close": 0.3951,
+      "pm_change_pct": 27.33,
+      "rg_open": 0.3775,
+      "rg_close": 1.9615,
+      "rg_change_pct": 419.6,
+      "rg_high": 2.7,
+      "rg_low": 0.344,
+      "rg_volume": 231787368.0
+    },
+    {
+      "symbol": "HUBC",
+      "buckets": [
+        "high_gap",
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 64,
+      "rg_bars": 370,
+      "pm_open": 0.5511,
+      "pm_close": 0.821,
+      "pm_change_pct": 48.97,
+      "rg_open": 0.8222,
+      "rg_close": 0.6896,
+      "rg_change_pct": -16.13,
+      "rg_high": 1.47,
+      "rg_low": 0.5506,
+      "rg_volume": 63433708.0
+    },
+    {
+      "symbol": "MOBX",
+      "buckets": [
+        "high_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 150,
+      "rg_bars": 391,
+      "pm_open": 0.9,
+      "pm_close": 1.59,
+      "pm_change_pct": 76.67,
+      "rg_open": 1.585,
+      "rg_close": 1.6678,
+      "rg_change_pct": 5.22,
+      "rg_high": 1.76,
+      "rg_low": 1.39,
+      "rg_volume": 138254264.0
+    },
+    {
+      "symbol": "ANT",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 315,
+      "rg_bars": 391,
+      "pm_open": 114.76,
+      "pm_close": 115.92,
+      "pm_change_pct": 1.01,
+      "rg_open": 115.855,
+      "rg_close": 118.77,
+      "rg_change_pct": 2.52,
+      "rg_high": 121.55,
+      "rg_low": 114.36,
+      "rg_volume": 72896919.0
+    },
+    {
+      "symbol": "CHWY",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 168,
+      "rg_bars": 391,
+      "pm_open": 20.72,
+      "pm_close": 24.52,
+      "pm_change_pct": 18.34,
+      "rg_open": 24.7,
+      "rg_close": 26.12,
+      "rg_change_pct": 5.75,
+      "rg_high": 27.25,
+      "rg_low": 24.4,
+      "rg_volume": 48376745.0
+    },
+    {
+      "symbol": "FFAI",
+      "buckets": [
+        "liquidity",
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 292,
+      "rg_bars": 391,
+      "pm_open": 0.0871,
+      "pm_close": 0.101,
+      "pm_change_pct": 15.96,
+      "rg_open": 0.1011,
+      "rg_close": 0.1462,
+      "rg_change_pct": 44.61,
+      "rg_high": 0.2192,
+      "rg_low": 0.1007,
+      "rg_volume": 707192498.0
+    },
+    {
+      "symbol": "MOD",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 229,
+      "rg_bars": 391,
+      "pm_open": 252.0,
+      "pm_close": 253.0,
+      "pm_change_pct": 0.4,
+      "rg_open": 253.05,
+      "rg_close": 251.0,
+      "rg_change_pct": -0.81,
+      "rg_high": 253.25,
+      "rg_low": 251.0,
+      "rg_volume": 30590720.0
+    },
+    {
+      "symbol": "MU",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 329,
+      "rg_bars": 391,
+      "pm_open": 657.34,
+      "pm_close": 663.67,
+      "pm_change_pct": 0.96,
+      "rg_open": 664.555,
+      "rg_close": 741.31,
+      "rg_change_pct": 11.55,
+      "rg_high": 742.7562,
+      "rg_low": 664.01,
+      "rg_volume": 46137880.0
+    },
+    {
+      "symbol": "NU",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 142,
+      "rg_bars": 391,
+      "pm_open": 12.16,
+      "pm_close": 12.48,
+      "pm_change_pct": 2.63,
+      "rg_open": 12.6,
+      "rg_close": 13.015,
+      "rg_change_pct": 3.29,
+      "rg_high": 13.06,
+      "rg_low": 12.52,
+      "rg_volume": 116620660.0
+    },
+    {
+      "symbol": "NVDA",
+      "buckets": [
+        "liquidity",
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 330,
+      "rg_bars": 391,
+      "pm_open": 128.92,
+      "pm_close": 129.95,
+      "pm_change_pct": 0.8,
+      "rg_open": 129.97,
+      "rg_close": 133.2216,
+      "rg_change_pct": 2.5,
+      "rg_high": 134.39,
+      "rg_low": 128.76,
+      "rg_volume": 225919971.0
+    },
+    {
+      "symbol": "SNDK",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 330,
+      "rg_bars": 391,
+      "pm_open": 86.94,
+      "pm_close": 87.89,
+      "pm_change_pct": 1.09,
+      "rg_open": 87.9,
+      "rg_close": 94.06,
+      "rg_change_pct": 7.01,
+      "rg_high": 94.41,
+      "rg_low": 87.85,
+      "rg_volume": 111224029.0
+    },
+    {
+      "symbol": "SPCX",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 316,
+      "rg_bars": 391,
+      "pm_open": 132.6,
+      "pm_close": 132.69,
+      "pm_change_pct": 0.07,
+      "rg_open": 132.774,
+      "rg_close": 138.38,
+      "rg_change_pct": 4.22,
+      "rg_high": 139.34,
+      "rg_low": 130.78,
+      "rg_volume": 106930853.0
+    },
+    {
+      "symbol": "TOPP",
+      "buckets": [
+        "mid_gap"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 315,
+      "rg_bars": 388,
+      "pm_open": 0.5,
+      "pm_close": 0.3905,
+      "pm_change_pct": -21.9,
+      "rg_open": 0.3989,
+      "rg_close": 0.3836,
+      "rg_change_pct": -3.84,
+      "rg_high": 0.4581,
+      "rg_low": 0.331,
+      "rg_volume": 31129856.0
+    },
+    {
+      "symbol": "BAC",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 92,
+      "rg_bars": 391,
+      "pm_open": 46.45,
+      "pm_close": 46.85,
+      "pm_change_pct": 0.86,
+      "rg_open": 46.53,
+      "rg_close": 46.44,
+      "rg_change_pct": -0.19,
+      "rg_high": 47.028,
+      "rg_low": 45.95,
+      "rg_volume": 51116034.0
+    },
+    {
+      "symbol": "CONL",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 197,
+      "rg_bars": 391,
+      "pm_open": 1.42,
+      "pm_close": 1.5201,
+      "pm_change_pct": 7.05,
+      "rg_open": 1.53,
+      "rg_close": 1.6596,
+      "rg_change_pct": 8.47,
+      "rg_high": 1.76,
+      "rg_low": 1.529,
+      "rg_volume": 45624718.0
+    },
+    {
+      "symbol": "DTSS",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 7,
+      "rg_bars": 372,
+      "pm_open": 0.5777,
+      "pm_close": 0.58,
+      "pm_change_pct": 0.4,
+      "rg_open": 0.58,
+      "rg_close": 1.145,
+      "rg_change_pct": 97.41,
+      "rg_high": 1.27,
+      "rg_low": 0.5793,
+      "rg_volume": 76543286.0
+    },
+    {
+      "symbol": "HYG",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 6,
+      "rg_bars": 391,
+      "pm_open": 76.32,
+      "pm_close": 76.31,
+      "pm_change_pct": -0.01,
+      "rg_open": 76.24,
+      "rg_close": 76.34,
+      "rg_change_pct": 0.13,
+      "rg_high": 76.4,
+      "rg_low": 76.16,
+      "rg_volume": 39051115.0
+    },
+    {
+      "symbol": "XHG",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 90,
+      "rg_bars": 340,
+      "pm_open": 3.53,
+      "pm_close": 4.1,
+      "pm_change_pct": 16.15,
+      "rg_open": 4.04,
+      "rg_close": 7.92,
+      "rg_change_pct": 96.04,
+      "rg_high": 10.59,
+      "rg_low": 3.26,
+      "rg_volume": 42082349.0
+    },
+    {
+      "symbol": "XLF",
+      "buckets": [
+        "liquidity"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 27,
+      "rg_bars": 391,
+      "pm_open": 56.26,
+      "pm_close": 56.45,
+      "pm_change_pct": 0.34,
+      "rg_open": 56.37,
+      "rg_close": 56.2,
+      "rg_change_pct": -0.3,
+      "rg_high": 56.825,
+      "rg_low": 55.74,
+      "rg_volume": 42234396.0
+    },
+    {
+      "symbol": "APLD",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 144,
+      "rg_bars": 391,
+      "pm_open": 12.63,
+      "pm_close": 12.81,
+      "pm_change_pct": 1.43,
+      "rg_open": 12.83,
+      "rg_close": 13.16,
+      "rg_change_pct": 2.57,
+      "rg_high": 13.405,
+      "rg_low": 12.625,
+      "rg_volume": 28124252.0
+    },
+    {
+      "symbol": "APLZ",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 3,
+      "rg_bars": 111,
+      "pm_open": 35.04,
+      "pm_close": 34.983,
+      "pm_change_pct": -0.16,
+      "rg_open": 35.54,
+      "rg_close": 34.26,
+      "rg_change_pct": -3.6,
+      "rg_high": 36.5,
+      "rg_low": 32.47,
+      "rg_volume": 49556.0
+    },
+    {
+      "symbol": "CORD",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 216,
+      "rg_bars": 391,
+      "pm_open": 4.06,
+      "pm_close": 3.8998,
+      "pm_change_pct": -3.95,
+      "rg_open": 3.94,
+      "rg_close": 3.5,
+      "rg_change_pct": -11.17,
+      "rg_high": 3.94,
+      "rg_low": 3.3801,
+      "rg_volume": 23206827.0
+    },
+    {
+      "symbol": "CRWV",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 235,
+      "rg_bars": 390,
+      "pm_open": 43.7115,
+      "pm_close": 44.6,
+      "pm_change_pct": 2.03,
+      "rg_open": 44.72,
+      "rg_close": 47.23,
+      "rg_change_pct": 5.61,
+      "rg_high": 47.8,
+      "rg_low": 44.72,
+      "rg_volume": 41036682.0
+    },
+    {
+      "symbol": "QQQ",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 304,
+      "rg_bars": 391,
+      "pm_open": 644.6,
+      "pm_close": 646.64,
+      "pm_change_pct": 0.32,
+      "rg_open": 646.61,
+      "rg_close": 655.95,
+      "rg_change_pct": 1.44,
+      "rg_high": 656.5,
+      "rg_low": 641.4,
+      "rg_volume": 39052581.0
+    },
+    {
+      "symbol": "SMCI",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 197,
+      "rg_bars": 391,
+      "pm_open": 22.33,
+      "pm_close": 22.75,
+      "pm_change_pct": 1.88,
+      "rg_open": 22.61,
+      "rg_close": 23.89,
+      "rg_change_pct": 5.66,
+      "rg_high": 24.06,
+      "rg_low": 22.61,
+      "rg_volume": 33239705.0
+    },
+    {
+      "symbol": "SMCZ",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 18,
+      "rg_bars": 199,
+      "pm_open": 9.46,
+      "pm_close": 9.2,
+      "pm_change_pct": -2.75,
+      "rg_open": 9.29,
+      "rg_close": 8.22,
+      "rg_change_pct": -11.52,
+      "rg_high": 9.29,
+      "rg_low": 8.07,
+      "rg_volume": 700261.0
+    },
+    {
+      "symbol": "SOXL",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 315,
+      "rg_bars": 391,
+      "pm_open": 31.04,
+      "pm_close": 32.62,
+      "pm_change_pct": 5.09,
+      "rg_open": 32.02,
+      "rg_close": 36.54,
+      "rg_change_pct": 14.12,
+      "rg_high": 36.75,
+      "rg_low": 31.97,
+      "rg_volume": 280905918.0
+    },
+    {
+      "symbol": "SOXS",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 315,
+      "rg_bars": 391,
+      "pm_open": 56.09,
+      "pm_close": 53.56,
+      "pm_change_pct": -4.51,
+      "rg_open": 54.45,
+      "rg_close": 47.16,
+      "rg_change_pct": -13.39,
+      "rg_high": 54.61,
+      "rg_low": 47.0,
+      "rg_volume": 92633830.0
+    },
+    {
+      "symbol": "SPY",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 266,
+      "rg_bars": 391,
+      "pm_open": 721.23,
+      "pm_close": 723.84,
+      "pm_change_pct": 0.36,
+      "rg_open": 722.22,
+      "rg_close": 726.03,
+      "rg_change_pct": 0.53,
+      "rg_high": 727.64,
+      "rg_low": 714.55,
+      "rg_volume": 40379872.0
+    },
+    {
+      "symbol": "SQQQ",
+      "buckets": [
+        "core"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 322,
+      "rg_bars": 391,
+      "pm_open": 46.76,
+      "pm_close": 46.37,
+      "pm_change_pct": -0.83,
+      "rg_open": 46.39,
+      "rg_close": 44.419,
+      "rg_change_pct": -4.25,
+      "rg_high": 47.47,
+      "rg_low": 44.31,
+      "rg_volume": 58169870.0
+    }
+  ],
+  "engines": {
+    "premarket": [
+      {
+        "strategy": "pre_v1_gap_pullback",
+        "scenario_code": "PRE_GAP_PULLBACK",
+        "idea": "프리장 갭 모멘텀 VWAP 눌림목"
+      }
+    ],
+    "regular": [
+      {
+        "strategy": "v31",
+        "scenario_code": "V31_PULLBACK",
+        "idea": "Cluster 2 오전장 상승추세 망치형 눌림목"
+      },
+      {
+        "strategy": "v_50",
+        "scenario_code": "V50_GEN5_CARBON_CHAMP",
+        "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징"
+      },
+      {
+        "strategy": "nasdaq_bear",
+        "scenario_code": "NASDAQ_BEAR",
+        "idea": "나스닥 하락장 인버스 ETF 단타"
+      },
+      {
+        "strategy": "v_45",
+        "scenario_code": "S2_DAY2_DEEP_DIP_SWEEP",
+        "idea": "전일 대량거래 RVOL 왜곡 보정 · 과매도 하단 흡수 스윕 시나리오"
+      },
+      {
+        "strategy": "v_75",
+        "scenario_code": "GEN8_KARPATHY_BE_PULLBACK",
+        "idea": "[Gen 8 Karpathy] 본전보호(+1.0%->+0.15%)·스파이크 초단기 손절 비대칭 VWAP 눌림목"
+      },
+      {
+        "strategy": "v_98",
+        "scenario_code": "GEN10_KARPATHY_GAP_FILTERED_VWAP_RECLAIM",
+        "idea": "[Karpathy Gen10] 과열 갭상승(<6.5%) 차단 + 다중추세 정배열 VWAP 탈환 100분 스윙"
+      }
+    ]
+  },
+  "modes": {
+    "independent": {
+      "premarket": [],
+      "regular": [
+        {
+          "symbol": "APLZ",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 6.79,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 6.79,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.09,
+          "pnl_usd": 21.8,
+          "avg_return_pct": 1.09,
+          "max_trade_pct": 1.09,
+          "min_trade_pct": 1.09,
+          "trades": [
+            {
+              "entry_time_et": "09:41",
+              "exit_time_et": "09:50",
+              "entry_price": 25.5859,
+              "exit_price": 25.9185,
+              "return_pct": 1.09,
+              "pnl_usd": 21.8,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.19,
+          "pnl_usd": 21.27,
+          "avg_return_pct": 1.19,
+          "max_trade_pct": 1.19,
+          "min_trade_pct": 1.19,
+          "trades": [
+            {
+              "entry_time_et": "09:35",
+              "exit_time_et": "09:38",
+              "entry_price": 1.6062,
+              "exit_price": 1.6287,
+              "return_pct": 1.19,
+              "pnl_usd": 21.27,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "DTSS",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -8.27,
+          "pnl_usd": -66.16,
+          "avg_return_pct": -8.27,
+          "max_trade_pct": -8.27,
+          "min_trade_pct": -8.27,
+          "trades": [
+            {
+              "entry_time_et": "10:45",
+              "exit_time_et": "10:46",
+              "entry_price": 1.0108,
+              "exit_price": 0.9293,
+              "return_pct": -8.27,
+              "pnl_usd": -66.16,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 3,
+          "win_count": 0,
+          "loss_count": 3,
+          "win_rate_pct": 0.0,
+          "return_pct": -9.85,
+          "pnl_usd": -109.6,
+          "avg_return_pct": -3.39,
+          "max_trade_pct": -2.49,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -62.74,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:11",
+              "exit_time_et": "10:12",
+              "entry_price": 0.4861,
+              "exit_price": 0.475,
+              "return_pct": -2.49,
+              "pnl_usd": -19.92,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:59",
+              "exit_time_et": "11:00",
+              "entry_price": 0.7387,
+              "exit_price": 0.7169,
+              "return_pct": -3.16,
+              "pnl_usd": -26.94,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 5,
+          "win_count": 2,
+          "loss_count": 3,
+          "win_rate_pct": 40.0,
+          "return_pct": -14.5,
+          "pnl_usd": -109.72,
+          "avg_return_pct": -2.97,
+          "max_trade_pct": 1.04,
+          "min_trade_pct": -11.41,
+          "trades": [
+            {
+              "entry_time_et": "10:09",
+              "exit_time_et": "10:10",
+              "entry_price": 0.1208,
+              "exit_price": 0.1222,
+              "return_pct": 0.95,
+              "pnl_usd": 7.6,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "10:51",
+              "exit_time_et": "10:52",
+              "entry_price": 0.1198,
+              "exit_price": 0.1213,
+              "return_pct": 1.04,
+              "pnl_usd": 17.48,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 0.1716,
+              "exit_price": 0.1694,
+              "return_pct": -1.49,
+              "pnl_usd": -11.92,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:34",
+              "exit_time_et": "11:35",
+              "entry_price": 0.1911,
+              "exit_price": 0.1697,
+              "return_pct": -11.41,
+              "pnl_usd": -91.28,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:59",
+              "exit_time_et": "12:00",
+              "entry_price": 0.19,
+              "exit_price": 0.1829,
+              "return_pct": -3.95,
+              "pnl_usd": -31.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "MOBX",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -5.75,
+          "pnl_usd": -46.0,
+          "avg_return_pct": -5.75,
+          "max_trade_pct": -5.75,
+          "min_trade_pct": -5.75,
+          "trades": [
+            {
+              "entry_time_et": "09:52",
+              "exit_time_et": "09:54",
+              "entry_price": 1.703,
+              "exit_price": 1.6087,
+              "return_pct": -5.75,
+              "pnl_usd": -46.0,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SOXL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -48.6,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:46",
+              "entry_price": 34.4996,
+              "exit_price": 33.7322,
+              "return_pct": -2.43,
+              "pnl_usd": -48.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.92,
+          "pnl_usd": 7.36,
+          "avg_return_pct": 0.92,
+          "max_trade_pct": 0.92,
+          "min_trade_pct": 0.92,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4115,
+              "return_pct": 0.92,
+              "pnl_usd": 7.36,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 6,
+          "win_count": 3,
+          "loss_count": 3,
+          "win_rate_pct": 50.0,
+          "return_pct": -1.95,
+          "pnl_usd": 22.94,
+          "avg_return_pct": -0.29,
+          "max_trade_pct": 3.95,
+          "min_trade_pct": -3.28,
+          "trades": [
+            {
+              "entry_time_et": "10:18",
+              "exit_time_et": "10:19",
+              "entry_price": 4.634,
+              "exit_price": 4.4916,
+              "return_pct": -3.28,
+              "pnl_usd": -28.73,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:06",
+              "exit_time_et": "11:07",
+              "entry_price": 4.5124,
+              "exit_price": 4.5925,
+              "return_pct": 1.57,
+              "pnl_usd": 19.35,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 4.5834,
+              "exit_price": 4.6349,
+              "return_pct": 0.91,
+              "pnl_usd": 15.55,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:26",
+              "exit_time_et": "11:35",
+              "entry_price": 4.6335,
+              "exit_price": 4.8264,
+              "return_pct": 3.95,
+              "pnl_usd": 77.36,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:36",
+              "exit_time_et": "11:38",
+              "entry_price": 4.7735,
+              "exit_price": 4.665,
+              "return_pct": -2.48,
+              "pnl_usd": -40.55,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "12:23",
+              "exit_time_et": "12:24",
+              "entry_price": 6.3021,
+              "exit_price": 6.1619,
+              "return_pct": -2.43,
+              "pnl_usd": -20.04,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "APLZ",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 7.81,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 7.81,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.32,
+          "pnl_usd": 26.93,
+          "avg_return_pct": 1.32,
+          "max_trade_pct": 1.32,
+          "min_trade_pct": 1.32,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:38",
+              "entry_price": 1.6041,
+              "exit_price": 1.6287,
+              "return_pct": 1.32,
+              "pnl_usd": 26.93,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 0,
+          "loss_count": 2,
+          "win_rate_pct": 0.0,
+          "return_pct": -7.55,
+          "pnl_usd": -99.09,
+          "avg_return_pct": -3.85,
+          "max_trade_pct": -3.16,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -72.15,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:59",
+              "exit_time_et": "11:00",
+              "entry_price": 0.7387,
+              "exit_price": 0.7169,
+              "return_pct": -3.16,
+              "pnl_usd": -26.94,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": -0.38,
+          "pnl_usd": 8.14,
+          "avg_return_pct": -0.18,
+          "max_trade_pct": 1.13,
+          "min_trade_pct": -1.49,
+          "trades": [
+            {
+              "entry_time_et": "10:51",
+              "exit_time_et": "10:52",
+              "entry_price": 0.1198,
+              "exit_price": 0.1214,
+              "return_pct": 1.13,
+              "pnl_usd": 21.85,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 0.1716,
+              "exit_price": 0.1694,
+              "return_pct": -1.49,
+              "pnl_usd": -13.71,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "MOBX",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -5.75,
+          "pnl_usd": -52.9,
+          "avg_return_pct": -5.75,
+          "max_trade_pct": -5.75,
+          "min_trade_pct": -5.75,
+          "trades": [
+            {
+              "entry_time_et": "09:52",
+              "exit_time_et": "09:54",
+              "entry_price": 1.703,
+              "exit_price": 1.6087,
+              "return_pct": -5.75,
+              "pnl_usd": -52.9,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.12,
+          "pnl_usd": 10.3,
+          "avg_return_pct": 1.12,
+          "max_trade_pct": 1.12,
+          "min_trade_pct": 1.12,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4123,
+              "return_pct": 1.12,
+              "pnl_usd": 10.3,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": 0.54,
+          "pnl_usd": 55.93,
+          "avg_return_pct": 0.34,
+          "max_trade_pct": 3.95,
+          "min_trade_pct": -3.28,
+          "trades": [
+            {
+              "entry_time_et": "10:18",
+              "exit_time_et": "10:19",
+              "entry_price": 4.634,
+              "exit_price": 4.4916,
+              "return_pct": -3.28,
+              "pnl_usd": -33.04,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:26",
+              "exit_time_et": "11:35",
+              "entry_price": 4.6335,
+              "exit_price": 4.8264,
+              "return_pct": 3.95,
+              "pnl_usd": 88.97,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "SQQQ",
+          "strategy": "nasdaq_bear",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.23,
+          "pnl_usd": -44.6,
+          "avg_return_pct": -2.23,
+          "max_trade_pct": -2.23,
+          "min_trade_pct": -2.23,
+          "trades": [
+            {
+              "entry_time_et": "14:19",
+              "exit_time_et": "14:39",
+              "entry_price": 46.3719,
+              "exit_price": 45.4331,
+              "return_pct": -2.23,
+              "pnl_usd": -44.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "CODX",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.48,
+          "pnl_usd": -18.85,
+          "avg_return_pct": -2.48,
+          "max_trade_pct": -2.48,
+          "min_trade_pct": -2.48,
+          "trades": [
+            {
+              "entry_time_et": "09:40",
+              "exit_time_et": "09:41",
+              "entry_price": 2.2217,
+              "exit_price": 2.1712,
+              "return_pct": -2.48,
+              "pnl_usd": -18.85,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.47,
+          "pnl_usd": -18.77,
+          "avg_return_pct": -2.47,
+          "max_trade_pct": -2.47,
+          "min_trade_pct": -2.47,
+          "trades": [
+            {
+              "entry_time_et": "15:50",
+              "exit_time_et": "15:51",
+              "entry_price": 0.1415,
+              "exit_price": 0.1383,
+              "return_pct": -2.47,
+              "pnl_usd": -18.77,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SMCZ",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": -0.78,
+          "pnl_usd": -5.93,
+          "avg_return_pct": -0.39,
+          "max_trade_pct": 0.04,
+          "min_trade_pct": -0.82,
+          "trades": [
+            {
+              "entry_time_et": "10:43",
+              "exit_time_et": "10:50",
+              "entry_price": 8.18,
+              "exit_price": 8.13,
+              "return_pct": -0.82,
+              "pnl_usd": -6.23,
+              "close_reason": "STAGNATION_CUT"
+            },
+            {
+              "entry_time_et": "10:55",
+              "exit_time_et": "11:13",
+              "entry_price": 8.16,
+              "exit_price": 8.18,
+              "return_pct": 0.04,
+              "pnl_usd": 0.3,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "APLZ",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 3.96,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 3.96,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.11,
+          "pnl_usd": 19.41,
+          "avg_return_pct": 2.11,
+          "max_trade_pct": 2.11,
+          "min_trade_pct": 2.11,
+          "trades": [
+            {
+              "entry_time_et": "09:41",
+              "exit_time_et": "09:51",
+              "entry_price": 25.5859,
+              "exit_price": 26.1785,
+              "return_pct": 2.11,
+              "pnl_usd": 19.41,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.81,
+          "pnl_usd": 16.65,
+          "avg_return_pct": 1.81,
+          "max_trade_pct": 1.81,
+          "min_trade_pct": 1.81,
+          "trades": [
+            {
+              "entry_time_et": "09:35",
+              "exit_time_et": "09:39",
+              "entry_price": 1.6062,
+              "exit_price": 1.6387,
+              "return_pct": 1.81,
+              "pnl_usd": 16.65,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -4.53,
+          "pnl_usd": -41.68,
+          "avg_return_pct": -4.53,
+          "max_trade_pct": -4.53,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -41.68,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SOXL",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -0.78,
+          "pnl_usd": -7.18,
+          "avg_return_pct": -0.78,
+          "max_trade_pct": -0.78,
+          "min_trade_pct": -0.78,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:41",
+              "entry_price": 34.4996,
+              "exit_price": 34.3013,
+              "return_pct": -0.78,
+              "pnl_usd": -7.18,
+              "close_reason": "STAGNATION_CUT"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.5,
+          "pnl_usd": 4.0,
+          "avg_return_pct": 0.5,
+          "max_trade_pct": 0.5,
+          "min_trade_pct": 0.5,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4098,
+              "return_pct": 0.5,
+              "pnl_usd": 4.0,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 0,
+          "loss_count": 2,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.21,
+          "pnl_usd": -20.43,
+          "avg_return_pct": -1.11,
+          "max_trade_pct": -0.29,
+          "min_trade_pct": -1.93,
+          "trades": [
+            {
+              "entry_time_et": "11:06",
+              "exit_time_et": "11:07",
+              "entry_price": 4.5124,
+              "exit_price": 4.4346,
+              "return_pct": -1.93,
+              "pnl_usd": -17.76,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 4.5834,
+              "exit_price": 4.5799,
+              "return_pct": -0.29,
+              "pnl_usd": -2.67,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "ANT",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -1.83,
+          "pnl_usd": -31.11,
+          "avg_return_pct": -1.83,
+          "max_trade_pct": -1.83,
+          "min_trade_pct": -1.83,
+          "trades": [
+            {
+              "entry_time_et": "11:08",
+              "exit_time_et": "11:44",
+              "entry_price": 120.56,
+              "exit_price": 118.6014,
+              "return_pct": -1.83,
+              "pnl_usd": -31.11,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "APLD",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -0.18,
+          "pnl_usd": -3.06,
+          "avg_return_pct": -0.18,
+          "max_trade_pct": -0.18,
+          "min_trade_pct": -0.18,
+          "trades": [
+            {
+              "entry_time_et": "09:53",
+              "exit_time_et": "11:33",
+              "entry_price": 13.1833,
+              "exit_price": 13.1867,
+              "return_pct": -0.18,
+              "pnl_usd": -3.06,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "AUID",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.25,
+          "pnl_usd": 4.25,
+          "avg_return_pct": 0.25,
+          "max_trade_pct": 0.25,
+          "min_trade_pct": 0.25,
+          "trades": [
+            {
+              "entry_time_et": "10:24",
+              "exit_time_et": "10:26",
+              "entry_price": 0.5624,
+              "exit_price": 0.565,
+              "return_pct": 0.25,
+              "pnl_usd": 4.25,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 2,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.4,
+          "pnl_usd": 40.63,
+          "avg_return_pct": 1.19,
+          "max_trade_pct": 1.67,
+          "min_trade_pct": 0.72,
+          "trades": [
+            {
+              "entry_time_et": "09:50",
+              "exit_time_et": "09:58",
+              "entry_price": 25.9315,
+              "exit_price": 26.1735,
+              "return_pct": 0.72,
+              "pnl_usd": 12.24,
+              "close_reason": "TRAILING_STOP"
+            },
+            {
+              "entry_time_et": "10:29",
+              "exit_time_et": "11:06",
+              "entry_price": 26.0415,
+              "exit_price": 26.53,
+              "return_pct": 1.67,
+              "pnl_usd": 28.39,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CORD",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.79,
+          "pnl_usd": 13.43,
+          "avg_return_pct": 0.79,
+          "max_trade_pct": 0.79,
+          "min_trade_pct": 0.79,
+          "trades": [
+            {
+              "entry_time_et": "11:55",
+              "exit_time_et": "12:38",
+              "entry_price": 3.5827,
+              "exit_price": 3.6184,
+              "return_pct": 0.79,
+              "pnl_usd": 13.43,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CRWV",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -1.11,
+          "pnl_usd": -18.87,
+          "avg_return_pct": -1.11,
+          "max_trade_pct": -1.11,
+          "min_trade_pct": -1.11,
+          "trades": [
+            {
+              "entry_time_et": "10:36",
+              "exit_time_et": "12:16",
+              "entry_price": 46.98,
+              "exit_price": 46.5584,
+              "return_pct": -1.11,
+              "pnl_usd": -18.87,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 3.46,
+          "pnl_usd": 27.85,
+          "avg_return_pct": 3.46,
+          "max_trade_pct": 3.46,
+          "min_trade_pct": 3.46,
+          "trades": [
+            {
+              "entry_time_et": "11:49",
+              "exit_time_et": "11:53",
+              "entry_price": 0.6374,
+              "exit_price": 0.6608,
+              "return_pct": 3.46,
+              "pnl_usd": 27.85,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "MU",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.04,
+          "pnl_usd": 34.68,
+          "avg_return_pct": 2.04,
+          "max_trade_pct": 2.04,
+          "min_trade_pct": 2.04,
+          "trades": [
+            {
+              "entry_time_et": "09:54",
+              "exit_time_et": "11:31",
+              "entry_price": 717.3593,
+              "exit_price": 733.4777,
+              "return_pct": 2.04,
+              "pnl_usd": 34.68,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "SMCI",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.04,
+          "pnl_usd": 17.68,
+          "avg_return_pct": 1.04,
+          "max_trade_pct": 1.04,
+          "min_trade_pct": 1.04,
+          "trades": [
+            {
+              "entry_time_et": "09:54",
+              "exit_time_et": "11:09",
+              "entry_price": 23.6159,
+              "exit_price": 23.91,
+              "return_pct": 1.04,
+              "pnl_usd": 17.68,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "SNDK",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": 1.22,
+          "pnl_usd": 21.76,
+          "avg_return_pct": 0.64,
+          "max_trade_pct": 3.11,
+          "min_trade_pct": -1.83,
+          "trades": [
+            {
+              "entry_time_et": "09:57",
+              "exit_time_et": "10:38",
+              "entry_price": 90.4326,
+              "exit_price": 93.4366,
+              "return_pct": 3.11,
+              "pnl_usd": 52.87,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "10:43",
+              "exit_time_et": "11:17",
+              "entry_price": 93.66,
+              "exit_price": 92.1384,
+              "return_pct": -1.83,
+              "pnl_usd": -31.11,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SOXL",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -1.98,
+          "pnl_usd": -33.66,
+          "avg_return_pct": -1.98,
+          "max_trade_pct": -1.98,
+          "min_trade_pct": -1.98,
+          "trades": [
+            {
+              "entry_time_et": "10:36",
+              "exit_time_et": "11:50",
+              "entry_price": 35.19,
+              "exit_price": 34.5664,
+              "return_pct": -1.98,
+              "pnl_usd": -33.66,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SPCX",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 3.0,
+          "pnl_usd": 51.0,
+          "avg_return_pct": 3.0,
+          "max_trade_pct": 3.0,
+          "min_trade_pct": 3.0,
+          "trades": [
+            {
+              "entry_time_et": "09:59",
+              "exit_time_et": "10:09",
+              "entry_price": 134.7337,
+              "exit_price": 139.0652,
+              "return_pct": 3.0,
+              "pnl_usd": 51.0,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        }
+      ]
+    },
+    "slotted": {
+      "premarket": [],
+      "regular": [
+        {
+          "symbol": "APLZ",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 6.79,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 6.79,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.09,
+          "pnl_usd": 21.8,
+          "avg_return_pct": 1.09,
+          "max_trade_pct": 1.09,
+          "min_trade_pct": 1.09,
+          "trades": [
+            {
+              "entry_time_et": "09:41",
+              "exit_time_et": "09:50",
+              "entry_price": 25.5859,
+              "exit_price": 25.9185,
+              "return_pct": 1.09,
+              "pnl_usd": 21.8,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.19,
+          "pnl_usd": 21.27,
+          "avg_return_pct": 1.19,
+          "max_trade_pct": 1.19,
+          "min_trade_pct": 1.19,
+          "trades": [
+            {
+              "entry_time_et": "09:35",
+              "exit_time_et": "09:38",
+              "entry_price": 1.6062,
+              "exit_price": 1.6287,
+              "return_pct": 1.19,
+              "pnl_usd": 21.27,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "DTSS",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -8.27,
+          "pnl_usd": -66.16,
+          "avg_return_pct": -8.27,
+          "max_trade_pct": -8.27,
+          "min_trade_pct": -8.27,
+          "trades": [
+            {
+              "entry_time_et": "10:45",
+              "exit_time_et": "10:46",
+              "entry_price": 1.0108,
+              "exit_price": 0.9293,
+              "return_pct": -8.27,
+              "pnl_usd": -66.16,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 3,
+          "win_count": 0,
+          "loss_count": 3,
+          "win_rate_pct": 0.0,
+          "return_pct": -9.85,
+          "pnl_usd": -109.6,
+          "avg_return_pct": -3.39,
+          "max_trade_pct": -2.49,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -62.74,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:11",
+              "exit_time_et": "10:12",
+              "entry_price": 0.4861,
+              "exit_price": 0.475,
+              "return_pct": -2.49,
+              "pnl_usd": -19.92,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:59",
+              "exit_time_et": "11:00",
+              "entry_price": 0.7387,
+              "exit_price": 0.7169,
+              "return_pct": -3.16,
+              "pnl_usd": -26.94,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 5,
+          "win_count": 2,
+          "loss_count": 3,
+          "win_rate_pct": 40.0,
+          "return_pct": -14.5,
+          "pnl_usd": -109.72,
+          "avg_return_pct": -2.97,
+          "max_trade_pct": 1.04,
+          "min_trade_pct": -11.41,
+          "trades": [
+            {
+              "entry_time_et": "10:09",
+              "exit_time_et": "10:10",
+              "entry_price": 0.1208,
+              "exit_price": 0.1222,
+              "return_pct": 0.95,
+              "pnl_usd": 7.6,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "10:51",
+              "exit_time_et": "10:52",
+              "entry_price": 0.1198,
+              "exit_price": 0.1213,
+              "return_pct": 1.04,
+              "pnl_usd": 17.48,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 0.1716,
+              "exit_price": 0.1694,
+              "return_pct": -1.49,
+              "pnl_usd": -11.92,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:34",
+              "exit_time_et": "11:35",
+              "entry_price": 0.1911,
+              "exit_price": 0.1697,
+              "return_pct": -11.41,
+              "pnl_usd": -91.28,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:59",
+              "exit_time_et": "12:00",
+              "entry_price": 0.19,
+              "exit_price": 0.1829,
+              "return_pct": -3.95,
+              "pnl_usd": -31.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "MOBX",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -5.75,
+          "pnl_usd": -46.0,
+          "avg_return_pct": -5.75,
+          "max_trade_pct": -5.75,
+          "min_trade_pct": -5.75,
+          "trades": [
+            {
+              "entry_time_et": "09:52",
+              "exit_time_et": "09:54",
+              "entry_price": 1.703,
+              "exit_price": 1.6087,
+              "return_pct": -5.75,
+              "pnl_usd": -46.0,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SOXL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -48.6,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:46",
+              "entry_price": 34.4996,
+              "exit_price": 33.7322,
+              "return_pct": -2.43,
+              "pnl_usd": -48.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.92,
+          "pnl_usd": 7.36,
+          "avg_return_pct": 0.92,
+          "max_trade_pct": 0.92,
+          "min_trade_pct": 0.92,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4115,
+              "return_pct": 0.92,
+              "pnl_usd": 7.36,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 6,
+          "win_count": 3,
+          "loss_count": 3,
+          "win_rate_pct": 50.0,
+          "return_pct": -1.95,
+          "pnl_usd": 22.94,
+          "avg_return_pct": -0.29,
+          "max_trade_pct": 3.95,
+          "min_trade_pct": -3.28,
+          "trades": [
+            {
+              "entry_time_et": "10:18",
+              "exit_time_et": "10:19",
+              "entry_price": 4.634,
+              "exit_price": 4.4916,
+              "return_pct": -3.28,
+              "pnl_usd": -28.73,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:06",
+              "exit_time_et": "11:07",
+              "entry_price": 4.5124,
+              "exit_price": 4.5925,
+              "return_pct": 1.57,
+              "pnl_usd": 19.35,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 4.5834,
+              "exit_price": 4.6349,
+              "return_pct": 0.91,
+              "pnl_usd": 15.55,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:26",
+              "exit_time_et": "11:35",
+              "entry_price": 4.6335,
+              "exit_price": 4.8264,
+              "return_pct": 3.95,
+              "pnl_usd": 77.36,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:36",
+              "exit_time_et": "11:38",
+              "entry_price": 4.7735,
+              "exit_price": 4.665,
+              "return_pct": -2.48,
+              "pnl_usd": -40.55,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "12:23",
+              "exit_time_et": "12:24",
+              "entry_price": 6.3021,
+              "exit_price": 6.1619,
+              "return_pct": -2.43,
+              "pnl_usd": -20.04,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "APLZ",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 7.81,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 7.81,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.32,
+          "pnl_usd": 26.93,
+          "avg_return_pct": 1.32,
+          "max_trade_pct": 1.32,
+          "min_trade_pct": 1.32,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:38",
+              "entry_price": 1.6041,
+              "exit_price": 1.6287,
+              "return_pct": 1.32,
+              "pnl_usd": 26.93,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 0,
+          "loss_count": 2,
+          "win_rate_pct": 0.0,
+          "return_pct": -7.55,
+          "pnl_usd": -99.09,
+          "avg_return_pct": -3.85,
+          "max_trade_pct": -3.16,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -72.15,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "10:59",
+              "exit_time_et": "11:00",
+              "entry_price": 0.7387,
+              "exit_price": 0.7169,
+              "return_pct": -3.16,
+              "pnl_usd": -26.94,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": -0.38,
+          "pnl_usd": 8.14,
+          "avg_return_pct": -0.18,
+          "max_trade_pct": 1.13,
+          "min_trade_pct": -1.49,
+          "trades": [
+            {
+              "entry_time_et": "10:51",
+              "exit_time_et": "10:52",
+              "entry_price": 0.1198,
+              "exit_price": 0.1214,
+              "return_pct": 1.13,
+              "pnl_usd": 21.85,
+              "close_reason": "TAKE_PROFIT"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 0.1716,
+              "exit_price": 0.1694,
+              "return_pct": -1.49,
+              "pnl_usd": -13.71,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "MOBX",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -5.75,
+          "pnl_usd": -52.9,
+          "avg_return_pct": -5.75,
+          "max_trade_pct": -5.75,
+          "min_trade_pct": -5.75,
+          "trades": [
+            {
+              "entry_time_et": "09:52",
+              "exit_time_et": "09:54",
+              "entry_price": 1.703,
+              "exit_price": 1.6087,
+              "return_pct": -5.75,
+              "pnl_usd": -52.9,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.12,
+          "pnl_usd": 10.3,
+          "avg_return_pct": 1.12,
+          "max_trade_pct": 1.12,
+          "min_trade_pct": 1.12,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4123,
+              "return_pct": 1.12,
+              "pnl_usd": 10.3,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": 0.54,
+          "pnl_usd": 55.93,
+          "avg_return_pct": 0.34,
+          "max_trade_pct": 3.95,
+          "min_trade_pct": -3.28,
+          "trades": [
+            {
+              "entry_time_et": "10:18",
+              "exit_time_et": "10:19",
+              "entry_price": 4.634,
+              "exit_price": 4.4916,
+              "return_pct": -3.28,
+              "pnl_usd": -33.04,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:26",
+              "exit_time_et": "11:35",
+              "entry_price": 4.6335,
+              "exit_price": 4.8264,
+              "return_pct": 3.95,
+              "pnl_usd": 88.97,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "SQQQ",
+          "strategy": "nasdaq_bear",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.23,
+          "pnl_usd": -44.6,
+          "avg_return_pct": -2.23,
+          "max_trade_pct": -2.23,
+          "min_trade_pct": -2.23,
+          "trades": [
+            {
+              "entry_time_et": "14:19",
+              "exit_time_et": "14:39",
+              "entry_price": 46.3719,
+              "exit_price": 45.4331,
+              "return_pct": -2.23,
+              "pnl_usd": -44.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "CODX",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.48,
+          "pnl_usd": -18.85,
+          "avg_return_pct": -2.48,
+          "max_trade_pct": -2.48,
+          "min_trade_pct": -2.48,
+          "trades": [
+            {
+              "entry_time_et": "09:40",
+              "exit_time_et": "09:41",
+              "entry_price": 2.2217,
+              "exit_price": 2.1712,
+              "return_pct": -2.48,
+              "pnl_usd": -18.85,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "FFAI",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.47,
+          "pnl_usd": -18.77,
+          "avg_return_pct": -2.47,
+          "max_trade_pct": -2.47,
+          "min_trade_pct": -2.47,
+          "trades": [
+            {
+              "entry_time_et": "15:50",
+              "exit_time_et": "15:51",
+              "entry_price": 0.1415,
+              "exit_price": 0.1383,
+              "return_pct": -2.47,
+              "pnl_usd": -18.77,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SMCZ",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 1,
+          "loss_count": 1,
+          "win_rate_pct": 50.0,
+          "return_pct": -0.78,
+          "pnl_usd": -5.93,
+          "avg_return_pct": -0.39,
+          "max_trade_pct": 0.04,
+          "min_trade_pct": -0.82,
+          "trades": [
+            {
+              "entry_time_et": "10:43",
+              "exit_time_et": "10:50",
+              "entry_price": 8.18,
+              "exit_price": 8.13,
+              "return_pct": -0.82,
+              "pnl_usd": -6.23,
+              "close_reason": "STAGNATION_CUT"
+            },
+            {
+              "entry_time_et": "10:55",
+              "exit_time_et": "11:13",
+              "entry_price": 8.16,
+              "exit_price": 8.18,
+              "return_pct": 0.04,
+              "pnl_usd": 0.3,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "APLZ",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.43,
+          "pnl_usd": 3.96,
+          "avg_return_pct": 0.43,
+          "max_trade_pct": 0.43,
+          "min_trade_pct": 0.43,
+          "trades": [
+            {
+              "entry_time_et": "12:22",
+              "exit_time_et": "12:45",
+              "entry_price": 34.6487,
+              "exit_price": 34.8713,
+              "return_pct": 0.43,
+              "pnl_usd": 3.96,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.11,
+          "pnl_usd": 19.41,
+          "avg_return_pct": 2.11,
+          "max_trade_pct": 2.11,
+          "min_trade_pct": 2.11,
+          "trades": [
+            {
+              "entry_time_et": "09:41",
+              "exit_time_et": "09:51",
+              "entry_price": 25.5859,
+              "exit_price": 26.1785,
+              "return_pct": 2.11,
+              "pnl_usd": 19.41,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "CONL",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 1.81,
+          "pnl_usd": 16.65,
+          "avg_return_pct": 1.81,
+          "max_trade_pct": 1.81,
+          "min_trade_pct": 1.81,
+          "trades": [
+            {
+              "entry_time_et": "09:35",
+              "exit_time_et": "09:39",
+              "entry_price": 1.6062,
+              "exit_price": 1.6387,
+              "return_pct": 1.81,
+              "pnl_usd": 16.65,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -4.53,
+          "pnl_usd": -41.68,
+          "avg_return_pct": -4.53,
+          "max_trade_pct": -4.53,
+          "min_trade_pct": -4.53,
+          "trades": [
+            {
+              "entry_time_et": "09:36",
+              "exit_time_et": "09:37",
+              "entry_price": 0.4001,
+              "exit_price": 0.3828,
+              "return_pct": -4.53,
+              "pnl_usd": -41.68,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SOXL",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -0.78,
+          "pnl_usd": -7.18,
+          "avg_return_pct": -0.78,
+          "max_trade_pct": -0.78,
+          "min_trade_pct": -0.78,
+          "trades": [
+            {
+              "entry_time_et": "09:37",
+              "exit_time_et": "09:41",
+              "entry_price": 34.4996,
+              "exit_price": 34.3013,
+              "return_pct": -0.78,
+              "pnl_usd": -7.18,
+              "close_reason": "STAGNATION_CUT"
+            }
+          ]
+        },
+        {
+          "symbol": "TOPP",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.5,
+          "pnl_usd": 4.0,
+          "avg_return_pct": 0.5,
+          "max_trade_pct": 0.5,
+          "min_trade_pct": 0.5,
+          "trades": [
+            {
+              "entry_time_et": "11:04",
+              "exit_time_et": "11:05",
+              "entry_price": 0.4069,
+              "exit_price": 0.4098,
+              "return_pct": 0.5,
+              "pnl_usd": 4.0,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "XHG",
+          "strategy": "v_75",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 0,
+          "loss_count": 2,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.21,
+          "pnl_usd": -20.43,
+          "avg_return_pct": -1.11,
+          "max_trade_pct": -0.29,
+          "min_trade_pct": -1.93,
+          "trades": [
+            {
+              "entry_time_et": "11:06",
+              "exit_time_et": "11:07",
+              "entry_price": 4.5124,
+              "exit_price": 4.4346,
+              "return_pct": -1.93,
+              "pnl_usd": -17.76,
+              "close_reason": "STOP_LOSS"
+            },
+            {
+              "entry_time_et": "11:18",
+              "exit_time_et": "11:19",
+              "entry_price": 4.5834,
+              "exit_price": 4.5799,
+              "return_pct": -0.29,
+              "pnl_usd": -2.67,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "ANT",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -1.83,
+          "pnl_usd": -31.11,
+          "avg_return_pct": -1.83,
+          "max_trade_pct": -1.83,
+          "min_trade_pct": -1.83,
+          "trades": [
+            {
+              "entry_time_et": "11:08",
+              "exit_time_et": "11:44",
+              "entry_price": 120.56,
+              "exit_price": 118.6014,
+              "return_pct": -1.83,
+              "pnl_usd": -31.11,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "APLD",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -0.18,
+          "pnl_usd": -3.06,
+          "avg_return_pct": -0.18,
+          "max_trade_pct": -0.18,
+          "min_trade_pct": -0.18,
+          "trades": [
+            {
+              "entry_time_et": "09:53",
+              "exit_time_et": "11:33",
+              "entry_price": 13.1833,
+              "exit_price": 13.1867,
+              "return_pct": -0.18,
+              "pnl_usd": -3.06,
+              "close_reason": "TIME_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "AUID",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.25,
+          "pnl_usd": 4.25,
+          "avg_return_pct": 0.25,
+          "max_trade_pct": 0.25,
+          "min_trade_pct": 0.25,
+          "trades": [
+            {
+              "entry_time_et": "10:24",
+              "exit_time_et": "10:26",
+              "entry_price": 0.5624,
+              "exit_price": 0.565,
+              "return_pct": 0.25,
+              "pnl_usd": 4.25,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CHWY",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 2,
+          "win_count": 2,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.4,
+          "pnl_usd": 40.63,
+          "avg_return_pct": 1.19,
+          "max_trade_pct": 1.67,
+          "min_trade_pct": 0.72,
+          "trades": [
+            {
+              "entry_time_et": "09:50",
+              "exit_time_et": "09:58",
+              "entry_price": 25.9315,
+              "exit_price": 26.1735,
+              "return_pct": 0.72,
+              "pnl_usd": 12.24,
+              "close_reason": "TRAILING_STOP"
+            },
+            {
+              "entry_time_et": "10:29",
+              "exit_time_et": "11:06",
+              "entry_price": 26.0415,
+              "exit_price": 26.53,
+              "return_pct": 1.67,
+              "pnl_usd": 28.39,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "CORD",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 0.79,
+          "pnl_usd": 13.43,
+          "avg_return_pct": 0.79,
+          "max_trade_pct": 0.79,
+          "min_trade_pct": 0.79,
+          "trades": [
+            {
+              "entry_time_et": "11:55",
+              "exit_time_et": "12:38",
+              "entry_price": 3.5827,
+              "exit_price": 3.6184,
+              "return_pct": 0.79,
+              "pnl_usd": 13.43,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "FAMI",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 3.46,
+          "pnl_usd": 27.85,
+          "avg_return_pct": 3.46,
+          "max_trade_pct": 3.46,
+          "min_trade_pct": 3.46,
+          "trades": [
+            {
+              "entry_time_et": "11:49",
+              "exit_time_et": "11:53",
+              "entry_price": 0.6374,
+              "exit_price": 0.6608,
+              "return_pct": 3.46,
+              "pnl_usd": 27.85,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        },
+        {
+          "symbol": "MU",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 2.04,
+          "pnl_usd": 34.68,
+          "avg_return_pct": 2.04,
+          "max_trade_pct": 2.04,
+          "min_trade_pct": 2.04,
+          "trades": [
+            {
+              "entry_time_et": "09:54",
+              "exit_time_et": "11:31",
+              "entry_price": 717.3593,
+              "exit_price": 733.4777,
+              "return_pct": 2.04,
+              "pnl_usd": 34.68,
+              "close_reason": "TRAILING_STOP"
+            }
+          ]
+        },
+        {
+          "symbol": "SPCX",
+          "strategy": "v_98",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 1,
+          "loss_count": 0,
+          "win_rate_pct": 100.0,
+          "return_pct": 3.0,
+          "pnl_usd": 51.0,
+          "avg_return_pct": 3.0,
+          "max_trade_pct": 3.0,
+          "min_trade_pct": 3.0,
+          "trades": [
+            {
+              "entry_time_et": "09:59",
+              "exit_time_et": "10:09",
+              "entry_price": 134.7337,
+              "exit_price": 139.0652,
+              "return_pct": 3.0,
+              "pnl_usd": 51.0,
+              "close_reason": "TAKE_PROFIT"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

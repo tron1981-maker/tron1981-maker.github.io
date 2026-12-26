@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>백제 왕실 · 일본 황실 직계 57세대 족보</title>
+    <meta
+      name="description"
+      content="무령왕과 의자왕에서 백제왕 선광, 백제왕 경명, 사가 천황을 거쳐 금상 천황 나루히토까지 이어지는 57세대 직계 계보 아카이브입니다."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="./" class="brand-wordmark">백제·일황실 직계 족보</a>
+        <nav class="header-nav" aria-label="주요 바로가기">
+          <a
+            href="https://onjeon-jeon-shrine.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            class="header-link header-link-accent"
+          >
+            3D 온라인 사당 참배
+          </a>
+          <a
+            href="https://rekishi.directory/"
+            target="_blank"
+            rel="noreferrer"
+            class="header-link"
+          >
+            원문 출처(rekishi.directory)
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="masthead" aria-labelledby="pageTitle">
+        <h1 id="pageTitle" class="masthead-title">
+          백제 왕실 · 일본 황실 직계 57세대 족보
+        </h1>
+        <p class="masthead-desc">
+          무령왕과 의자왕에서 백제왕 선광과 경명을 거쳐 지금의 나루히토 천황까지 생략 없이 정리한 직계 57세대 기록입니다.
+        </p>
+
+        <div class="toolbar">
+          <div
+            class="segmented-control view-segmented"
+            role="tablist"
+            aria-label="아카이브 보기 전환"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-view="ledger"
+              class="segment-btn is-active"
+            >
+              57세대 직계 연표
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-view="diagram"
+              class="segment-btn"
+            >
+              양대 혈통 합류 계보도
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-view="princes"
+              class="segment-btn"
+            >
+              의자왕 9왕자 분파
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 1: 57-Generation Editorial Ledger -->
+      <section
+        id="view-ledger"
+        class="view-panel"
+        aria-label="57세대 직계 연표"
+      >
+        <div class="filter-bar">
+          <div
+            id="eraFilterGroup"
+            class="segmented-control era-segmented"
+            role="group"
+            aria-label="시대 구간 선택"
+          ></div>
+
+          <div class="search-wrap">
+            <label for="lineageSearch" class="sr-only">
+              인물 이름, 한자, 배우자, 해설 검색
+            </label>
+            <input
+              id="lineageSearch"
+              type="search"
+              class="search-input"
+              placeholder="이름, 한자, 배우자, 해설 검색 (예: 善光, 慶命, 徳仁)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="ledger-meta-row">
+          <p id="ledgerCountText" class="ledger-count">전체 57세대</p>
+          <p class="ledger-hint">행을 누르면 상세 기록과 출처가 열립니다.</p>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-gen">세대</th>
+                <th scope="col" class="col-name">인물 (한글 · 한자)</th>
+                <th scope="col" class="col-years">생몰 · 재위</th>
+                <th scope="col" class="col-spouse">배우자 · 합류</th>
+                <th scope="col" class="col-note">직위 및 계보 기록</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+
+        <div id="ledgerEmpty" class="empty-state" hidden>
+          <p>검색 조건에 맞는 세대 기록이 없습니다.</p>
+          <button type="button" id="resetFilterBtn" class="inline-reset-btn">
+            필터 초기화
+          </button>
+        </div>
+      </section>
+
+      <!-- View 2: Dual Baekje Bloodline Convergence SVG Diagram -->
+      <section
+        id="view-diagram"
+        class="view-panel"
+        aria-label="양대 혈통 합류 계보도"
+        hidden
+      >
+        <div class="section-intro">
+          <h2 class="section-heading">무령왕의 두 갈래 백제 혈통이 일본 황실에서 합류하는 구조</h2>
+          <p class="section-copy">
+            순타태자를 거쳐 제50대 간무 천황으로 이어진 제1혈통과, 의자왕과 백제왕 선광을 거쳐 백제왕 경명으로 이어진 제2혈통이 제52대 사가 천황에서 하나로 합류합니다.
+          </p>
+        </div>
+
+        <div class="diagram-stage" id="convergenceDiagramWrap"></div>
+
+        <div class="branch-columns">
+          <article class="branch-column">
+            <h3 class="branch-heading">제1합류선 · 간무 천황 모계 (무령왕 → 순타태자 → 고야신립)</h3>
+            <ol id="kanmuBranchList" class="branch-list"></ol>
+          </article>
+
+          <article class="branch-column">
+            <h3 class="branch-heading">제2합류선 · 고준 황후 모계 재합류 (레이겐 천황 → 구니노미야가)</h3>
+            <ol id="kojunBranchList" class="branch-list"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- View 3: King Uija's 9 Princes Regional Distribution -->
+      <section
+        id="view-princes"
+        class="view-panel"
+        aria-label="의자왕 9왕자 분파"
+        hidden
+      >
+        <div class="section-intro">
+          <h2 class="section-heading">백제 멸망 이후 의자왕 9왕자의 세 갈래 행적</h2>
+          <p class="section-copy">
+            660년 사비성 함락 이후 의자왕의 아홉 왕자는 백제 부흥전, 당나라 압송과 웅진도독부, 그리고 일본 백제왕씨 정착으로 역사의 갈래를 남겼습니다.
+          </p>
+        </div>
+
+        <div id="princesGrid" class="princes-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          전 57세대 직계 연표 출처:
+          <a href="https://rekishi.directory/" target="_blank" rel="noreferrer">
+            rekishi.directory (무령왕·의자왕 → 今上天皇 徳仁 직계 계보)
+          </a>
+        </p>
+        <p class="footer-copy">
+          <a href="https://onjeon-jeon-shrine.vercel.app" target="_blank" rel="noreferrer">
+            온전 전씨 사당 3D 온라인 참배로 돌아가기
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Detail Drawer / Mobile Bottom Sheet -->
+    <div id="detailBackdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="detailDrawer"
+      class="detail-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      hidden
+    >
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 id="drawerTitle" class="drawer-title"></h2>
+          <p id="drawerMeta" class="drawer-meta"></p>
+        </div>
+        <button
+          type="button"
+          id="drawerCloseBtn"
+          class="drawer-close-btn"
+          aria-label="상세 기록 닫기"
+        >
+          닫기
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>세대 및 시대</dt>
+            <dd id="drawerEra"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>생몰 · 재위</dt>
+            <dd id="drawerYears"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>직위 · 호칭</dt>
+            <dd id="drawerRole"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>배우자 · 혼인</dt>
+            <dd id="drawerSpouse"></dd>
+          </div>
+        </dl>
+
+        <div class="drawer-note-block">
+          <h3 class="drawer-subhead">계보 및 사료 해설</h3>
+          <p id="drawerNote" class="drawer-note"></p>
+        </div>
+
+        <div class="drawer-source-block">
+          <a
+            id="drawerSourceLink"
+            href="https://rekishi.directory/"
+            target="_blank"
+            rel="noreferrer"
+            class="drawer-source-link"
+          >
+            rekishi.directory 원문 계보 보기
+          </a>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="drawerPrevBtn" class="drawer-nav-btn">
+          이전 세대
+        </button>
+        <button type="button" id="drawerNextBtn" class="drawer-nav-btn">
+          다음 세대
+        </button>
+      </div>
+    </aside>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

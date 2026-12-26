@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>시총 Top 10 코인별 TradingView Bj Bot 최적 인풋 종합 · Dongju CRYPTO Lab</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --text-heading: 1.1875rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --surface: #f5f7f7;
+      --border: #dfe5e6;
+      --border-strong: #c5d0d1;
+      --text: #0c1514;
+      --muted: #4b5a59;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e9f5f2;
+      --pos: #047857;
+      --neg: #be123c;
+      --pos-soft: #ecfdf5;
+      --pos-bd: #a7f3d0;
+      --neg-soft: #fef2f2;
+      --neg-bd: #fecaca;
+      --warn: #b45309;
+      --c-ma5: #d97706;
+      --c-ma25: #2563eb;
+      --c-ma75: #0d5c4d;
+    }
+    html[data-bg="warm"] {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --surface: #f2eee7;
+      --border: #e4ddd2;
+      --border-strong: #cfc5b5;
+      --text: #1b1917;
+      --muted: #57534e;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e6f2ee;
+    }
+    html[data-bg="soft"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #e5ebf2;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e2f1ee;
+    }
+    html[data-bg="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --surface: #131f35;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --pos: #34d399;
+      --neg: #fb7185;
+      --pos-soft: rgba(16, 185, 129, 0.14);
+      --pos-bd: rgba(16, 185, 129, 0.35);
+      --neg-soft: rgba(244, 63, 94, 0.14);
+      --neg-bd: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --c-ma5: #fbbf24;
+      --c-ma25: #60a5fa;
+      --c-ma75: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+    }
+    body { padding-bottom: 72px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+
+    #dj-crypto-header {
+      position: sticky;
+      top: 0;
+      z-index: 9990;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .cr-row1 {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cr-brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    html[data-bg="dark"] .cr-brand-mark { color: #0b1120; }
+    .cr-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cr-nav::-webkit-scrollbar { display: none; }
+    .cr-nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 18px 12px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-nav-link:hover { color: var(--text); }
+    .cr-nav-link.active {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+    .cr-nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+    .cr-stock-return {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-stock-return:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cr-bgbar {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .cr-bgbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-bgbtn:hover { color: var(--text); }
+    .cr-bgbtn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.08);
+    }
+    html[data-bg="dark"] .cr-bgbtn.active {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    .cr-row2 {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .cr-row2-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .cr-bc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cr-bc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .cr-bc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .cr-bc-cur {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+      min-width: 0;
+    }
+    .masthead {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .masthead p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    section.block {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    section.block h2 {
+      margin: 0 0 8px;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .sec-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.07);
+    }
+    html[data-bg="dark"] .seg-btn.active {
+      background: #1e293b;
+      color: var(--accent);
+    }
+    .ctrl-select, .ctrl-search {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-height: 36px;
+      outline: none;
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-select:focus, .ctrl-search:focus {
+      border-color: var(--accent);
+    }
+    .hairline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .hl-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .hl-cell:last-child { border-right: none; }
+    .hl-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hl-value {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .hl-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-stage {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .chart-legend-bottom {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      justify-content: center;
+    }
+    .toolbar-end {
+      justify-content: flex-end;
+    }
+    .rule-diagram-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .rule-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .rule-step-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .rule-step-cell:last-child { border-right: none; }
+    .rule-step-cell h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rule-step-cell p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .rule-step-cell strong {
+      color: var(--text);
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .leg-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .leg-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: var(--text-sm);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface); }
+    tbody tr.selectable-row { cursor: pointer; }
+    tbody tr.active-row td { background: var(--accent-soft); }
+    .num { text-align: right; white-space: nowrap; }
+    .st-cell {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-win {
+      background: var(--pos-soft);
+      color: var(--pos);
+      border: 1px solid var(--pos-bd);
+    }
+    .st-loss {
+      background: var(--neg-soft);
+      color: var(--neg);
+      border: 1px solid var(--neg-bd);
+    }
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: var(--text-body);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .primary-cta:hover { background: var(--accent-hover); }
+    html[data-bg="dark"] .primary-cta { color: #0b1120; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    @media (max-width: 1040px) {
+      .cr-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+      .cr-nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 4px; }
+      .cr-nav-link { padding: 10px 10px; }
+      .cr-row2-in { padding: 7px 18px; }
+      .hairline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hl-cell { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 760px) {
+      .rule-steps-grid { grid-template-columns: 1fr; }
+      .rule-step-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .rule-step-cell:last-child { border-bottom: none; }
+      #dj-crypto-header { position: static; }
+      .wrap { padding: 20px 16px 0; }
+      .cr-row1 { padding: 10px 14px; gap: 8px 10px; }
+      .cr-brand { font-size: 1rem; gap: 8px; }
+      .cr-bgbar { max-width: 100%; }
+      .cr-bgbtn { padding: 4px 7px; }
+      .cr-nav { flex-wrap: wrap; overflow-x: visible; gap: 4px 6px; }
+      .cr-nav-link { padding: 8px 8px; }
+      .cr-nav-divider { display: none; }
+      .cr-row2-in { padding: 7px 14px; }
+      .hairline-grid { grid-template-columns: 1fr; }
+      .hl-cell { border-right: none; }
+      .hl-cell:last-child { border-bottom: none; }
+      .chart-stage { padding: 14px; min-width: 0; max-width: 100%; }
+      .seg-btn { white-space: normal; text-align: center; padding: 6px 9px; }
+      .ctrl-pair { width: 100%; min-width: 0; }
+      .ctrl-select, .ctrl-search { max-width: 100%; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="dj-crypto-header">
+    <div class="cr-row1">
+      <a class="cr-brand" href="/crypto/" data-rel-home="1">
+        <span class="cr-brand-mark">CR</span>
+        <span>Dongju CRYPTO Lab</span>
+      </a>
+      <nav class="cr-nav" aria-label="암호화폐 연구 네비게이션">
+        <a class="cr-nav-link" href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+        <a class="cr-nav-link active" href="/crypto/bj-bot-3commas/" data-rel-bjbot="1">3Commas Bj Bot 시총10 최적화</a>
+        <a class="cr-nav-link" href="/crypto/testa-btc-1d/" data-rel-testa="1">테스타 3이평선 BTC 백테스트</a>
+        <span class="cr-nav-divider" aria-hidden="true"></span>
+        <a class="cr-stock-return" href="/dj-qunt/#algo">미국주식 퀀트 홈 ↗</a>
+      </nav>
+      <div class="cr-bgbar" role="group" aria-label="배경색 변경">
+        <button type="button" class="cr-bgbtn active" data-bg-mode="white" onclick="setCryptoBg('white', this)">화이트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="warm" onclick="setCryptoBg('warm', this)">웜톤</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="soft" onclick="setCryptoBg('soft', this)">소프트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="dark" onclick="setCryptoBg('dark', this)">다크</button>
+      </div>
+    </div>
+    <div class="cr-row2">
+      <div class="cr-row2-in">
+        <div class="cr-bc">
+          <a href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+          <span>›</span>
+          <span class="cr-bc-cur">3Commas Bj Bot 시총 Top 10 최적 인풋 종합</span>
+        </div>
+        <div>24시간 암호화폐 현물 · 무기한 선물 전용 검증 영역 (미국주식 데이터 비혼입)</div>
+      </div>
+    </div>
+  </header>
+  <style>
+    .bj-subnav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .bj-subnav-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .bj-menu-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 0;
+    }
+    .bj-menu-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-menu-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+    .bj-menu-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .bj-ticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      font-size: var(--text-sm);
+    }
+    .bj-ticker-lbl {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .bj-tk-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-tk-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .bj-tk-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    html[data-bg="dark"] .bj-tk-link.active {
+      color: #0b1120;
+    }
+    .bj-coinsub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .bj-coinsub-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-coinsub-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .bj-coinsub-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .workbench-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .nav-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .nav-card-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 18px;
+      color: var(--text);
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .nav-card h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .nav-card p {
+      margin: 0 0 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .nav-card-go {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+      max-width: 100%;
+    }
+    .dual-grid > *, .trap-item > *, .nav-card-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    section.block, .table-wrap, .code-stage, .chart-stage, .hm-grid-wrap {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .panel-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-box h3 {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .panel-box p {
+      margin: 0 0 12px;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* TradingView Bj Bot > 인풋 1:1 Replica */
+    .tv-sheet {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .tv-tf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 13px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .tv-tf-main {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-tf-val {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .tv-tf-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-dialog-head {
+      padding: 14px 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .tv-dialog-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .tv-dialog-title strong {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-dialog-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tv-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .tv-tab {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0 2px 9px;
+      border-bottom: 2px solid transparent;
+    }
+    .tv-tab.active {
+      color: var(--text);
+      font-weight: 800;
+      border-bottom-color: var(--text);
+    }
+    .tv-body {
+      padding: 16px 20px 20px;
+    }
+    .tv-group-hdr {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .tv-group-hdr:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .tv-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 7px 0;
+    }
+    .tv-check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-chk {
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+    }
+    .tv-chk.checked {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .tv-chk.changed {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .tv-chk.checked.changed {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-bg="dark"] .tv-chk.checked.changed {
+      color: #0b1120;
+    }
+    .tv-input-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.15fr) minmax(120px, 0.85fr) minmax(130px, 1fr);
+      align-items: center;
+      gap: 8px 14px;
+      padding: 6px 0;
+    }
+    .tv-input-row.inactive {
+      opacity: 0.62;
+    }
+    .tv-lbl {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--text);
+      font-size: var(--text-body);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-box.changed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tv-caret {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .tv-diff-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .tv-diff-note.changed {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tv-prop-strip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: var(--text-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .tv-prop-strip strong {
+      color: var(--text);
+    }
+
+    .hm-grid-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+    .hm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 640px;
+    }
+    .hm-table th, .hm-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+    .hm-table th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hm-cell-best {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      font-weight: 800;
+    }
+    .trap-list {
+      border-top: 1px solid var(--border);
+    }
+    .trap-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px 24px;
+      align-items: start;
+    }
+    .trap-item h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .trap-item p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .trap-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tm-col {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+    }
+    .tm-col:last-child { border-right: none; }
+    .tm-lbl {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tm-val {
+      font-size: var(--text-body);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-stage {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .code-pre {
+      margin: 0;
+      padding: 18px 20px;
+      max-height: 560px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--card);
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    .hover-readout {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 22px;
+    }
+    .open-link {
+      color: var(--accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .sub-sep {
+      color: var(--border-strong);
+      margin: 0 5px;
+    }
+    @media (max-width: 1020px) {
+      .nav-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dual-grid { grid-template-columns: 1fr; }
+      .trap-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .bj-subnav-in { padding: 0 14px; }
+      .nav-card-grid, .nav-card-grid.cols-2 { grid-template-columns: 1fr; }
+      .trap-metrics { grid-template-columns: 1fr; }
+      .tm-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .tm-col:last-child { border-bottom: none; }
+      .tv-body { padding: 14px; }
+      .tv-tf-banner { padding: 11px 14px; }
+      .tv-dialog-head { padding: 12px 14px 0; }
+      .tv-input-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+      .tv-input-row:last-child { border-bottom: none; }
+      .tv-diff-note { text-align: left; }
+    }
+  </style>
+  <div class="bj-subnav" aria-label="Bj Bot 섹션 및 시총 10개 티커 네비게이션">
+    <div class="bj-subnav-in">
+      <div class="bj-menu-row">
+        <a class="bj-menu-link active" href="/crypto/bj-bot-3commas/" data-bj-route="overview">시총 10대 코인 최적 인풋 종합</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/tickers/" data-bj-route="tickers">10개 티커 타임프레임 비교</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/pine-script/" data-bj-route="pine">버그 수정 전·후 · Pine v5 코드</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/heatmaps/" data-bj-route="heatmaps">과적합 · 9x9 히트맵</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/macro-shield/" data-bj-route="macro">전쟁 · 관세 · 금리 대응</a>
+      </div>
+      <div class="bj-ticker-row">
+        <span class="bj-ticker-lbl">코인 티커별 구분:</span>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/btc/" data-bj-ticker="btc">BTC</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/eth/" data-bj-ticker="eth">ETH</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/bnb/" data-bj-ticker="bnb">BNB</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/xrp/" data-bj-ticker="xrp">XRP</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/sol/" data-bj-ticker="sol">SOL</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/trx/" data-bj-ticker="trx">TRX</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/doge/" data-bj-ticker="doge">DOGE</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/ada/" data-bj-ticker="ada">ADA</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/link/" data-bj-ticker="link">LINK</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/avax/" data-bj-ticker="avax">AVAX</a>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>시총 Top 10 코인별 TradingView Bj Bot 최적 인풋 가이드</h1>
+      <p>시총 Top 10 코인 전체를 대상으로 멀티 타임프레임(1D · 4H · 1H)과 롱+숏 통합 · 롱 단독 · 숏 단독 · 롱·숏 분리 전체 조합(1,081,611회 시뮬레이션)을 검증했습니다. 코인 티커를 누르면 <strong>개요 · 버그 수정 전후 비교</strong>, <strong>롱+숏 통합 1:1 인풋</strong>, <strong>롱·숏 분리 1:1 인풋</strong> 하위 구분 페이지에서 첨부된 TradingView 인풋 창 순서 그대로 따라 입력할 수 있습니다.</p>
+    </div>
+
+    <div class="workbench-bar">
+      <div class="ctrl-row">
+        <span class="ctrl-label">조회 기준</span>
+        <div class="seg-group" id="ovTierGroup" role="tablist">
+          <button type="button" class="seg-btn active" onclick="setOvTier('max_return', this)">최고 수익률 1위 기준 (Max Return)</button>
+          <button type="button" class="seg-btn" onclick="setOvTier('oos_verified', this)">과적합 방지 실전 검증 기준 (Train+OOS 통과)</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">기간: 2021.10~2026.12 (5.15년) · 실전 편도수수료 0.075% · 1배 복리</span>
+      </div>
+    </div>
+
+    <div class="hairline-grid" id="ovKpiGrid"></div>
+
+    <section class="block">
+      <h2>시총 Top 10 티커별 최적 차트시간 · 버그 수정 전후 수익률 · 하위 구분 페이지</h2>
+      <p class="sec-desc">각 코인의 최적 차트 시간과 버그 수정 전(TV 초기 기본값 · 고정 $10,000 속성 방치 · 원본 코드 그대로) vs 버그 수정 후(코드 버그 수정 · 롱·숏 비대칭 100% 분리) 수익률을 한눈에 비교하고, 우측 링크에서 코인별 하위 구분 페이지로 바로 이동하세요.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>코인 티커</th>
+              <th>우승 방식 · 차트 시간</th>
+              <th class="num">TV 초기 기본값<br/><span style="font-weight:500;">(EMA 21/50)</span></th>
+              <th class="num">버그 미수정<br/><span style="font-weight:500;">(고정 $10k 방치)</span></th>
+              <th class="num">원본 코드 100%<br/><span style="font-weight:500;">(롱+숏 통합)</span></th>
+              <th class="num">코드 버그 수정<br/><span style="font-weight:500;">(통합 최고값)</span></th>
+              <th class="num">버그+구조 수정<br/><span style="font-weight:500;">(롱·숏 분리 100%)</span></th>
+              <th class="num">하위 구분 페이지</th>
+            </tr>
+          </thead>
+          <tbody id="ovSummaryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>보조 검증 및 전체 분석 페이지</h2>
+      <p class="sec-desc">티커별 인풋 입력 가이드 외에 전체 타임프레임 비교, 숨은 5대 버그 해부, 과적합 히트맵, 거시 충격 방어 연구 페이지입니다.</p>
+      <div class="nav-card-grid">
+        <a class="nav-card" href="/crypto/bj-bot-3commas/tickers/" data-bj-route="tickers">
+          <h3>시총 10개 티커 비교</h3>
+          <p>10개 코인의 4H · 1D · 1H 타임프레임별 통합 vs 롱·숏 분리 수익률과 대표 이평선 설정을 비교합니다.</p>
+          <span class="nav-card-go">티커 비교 열기 →</span>
+        </a>
+        <a class="nav-card" href="/crypto/bj-bot-3commas/pine-script/" data-bj-route="pine">
+          <h3>5대 버그 해부 · Pine v5</h3>
+          <p>close[1] 1봉 지연, R:R Trigger 순서 역전, MaxDD 영구정지 등 5대 버그 수정 전후 분석과 코드 2종입니다.</p>
+          <span class="nav-card-go">버그 · 코드 분석 열기 →</span>
+        </a>
+        <a class="nav-card" href="/crypto/bj-bot-3commas/heatmaps/" data-bj-route="heatmaps">
+          <h3>과적합 · 9x9 히트맵</h3>
+          <p>9종 이평선 81개 조합, 길이 고원 지대, 15m/1H 수수료 붕괴 원인과 과적합 함정을 검증합니다.</p>
+          <span class="nav-card-go">히트맵 검증 열기 →</span>
+        </a>
+        <a class="nav-card" href="/crypto/bj-bot-3commas/macro-shield/" data-bj-route="macro">
+          <h3>전쟁 · 관세 · 금리 대응</h3>
+          <p>러-우 전쟁, 트럼프 관세, 미-이란 충돌, 금리 5% 하락장 8대 위기 부검과 PAXG 금 방어 전략입니다.</p>
+          <span class="nav-card-go">거시 위기 전략 열기 →</span>
+        </a>
+      </div>
+    </section>
+    <footer>
+      본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+    </footer>
+  </main>
+  <script>
+    function applyLocalLinks() {
+      if (location.protocol !== 'file:') return;
+      const upCrypto = '../';
+      const upBj = './';
+      document.querySelectorAll('[data-rel-home="1"]').forEach(a => a.setAttribute('href', upCrypto + 'index.html'));
+      document.querySelectorAll('[data-rel-bjbot="1"]').forEach(a => a.setAttribute('href', upBj + 'index.html'));
+      document.querySelectorAll('[data-rel-testa="1"]').forEach(a => a.setAttribute('href', upCrypto + 'testa-btc-1d/index.html'));
+      const routeMap = {
+        overview: upBj + 'index.html',
+        tickers: upBj + 'tickers/index.html',
+        heatmaps: upBj + 'heatmaps/index.html',
+        macro: upBj + 'macro-shield/index.html',
+        pine: upBj + 'pine-script/index.html'
+      };
+      document.querySelectorAll('[data-bj-route]').forEach(a => {
+        const k = a.getAttribute('data-bj-route');
+        if (routeMap[k]) a.setAttribute('href', routeMap[k]);
+      });
+      document.querySelectorAll('[data-bj-ticker]').forEach(a => {
+        const sl = a.getAttribute('data-bj-ticker');
+        a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+      });
+      document.querySelectorAll('[data-bj-ticker-sub]').forEach(a => {
+        const raw = a.getAttribute('data-bj-ticker-sub') || '';
+        const parts = raw.split(':');
+        if (parts.length !== 2) return;
+        const sl = parts[0], sub = parts[1];
+        if (sub === 'overview') a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+        else a.setAttribute('href', upBj + 'tickers/' + sl + '/' + sub + '/index.html');
+      });
+    }
+    function fmtPct(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+    function fmt1(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    }
+    function clsPnL(v) { return Number(v) >= 0 ? 'pos' : 'neg'; }
+    function modeLabel(m) {
+      const map = {
+        unified_ls: '롱+숏 통합',
+        long_only: '롱 전용 단독',
+        short_only: '숏 전용 단독',
+        split_asym_100: '롱·숏 비대칭 분리 (100%)',
+        split_dual_50_50: '롱·숏 독립 2차트 (50:50)'
+      };
+      return map[m] || m;
+    }
+    function timeFilterLabel(p) {
+      if (!p || !p.use_time_filter) return 'OFF (24시간 진입)';
+      const m = p.time_filter_mode || 'tv_default';
+      if (m === 'weekend') return 'ON (토·일 UTC 진입 차단)';
+      if (m === 'us_macro') return 'ON (미국지표 12-16 UTC 차단)';
+      return 'ON (TV 기본 0000-0300 차단)';
+    }
+    function themeColors() {
+      const mode = document.documentElement.getAttribute('data-bg') || 'white';
+      const isDark = mode === 'dark';
+      return {
+        isDark,
+        plotBg: isDark ? '#0b1120' : (mode === 'warm' ? '#fcfbf9' : (mode === 'soft' ? '#f8fafc' : '#ffffff')),
+        grid: isDark ? '#1e293b' : '#edf1f2',
+        axis: isDark ? '#94a3b8' : '#5b6b6a',
+        text: isDark ? '#f1f5f9' : '#0c1514',
+        tierB: isDark ? '#34d399' : '#0d5c4d',
+        tierC: isDark ? '#60a5fa' : '#2563eb',
+        tierD: isDark ? '#fbbf24' : '#d97706',
+        tierA: isDark ? '#fb7185' : '#be123c',
+        bh: isDark ? '#64748b' : '#94a3b8',
+        oosBand: isDark ? 'rgba(52, 211, 153, 0.08)' : 'rgba(13, 92, 77, 0.06)',
+        crosshair: isDark ? '#475569' : '#94a3b8'
+      };
+    }
+    function setCryptoBg(mode) {
+      if (mode === 'white') document.documentElement.removeAttribute('data-bg');
+      else document.documentElement.setAttribute('data-bg', mode);
+      document.querySelectorAll('#dj-crypto-header .cr-bgbtn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-bg-mode') === mode);
+      });
+      try { localStorage.setItem('dj_crypto_bg', mode); } catch (e) {}
+      if (typeof onThemeSync === 'function') onThemeSync();
+    }
+
+    const OV_DATA = {"rows":[{"symbol":"BTCUSDT","slug":"btc","short":"BTC","name":"Bitcoin","bh_ret":-24.84,"tiers":{"max_return":{"winner_mode":"unified_ls","winner_tf":"1d","winner_ret":2618.98,"uni_tf":"1d","uni_ret":2618.98,"uni_10k_ret":368.65,"uni_fix_best_ret":2618.98,"close_bug_ret":258.6,"close_fix_ret":518.81,"uni_ma":"WMA(8)/HMA(21)","uni_exit":"Limit RnR 0.75","asym_tf":"4h","asym_ret":2332.24,"asym_best_ret":2134.76,"dual_ret":513.48,"long_tf":"1d","short_tf":"4h","tv_def_ret":-50.44},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":2583.06,"uni_tf":"1d","uni_ret":2618.98,"uni_10k_ret":368.65,"uni_fix_best_ret":2618.98,"close_bug_ret":258.6,"close_fix_ret":518.81,"uni_ma":"WMA(8)/HMA(21)","uni_exit":"Limit RnR 0.75","asym_tf":"4h","asym_ret":2583.06,"asym_best_ret":1651.41,"dual_ret":407.45,"long_tf":"4h","short_tf":"4h","tv_def_ret":-50.44}}},{"symbol":"ETHUSDT","slug":"eth","short":"ETH","name":"Ethereum","bh_ret":-63.03,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":7309.3,"uni_tf":"4h","uni_ret":5185.43,"uni_10k_ret":496.17,"uni_fix_best_ret":5185.43,"close_bug_ret":416.12,"close_fix_ret":314.87,"uni_ma":"EMA(8)/SMA(26)","uni_exit":"Trail 3.5x","asym_tf":"1d","asym_ret":7309.3,"asym_best_ret":8732.62,"dual_ret":779.74,"long_tf":"1d","short_tf":"1d","tv_def_ret":-61.19},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":8724.62,"uni_tf":"4h","uni_ret":5185.43,"uni_10k_ret":496.17,"uni_fix_best_ret":5185.43,"close_bug_ret":416.12,"close_fix_ret":314.87,"uni_ma":"EMA(8)/SMA(26)","uni_exit":"Trail 3.5x","asym_tf":"1d","asym_ret":8724.62,"asym_best_ret":8800.36,"dual_ret":731.21,"long_tf":"1d","short_tf":"1d","tv_def_ret":-61.19}}},{"symbol":"BNBUSDT","slug":"bnb","short":"BNB","name":"BNB","bh_ret":-3.37,"tiers":{"max_return":{"winner_mode":"unified_ls","winner_tf":"4h","winner_ret":2362.57,"uni_tf":"4h","uni_ret":2362.57,"uni_10k_ret":405.01,"uni_fix_best_ret":2362.57,"close_bug_ret":17.91,"close_fix_ret":33.78,"uni_ma":"WMA(34)/HMA(144)","uni_exit":"Limit RnR 3.0","asym_tf":"4h","asym_ret":2093.46,"asym_best_ret":2971.41,"dual_ret":619.1,"long_tf":"4h","short_tf":"1d","tv_def_ret":-43.48},"oos_verified":{"winner_mode":"split_dual_50_50","winner_tf":"4H+1D","winner_ret":386.94,"uni_tf":"4h","uni_ret":2362.57,"uni_10k_ret":405.01,"uni_fix_best_ret":2362.57,"close_bug_ret":17.91,"close_fix_ret":33.78,"uni_ma":"WMA(34)/HMA(144)","uni_exit":"Limit RnR 3.0","asym_tf":"1d","asym_ret":830.34,"asym_best_ret":830.34,"dual_ret":386.94,"long_tf":"4h","short_tf":"1d","tv_def_ret":-43.48}}},{"symbol":"XRPUSDT","slug":"xrp","short":"XRP","name":"XRP","bh_ret":-32.55,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":30765.15,"uni_tf":"1h","uni_ret":3391.6,"uni_10k_ret":441.36,"uni_fix_best_ret":3391.6,"close_bug_ret":-58.17,"close_fix_ret":-66.08,"uni_ma":"VWMA(25)/SMA(100)","uni_exit":"Limit RnR 1.5","asym_tf":"4h","asym_ret":30765.15,"asym_best_ret":30765.15,"dual_ret":1505.1,"long_tf":"1d","short_tf":"4h","tv_def_ret":-28.68},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":30765.15,"uni_tf":"4h","uni_ret":3318.33,"uni_10k_ret":412.72,"uni_fix_best_ret":2466.39,"close_bug_ret":280.14,"close_fix_ret":234.55,"uni_ma":"SMA(21)/DEMA(50)","uni_exit":"Limit RnR 0.75","asym_tf":"4h","asym_ret":30765.15,"asym_best_ret":19885.29,"dual_ret":1480.13,"long_tf":"4h","short_tf":"4h","tv_def_ret":-1.97}}},{"symbol":"SOLUSDT","slug":"sol","short":"SOL","name":"Solana","bh_ret":-62.52,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":46416.29,"uni_tf":"1h","uni_ret":13576.35,"uni_10k_ret":697.59,"uni_fix_best_ret":13576.35,"close_bug_ret":-8.32,"close_fix_ret":16.92,"uni_ma":"HEMA(34)/T3(144)","uni_exit":"FLIP","asym_tf":"4h","asym_ret":46416.29,"asym_best_ret":46416.29,"dual_ret":1846.21,"long_tf":"4h","short_tf":"4h","tv_def_ret":30.45},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":24032.74,"uni_tf":"1h","uni_ret":8060.28,"uni_10k_ret":547.93,"uni_fix_best_ret":8060.28,"close_bug_ret":-20.47,"close_fix_ret":10.59,"uni_ma":"HEMA(34)/T3(144)","uni_exit":"Limit RnR 2.5","asym_tf":"4h","asym_ret":24032.74,"asym_best_ret":11553.3,"dual_ret":876.84,"long_tf":"1d","short_tf":"4h","tv_def_ret":30.45}}},{"symbol":"TRXUSDT","slug":"trx","short":"TRX","name":"TRON","bh_ret":167.48,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":2210.87,"uni_tf":"1h","uni_ret":954.05,"uni_10k_ret":287.69,"uni_fix_best_ret":954.05,"close_bug_ret":-79.27,"close_fix_ret":-73.23,"uni_ma":"VWMA(21)/DEMA(55)","uni_exit":"Limit RnR 1.5","asym_tf":"1d","asym_ret":2210.87,"asym_best_ret":2210.87,"dual_ret":906.64,"long_tf":"4h","short_tf":"1d","tv_def_ret":-64.77},"oos_verified":{"winner_mode":"split_dual_50_50","winner_tf":"4H+1D","winner_ret":569.85,"uni_tf":"4h","uni_ret":754.77,"uni_10k_ret":282.3,"uni_fix_best_ret":754.77,"close_bug_ret":0.94,"close_fix_ret":-13.11,"uni_ma":"EMA(18)/DEMA(50)","uni_exit":"Limit RnR 3.0","asym_tf":"4h","asym_ret":1644.97,"asym_best_ret":1644.97,"dual_ret":569.85,"long_tf":"4h","short_tf":"1d","tv_def_ret":-54.05}}},{"symbol":"DOGEUSDT","slug":"doge","short":"DOGE","name":"Dogecoin","bh_ret":-79.06,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":14214.6,"uni_tf":"4h","uni_ret":6205.1,"uni_10k_ret":529.75,"uni_fix_best_ret":6205.1,"close_bug_ret":291.96,"close_fix_ret":236.81,"uni_ma":"T3(14)/WMA(50)","uni_exit":"Limit RnR 1.0","asym_tf":"1d","asym_ret":14214.6,"asym_best_ret":26552.59,"dual_ret":1728.77,"long_tf":"4h","short_tf":"4h","tv_def_ret":-21.2},"oos_verified":{"winner_mode":"split_dual_50_50","winner_tf":"4H+4H","winner_ret":1728.77,"uni_tf":"1h","uni_ret":4902.23,"uni_10k_ret":525.09,"uni_fix_best_ret":4902.23,"close_bug_ret":309.68,"close_fix_ret":242.09,"uni_ma":"HEMA(14)/HMA(55)","uni_exit":"Limit RnR 2.5","asym_tf":"4h","asym_ret":8276.43,"asym_best_ret":4268.71,"dual_ret":1728.77,"long_tf":"4h","short_tf":"4h","tv_def_ret":-62.09}}},{"symbol":"ADAUSDT","slug":"ada","short":"ADA","name":"Cardano","bh_ret":-94.19,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":30115.23,"uni_tf":"4h","uni_ret":6419.97,"uni_10k_ret":565.87,"uni_fix_best_ret":7331.87,"close_bug_ret":1603.27,"close_fix_ret":2323.25,"uni_ma":"VWMA(8)/T3(26)","uni_exit":"Limit+Trail","asym_tf":"4h","asym_ret":30131.34,"asym_best_ret":39258.81,"dual_ret":2494.05,"long_tf":"1d","short_tf":"4h","tv_def_ret":77.54},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":17141.16,"uni_tf":"4h","uni_ret":4973.92,"uni_10k_ret":491.99,"uni_fix_best_ret":2609.09,"close_bug_ret":222.76,"close_fix_ret":25.73,"uni_ma":"VWMA(8)/T3(26)","uni_exit":"Limit RnR 1.0","asym_tf":"4h","asym_ret":17141.16,"asym_best_ret":17141.16,"dual_ret":1892.38,"long_tf":"1d","short_tf":"4h","tv_def_ret":77.54}}},{"symbol":"LINKUSDT","slug":"link","short":"LINK","name":"Chainlink","bh_ret":-72.07,"tiers":{"max_return":{"winner_mode":"split_asym_100","winner_tf":"1d","winner_ret":5895.31,"uni_tf":"1d","uni_ret":2819.16,"uni_10k_ret":440.77,"uni_fix_best_ret":2819.16,"close_bug_ret":-43.82,"close_fix_ret":-53.05,"uni_ma":"WMA(5)/DEMA(26)","uni_exit":"Limit RnR 1.5","asym_tf":"1d","asym_ret":5895.31,"asym_best_ret":5895.31,"dual_ret":873.23,"long_tf":"1d","short_tf":"1d","tv_def_ret":-51.12},"oos_verified":{"winner_mode":"split_asym_100","winner_tf":"4h","winner_ret":3036.45,"uni_tf":"1d","uni_ret":1995.47,"uni_10k_ret":374.73,"uni_fix_best_ret":1884.24,"close_bug_ret":258.93,"close_fix_ret":194.78,"uni_ma":"DEMA(21)/DEMA(50)","uni_exit":"Limit RnR 1.5","asym_tf":"4h","asym_ret":3036.45,"asym_best_ret":1055.96,"dual_ret":620.76,"long_tf":"1d","short_tf":"1d","tv_def_ret":-51.12}}},{"symbol":"AVAXUSDT","slug":"avax","short":"AVAX","name":"Avalanche","bh_ret":-89.95,"tiers":{"max_return":{"winner_mode":"unified_ls","winner_tf":"1h","winner_ret":132180.76,"uni_tf":"1h","uni_ret":132180.76,"uni_10k_ret":947.65,"uni_fix_best_ret":132180.76,"close_bug_ret":-90.03,"close_fix_ret":-96.15,"uni_ma":"T3(13)/VWAP(50)","uni_exit":"Limit RnR 2.5","asym_tf":"1h","asym_ret":40444.71,"asym_best_ret":40444.71,"dual_ret":1513.99,"long_tf":"1d","short_tf":"1h","tv_def_ret":-78.57},"oos_verified":{"winner_mode":"unified_ls","winner_tf":"1h","winner_ret":132180.76,"uni_tf":"1h","uni_ret":132180.76,"uni_10k_ret":947.65,"uni_fix_best_ret":132180.76,"close_bug_ret":-90.03,"close_fix_ret":-96.15,"uni_ma":"T3(13)/VWAP(50)","uni_exit":"Limit RnR 2.5","asym_tf":"1d","asym_ret":9604.83,"asym_best_ret":5899.99,"dual_ret":1243.75,"long_tf":"1d","short_tf":"4h","tv_def_ret":-78.57}}}],"portfolio_mode_compare":{"max_return":{"unified_ls":{"full":{"total_return_pct":17860.01,"cagr_pct":174.43,"mdd_pct":28.22,"sharpe":2.542,"sortino":3.952,"calmar":6.181,"final_equity":1796001.19,"days":1878},"train":{"total_return_pct":1699.73,"cagr_pct":158.4,"mdd_pct":20.81,"sharpe":2.912,"sortino":4.713,"calmar":7.611,"final_equity":179972.58,"days":1112},"oos":{"total_return_pct":892.22,"cagr_pct":199.11,"mdd_pct":28.22,"sharpe":2.308,"sortino":3.692,"calmar":7.056,"final_equity":99221.85,"days":765}},"long_only":{"full":{"total_return_pct":991.39,"cagr_pct":59.18,"mdd_pct":23.34,"sharpe":1.995,"sortino":3.076,"calmar":2.535,"final_equity":109139.37,"days":1878},"train":{"total_return_pct":417.2,"cagr_pct":71.56,"mdd_pct":13.62,"sharpe":2.258,"sortino":3.585,"calmar":5.256,"final_equity":51720.17,"days":1112},"oos":{"total_return_pct":111.48,"cagr_pct":42.99,"mdd_pct":23.34,"sharpe":1.6,"sortino":2.37,"calmar":1.842,"final_equity":21148.32,"days":765}},"short_only":{"full":{"total_return_pct":1564.67,"cagr_pct":72.8,"mdd_pct":15.15,"sharpe":2.32,"sortino":3.887,"calmar":4.806,"final_equity":166467.09,"days":1878},"train":{"total_return_pct":378.29,"cagr_pct":67.21,"mdd_pct":15.15,"sharpe":2.294,"sortino":4.102,"calmar":4.437,"final_equity":47829.4,"days":1112},"oos":{"total_return_pct":250.55,"cagr_pct":82.01,"mdd_pct":14.7,"sharpe":2.378,"sortino":3.715,"calmar":5.58,"final_equity":35054.94,"days":765}},"split_asym_100":{"full":{"total_return_pct":18136.65,"cagr_pct":175.25,"mdd_pct":21.75,"sharpe":3.566,"sortino":6.18,"calmar":8.057,"final_equity":1823665.02,"days":1878},"train":{"total_return_pct":3189.59,"cagr_pct":215.01,"mdd_pct":12.11,"sharpe":4.225,"sortino":7.315,"calmar":17.751,"final_equity":328958.96,"days":1112},"oos":{"total_return_pct":459.19,"cagr_pct":127.47,"mdd_pct":21.75,"sharpe":2.749,"sortino":4.823,"calmar":5.86,"final_equity":55918.78,"days":765}},"split_dual_50_50":{"full":{"total_return_pct":1278.03,"cagr_pct":66.56,"mdd_pct":6.52,"sharpe":4.263,"sortino":7.585,"calmar":10.203,"final_equity":137803.23,"days":1878},"train":{"total_return_pct":397.75,"cagr_pct":69.41,"mdd_pct":3.85,"sharpe":4.624,"sortino":8.915,"calmar":18.01,"final_equity":49774.78,"days":1112},"oos":{"total_return_pct":178.13,"cagr_pct":62.97,"mdd_pct":6.52,"sharpe":3.832,"sortino":6.27,"calmar":9.652,"final_equity":27812.6,"days":765}},"bh":{"full":{"total_return_pct":-35.41,"cagr_pct":-8.15,"mdd_pct":77.61,"sharpe":0.14,"sortino":0.182,"calmar":-0.105,"final_equity":6458.83,"days":1878},"train":{"total_return_pct":-20.99,"cagr_pct":-7.45,"mdd_pct":77.61,"sharpe":0.179,"sortino":0.232,"calmar":-0.096,"final_equity":7901.38,"days":1112},"oos":{"total_return_pct":-17.62,"cagr_pct":-8.84,"mdd_pct":62.42,"sharpe":0.08,"sortino":0.108,"calmar":-0.142,"final_equity":8238.22,"days":765}}},"oos_verified":{"unified_ls":{"full":{"total_return_pct":16916.23,"cagr_pct":171.57,"mdd_pct":27.8,"sharpe":2.647,"sortino":4.101,"calmar":6.172,"final_equity":1701623.23,"days":1878},"train":{"total_return_pct":1292.35,"cagr_pct":137.51,"mdd_pct":12.24,"sharpe":3.212,"sortino":5.313,"calmar":11.236,"final_equity":139234.54,"days":1112},"oos":{"total_return_pct":1113.24,"cagr_pct":229.25,"mdd_pct":27.8,"sharpe":2.464,"sortino":4.1,"calmar":8.248,"final_equity":121324.24,"days":765}},"long_only":{"full":{"total_return_pct":615.93,"cagr_pct":46.64,"mdd_pct":7.4,"sharpe":2.75,"sortino":4.549,"calmar":6.301,"final_equity":71593.08,"days":1878},"train":{"total_return_pct":193.67,"cagr_pct":42.45,"mdd_pct":6.91,"sharpe":2.623,"sortino":4.253,"calmar":6.14,"final_equity":29367.21,"days":1112},"oos":{"total_return_pct":145.03,"cagr_pct":53.4,"mdd_pct":7.4,"sharpe":2.944,"sortino":5.062,"calmar":7.214,"final_equity":24502.53,"days":765}},"short_only":{"full":{"total_return_pct":1371.69,"cagr_pct":68.7,"mdd_pct":13.88,"sharpe":2.55,"sortino":4.236,"calmar":4.951,"final_equity":147168.8,"days":1878},"train":{"total_return_pct":376.09,"cagr_pct":66.95,"mdd_pct":12.41,"sharpe":2.618,"sortino":4.861,"calmar":5.395,"final_equity":47608.53,"days":1112},"oos":{"total_return_pct":211.62,"cagr_pct":72.06,"mdd_pct":13.88,"sharpe":2.489,"sortino":3.708,"calmar":5.192,"final_equity":31162.23,"days":765}},"split_asym_100":{"full":{"total_return_pct":10663.97,"cagr_pct":148.43,"mdd_pct":13.64,"sharpe":4.334,"sortino":7.361,"calmar":10.882,"final_equity":1076397.42,"days":1878},"train":{"total_return_pct":1189.11,"cagr_pct":131.57,"mdd_pct":8.29,"sharpe":4.429,"sortino":7.758,"calmar":15.869,"final_equity":128910.63,"days":1112},"oos":{"total_return_pct":741.05,"cagr_pct":176.41,"mdd_pct":13.64,"sharpe":4.303,"sortino":7.179,"calmar":12.934,"final_equity":84105.49,"days":765}},"split_dual_50_50":{"full":{"total_return_pct":993.81,"cagr_pct":59.24,"mdd_pct":4.03,"sharpe":4.23,"sortino":7.53,"calmar":14.698,"final_equity":109380.94,"days":1878},"train":{"total_return_pct":284.88,"cagr_pct":55.69,"mdd_pct":3.98,"sharpe":4.196,"sortino":8.035,"calmar":13.975,"final_equity":38487.87,"days":1112},"oos":{"total_return_pct":186.17,"cagr_pct":65.2,"mdd_pct":4.03,"sharpe":4.32,"sortino":7.146,"calmar":16.177,"final_equity":28616.79,"days":765}},"bh":{"full":{"total_return_pct":-35.41,"cagr_pct":-8.15,"mdd_pct":77.61,"sharpe":0.14,"sortino":0.182,"calmar":-0.105,"final_equity":6458.83,"days":1878},"train":{"total_return_pct":-20.99,"cagr_pct":-7.45,"mdd_pct":77.61,"sharpe":0.179,"sortino":0.232,"calmar":-0.096,"final_equity":7901.38,"days":1112},"oos":{"total_return_pct":-17.62,"cagr_pct":-8.84,"mdd_pct":62.42,"sharpe":0.08,"sortino":0.108,"calmar":-0.142,"final_equity":8238.22,"days":765}}}},"univ_4h":{"total_return_pct":314.95,"cagr_pct":31.88,"mdd_pct":44.49,"sharpe":0.892,"sortino":1.295,"calmar":0.717,"final_equity":41495.43,"days":1878,"pos_coins":7,"total_coins":10,"med_coin_ret":36.86,"med_coin_sharpe":0.419,"med_coin_mdd":66.66,"avg_trades_per_coin":261.2,"bh_return_pct":-35.38,"bh_mdd_pct":77.6,"bh_sharpe":0.139},"univ_4h_oos":{"total_return_pct":34.42,"cagr_pct":15.17,"mdd_pct":37.16,"sharpe":0.559,"sortino":0.815,"calmar":0.408,"final_equity":13441.57,"days":765,"pos_coins":6,"total_coins":10,"med_coin_ret":25.47,"med_coin_sharpe":0.502,"med_coin_mdd":53.89,"avg_trades_per_coin":104.7,"bh_return_pct":-29.77,"bh_mdd_pct":71.81,"bh_sharpe":0.043},"paxg_4h":{"total_return_pct":98.98,"cagr_pct":14.32,"mdd_pct":24.87,"sharpe":0.705,"sortino":0.985,"calmar":0.576,"final_equity":19898.2,"days":1878}};
+    let ovTier = 'max_return';
+
+    function setOvTier(t, btn) {
+      ovTier = t;
+      document.querySelectorAll('#ovTierGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderOverview();
+    }
+
+    function renderOverview() {
+      const pm = OV_DATA.portfolio_mode_compare[ovTier];
+      const u = pm.unified_ls.full;
+      const a = pm.split_asym_100.full;
+      const d = pm.split_dual_50_50.full;
+      const uOos = pm.unified_ls.oos;
+      const aOos = pm.split_asym_100.oos;
+
+      document.getElementById('ovKpiGrid').innerHTML = `
+        <div class="hl-cell">
+          <div class="hl-label">버그+구조 수정: 롱·숏 비대칭 분리 (100%)</div>
+          <div class="hl-value ${clsPnL(a.total_return_pct)}">${fmtPct(a.total_return_pct)}</div>
+          <div class="hl-sub">OOS ${fmtPct(aOos.total_return_pct)} · MDD -${a.mdd_pct.toFixed(1)}% · SR ${a.sharpe.toFixed(2)}</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">원본 단일 차트: 롱+숏 통합 (100% 복리)</div>
+          <div class="hl-value ${clsPnL(u.total_return_pct)}">${fmtPct(u.total_return_pct)}</div>
+          <div class="hl-sub">OOS ${fmtPct(uOos.total_return_pct)} · MDD -${u.mdd_pct.toFixed(1)}% · SR ${u.sharpe.toFixed(2)}</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">원본 2차트 무수정 분리 (롱50 + 숏50)</div>
+          <div class="hl-value ${clsPnL(d.total_return_pct)}">${fmtPct(d.total_return_pct)}</div>
+          <div class="hl-sub">교차 타임프레임 · MDD -${d.mdd_pct.toFixed(1)}% · SR ${d.sharpe.toFixed(2)}</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">전 코인 단일 공통값 (4H WMA21/VWMA55)</div>
+          <div class="hl-value pos">${fmtPct(OV_DATA.univ_4h.total_return_pct)}</div>
+          <div class="hl-sub">OOS ${fmtPct(OV_DATA.univ_4h_oos.total_return_pct)} · MDD -${OV_DATA.univ_4h.mdd_pct.toFixed(1)}%</div>
+        </div>
+        <div class="hl-cell">
+          <div class="hl-label">PAXG 금 방어 결합 MDD</div>
+          <div class="hl-value pos">-${OV_DATA.paxg_4h.mdd_pct.toFixed(1)}%</div>
+          <div class="hl-sub">전쟁·금리 충격 방어 · 5.15년 ${fmtPct(OV_DATA.paxg_4h.total_return_pct)}</div>
+        </div>
+      `;
+
+      document.getElementById('ovSummaryBody').innerHTML = OV_DATA.rows.map(r => {
+        const d = r.tiers[ovTier];
+        const diffFix = d.uni_fix_best_ret - d.uni_ret;
+        const fixNote = Math.abs(diffFix) < 0.05 ? '버그 경로 회피' : ((diffFix > 0 ? '+' : '') + diffFix.toFixed(1) + '%p');
+        return `
+          <tr>
+            <td><strong>${r.short}</strong> <span style="color:var(--muted);">(${r.name})</span></td>
+            <td><strong>${modeLabel(d.winner_mode)}</strong><div style="font-size:var(--text-sm);color:var(--muted);">추천 차트: ${String(d.winner_tf).toUpperCase()} · 통합 ${d.uni_ma}</div></td>
+            <td class="num ${clsPnL(d.tv_def_ret)}">${fmt1(d.tv_def_ret)}</td>
+            <td class="num ${clsPnL(d.uni_10k_ret)}">${fmt1(d.uni_10k_ret)}</td>
+            <td class="num ${clsPnL(d.uni_ret)}">${fmt1(d.uni_ret)}<div style="font-size:var(--text-sm);color:var(--muted);">${d.uni_tf.toUpperCase()}</div></td>
+            <td class="num ${clsPnL(d.uni_fix_best_ret)}"><strong>${fmt1(d.uni_fix_best_ret)}</strong><div style="font-size:var(--text-sm);color:var(--muted);">${fixNote}</div></td>
+            <td class="num ${clsPnL(d.asym_ret)}"><strong>${fmt1(d.asym_ret)}</strong><div style="font-size:var(--text-sm);color:var(--muted);">${d.asym_tf.toUpperCase()} (2차트 ${fmt1(d.dual_ret)})</div></td>
+            <td class="num">
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/" data-bj-ticker-sub="${r.slug}:overview">개요</a>
+              <span class="sub-sep">|</span>
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/unified/" data-bj-ticker-sub="${r.slug}:unified">통합 인풋</a>
+              <span class="sub-sep">|</span>
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/split/" data-bj-ticker-sub="${r.slug}:split">롱·숏 분리</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      applyLocalLinks();
+    }
+
+    function bootPage() { renderOverview(); }
+    (function initCommon() {
+      applyLocalLinks();
+      let savedBg = 'white';
+      try { savedBg = localStorage.getItem('dj_crypto_bg') || 'white'; } catch (e) {}
+      if (!['white', 'warm', 'soft', 'dark'].includes(savedBg)) savedBg = 'white';
+      setCryptoBg(savedBg);
+      if (typeof bootPage === 'function') bootPage();
+    })();
+  </script>
+</body>
+</html>

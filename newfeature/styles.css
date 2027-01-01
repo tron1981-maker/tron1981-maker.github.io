@@ -1,0 +1,193 @@
+/* New Feature — DemoLab visual direction: ink masthead, signal-red record light, gallery light content. */
+:root {
+  --bg: #fbfcfe;
+  --surface: #eef1f5;
+  --ink: #0f1524;
+  --ink-soft: #1a2338;
+  --text: #141a28;
+  --muted: #4b5563;
+  --line: #d8dde6;
+  --accent: #ff3d00;
+  --accent-text: #c22e00;
+  --nav-ink: #a7b1c2;
+  --foot-muted: #98a4b6;
+  --text-h2: 1.5rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.75;
+}
+
+a { color: var(--accent-text); text-decoration: none; transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Masthead: deep ink band, white wordmark with a red record dot. */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  border-bottom: 1px solid #232c40;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wordmark:hover { color: #ffffff; text-decoration: none; }
+.wordmark .dot { color: var(--accent); }
+
+.site-header nav {
+  display: flex;
+  gap: 0.25rem 1.5rem;
+  margin-left: auto;
+}
+
+.site-header nav a {
+  font-size: var(--text-sm);
+  color: var(--nav-ink);
+  white-space: nowrap;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-bottom-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header nav a:hover { color: #ffffff; text-decoration: none; }
+.site-header nav a.active { color: #ffffff; font-weight: 700; border-bottom-color: var(--accent); }
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4.5rem;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  margin: 0 0 1rem;
+}
+h1::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.3rem;
+  background: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem;
+}
+
+.intro {
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.lead { margin: 0 0 2.5rem; }
+.lead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.entry {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry p { margin: 0 0 0.75rem; }
+.entry p:last-child { margin-bottom: 0; }
+
+.entry-head strong { font-weight: 700; color: var(--accent-text); }
+
+.entry-lead {
+  padding: 2.25rem 0 2rem 1.25rem;
+  border-top: 3px solid var(--ink);
+  border-left: 3px solid var(--accent);
+}
+.entry-lead .entry-head strong { font-size: var(--text-h2); letter-spacing: -0.02em; }
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.source {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.profile h3 {
+  font-size: var(--text-body);
+  margin: 0 0 0.25rem;
+}
+
+.profile p { margin: 0; }
+
+.site-footer {
+  background: var(--ink);
+  border-top: 1px solid #232c40;
+}
+
+.footer-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  color: #e6ebf2;
+  font-size: var(--text-sm);
+}
+
+.footer-inner p { margin: 0 0 0.25rem; color: var(--foot-muted); }
+.footer-inner p:first-child { color: #e6ebf2; }
+.footer-inner p:last-child { margin-bottom: 0; }
+
+@media (max-width: 40rem) {
+  .header-inner { flex-wrap: wrap; padding: 0.75rem 1rem; gap: 0.25rem 1rem; min-height: 0; }
+  .wordmark { font-size: 1.25rem; }
+  .site-header nav { margin-left: 0; gap: 0.25rem 1rem; }
+  main { padding-top: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none; }
+}

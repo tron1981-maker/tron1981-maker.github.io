@@ -1,0 +1,409 @@
+{
+  "date_et": "2026-11-23",
+  "weekday_kr": "월",
+  "date_label_kr": "2026-11-23 (월)",
+  "kst_window_desc": "미국장 2026-11-23 (월) ET · 한국시간 11/23(월) 18:00 ~ 11/24(화) 06:00",
+  "early_close_note": "",
+  "generated_at": "2026-12-01T09:16:07",
+  "premarket_hours": 5.5,
+  "regular_hours": 1.75,
+  "regime": {
+    "date_et": "2026-11-23",
+    "trend_regime": "BEAR_TREND",
+    "vol_regime": "VIX_ELEVATED",
+    "rate_regime": "RATE_SPIKE_SHOCK",
+    "intraday_ndx": "NDX_DOWN",
+    "smallcap_heat": "COLD",
+    "composite_label": "BEAR_TREND__VIX_ELEVATED",
+    "label_kr": "하락장 · 고변동 · 금리쇼크·방어",
+    "metrics": {
+      "spy_ret_pct": 4.71,
+      "qqq_ret_pct": 7.0,
+      "soxx_ret_pct": 13.63,
+      "vix_close": 26.62,
+      "spy_vol20_pct": 31.88,
+      "high_gap_count": 0
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "GAPPED",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 34,
+      "rg_bars": 46,
+      "pm_open": 10.0,
+      "pm_close": 11.0721,
+      "pm_change_pct": 10.72,
+      "rg_open": 11.0721,
+      "rg_close": 12.7079,
+      "rg_change_pct": 14.77,
+      "rg_high": 12.7333,
+      "rg_low": 11.05,
+      "rg_volume": 230000.0
+    },
+    {
+      "symbol": "IREN",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 322,
+      "rg_bars": 391,
+      "pm_open": 12.66,
+      "pm_close": 14.8,
+      "pm_change_pct": 16.9,
+      "rg_open": 14.815,
+      "rg_close": 14.8,
+      "rg_change_pct": -0.1,
+      "rg_high": 15.995,
+      "rg_low": 14.415,
+      "rg_volume": 123536674.0
+    },
+    {
+      "symbol": "KORU",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 314,
+      "rg_bars": 391,
+      "pm_open": 5.33,
+      "pm_close": 6.3385,
+      "pm_change_pct": 18.92,
+      "rg_open": 6.525,
+      "rg_close": 6.1401,
+      "rg_change_pct": -5.9,
+      "rg_high": 6.525,
+      "rg_low": 6.02,
+      "rg_volume": 69042700.0
+    },
+    {
+      "symbol": "MUU",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 320,
+      "rg_bars": 391,
+      "pm_open": 11.02,
+      "pm_close": 12.7504,
+      "pm_change_pct": 15.7,
+      "rg_open": 12.76,
+      "rg_close": 13.34,
+      "rg_change_pct": 4.55,
+      "rg_high": 13.725,
+      "rg_low": 11.97,
+      "rg_volume": 69991559.0
+    },
+    {
+      "symbol": "NVDL",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 324,
+      "rg_bars": 391,
+      "pm_open": 11.8593,
+      "pm_close": 17.0396,
+      "pm_change_pct": 43.68,
+      "rg_open": 17.0003,
+      "rg_close": 16.63,
+      "rg_change_pct": -2.18,
+      "rg_high": 17.73,
+      "rg_low": 15.36,
+      "rg_volume": 149534449.0
+    },
+    {
+      "symbol": "SNXX",
+      "buckets": [
+        "unclassified"
+      ],
+      "sessions": [
+        "premarket",
+        "regular"
+      ],
+      "pm_bars": 309,
+      "rg_bars": 391,
+      "pm_open": 2.0,
+      "pm_close": 2.45,
+      "pm_change_pct": 22.5,
+      "rg_open": 2.55,
+      "rg_close": 2.1399,
+      "rg_change_pct": -16.08,
+      "rg_high": 2.6,
+      "rg_low": 2.08,
+      "rg_volume": 210141356.0
+    }
+  ],
+  "engines": {
+    "premarket": [
+      {
+        "strategy": "pre_v1_gap_pullback",
+        "scenario_code": "PRE_GAP_PULLBACK",
+        "idea": "프리장 갭 모멘텀 VWAP 눌림목"
+      },
+      {
+        "strategy": "pre_v2_vwap_reclaim",
+        "scenario_code": "PRE_VWAP_RECLAIM",
+        "idea": "프리장 VWAP 상향 탈환"
+      }
+    ],
+    "regular": [
+      {
+        "strategy": "v31",
+        "scenario_code": "V31_PULLBACK",
+        "idea": "Cluster 2 오전장 상승추세 망치형 눌림목"
+      },
+      {
+        "strategy": "v_34",
+        "scenario_code": "V34_CATALYST_PULLBACK",
+        "idea": "뉴스 촉매 보강 + RVOL 1.25x 하한 방어 눌림목"
+      },
+      {
+        "strategy": "v_50",
+        "scenario_code": "V50_GEN5_CARBON_CHAMP",
+        "idea": "Gen 5 챔피언: 밑꼬리 흡수(≥50%) + 고RVOL(≥1.55x) 비대칭 사이징"
+      },
+      {
+        "strategy": "nasdaq_bear",
+        "scenario_code": "NASDAQ_BEAR",
+        "idea": "나스닥 하락장 인버스 ETF 단타"
+      },
+      {
+        "strategy": "v_45",
+        "scenario_code": "S2_DAY2_DEEP_DIP_SWEEP",
+        "idea": "전일 대량거래 RVOL 왜곡 보정 · 과매도 하단 흡수 스윕 시나리오"
+      }
+    ]
+  },
+  "modes": {
+    "independent": {
+      "premarket": [],
+      "regular": [
+        {
+          "symbol": "NVDL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -48.6,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -48.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "NVDL",
+          "strategy": "v_34",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -50.06,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -50.06,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "NVDL",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -55.89,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -55.89,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SNXX",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.48,
+          "pnl_usd": -17.36,
+          "avg_return_pct": -2.48,
+          "max_trade_pct": -2.48,
+          "min_trade_pct": -2.48,
+          "trades": [
+            {
+              "entry_time_et": "09:48",
+              "exit_time_et": "09:51",
+              "entry_price": 2.2617,
+              "exit_price": 2.2103,
+              "return_pct": -2.48,
+              "pnl_usd": -17.36,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        }
+      ]
+    },
+    "slotted": {
+      "premarket": [],
+      "regular": [
+        {
+          "symbol": "NVDL",
+          "strategy": "v31",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -48.6,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -48.6,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "NVDL",
+          "strategy": "v_34",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -50.06,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -50.06,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "NVDL",
+          "strategy": "v_50",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.43,
+          "pnl_usd": -55.89,
+          "avg_return_pct": -2.43,
+          "max_trade_pct": -2.43,
+          "min_trade_pct": -2.43,
+          "trades": [
+            {
+              "entry_time_et": "10:01",
+              "exit_time_et": "10:09",
+              "entry_price": 17.0344,
+              "exit_price": 16.6555,
+              "return_pct": -2.43,
+              "pnl_usd": -55.89,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        },
+        {
+          "symbol": "SNXX",
+          "strategy": "v_45",
+          "session": "regular",
+          "trades_count": 1,
+          "win_count": 0,
+          "loss_count": 1,
+          "win_rate_pct": 0.0,
+          "return_pct": -2.48,
+          "pnl_usd": -17.36,
+          "avg_return_pct": -2.48,
+          "max_trade_pct": -2.48,
+          "min_trade_pct": -2.48,
+          "trades": [
+            {
+              "entry_time_et": "09:48",
+              "exit_time_et": "09:51",
+              "entry_price": 2.2617,
+              "exit_price": 2.2103,
+              "return_pct": -2.48,
+              "pnl_usd": -17.36,
+              "close_reason": "STOP_LOSS"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

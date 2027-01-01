@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>시총 Top 10 티커별 통합 vs 분리 비교 · Dongju CRYPTO Lab</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --text-heading: 1.1875rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --surface: #f5f7f7;
+      --border: #dfe5e6;
+      --border-strong: #c5d0d1;
+      --text: #0c1514;
+      --muted: #4b5a59;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e9f5f2;
+      --pos: #047857;
+      --neg: #be123c;
+      --pos-soft: #ecfdf5;
+      --pos-bd: #a7f3d0;
+      --neg-soft: #fef2f2;
+      --neg-bd: #fecaca;
+      --warn: #b45309;
+      --c-ma5: #d97706;
+      --c-ma25: #2563eb;
+      --c-ma75: #0d5c4d;
+    }
+    html[data-bg="warm"] {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --surface: #f2eee7;
+      --border: #e4ddd2;
+      --border-strong: #cfc5b5;
+      --text: #1b1917;
+      --muted: #57534e;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e6f2ee;
+    }
+    html[data-bg="soft"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #e5ebf2;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0d5c4d;
+      --accent-hover: #084237;
+      --accent-soft: #e2f1ee;
+    }
+    html[data-bg="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --surface: #131f35;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --pos: #34d399;
+      --neg: #fb7185;
+      --pos-soft: rgba(16, 185, 129, 0.14);
+      --pos-bd: rgba(16, 185, 129, 0.35);
+      --neg-soft: rgba(244, 63, 94, 0.14);
+      --neg-bd: rgba(244, 63, 94, 0.35);
+      --warn: #fbbf24;
+      --c-ma5: #fbbf24;
+      --c-ma25: #60a5fa;
+      --c-ma75: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+    }
+    body { padding-bottom: 72px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+
+    #dj-crypto-header {
+      position: sticky;
+      top: 0;
+      z-index: 9990;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .cr-row1 {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cr-brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    html[data-bg="dark"] .cr-brand-mark { color: #0b1120; }
+    .cr-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cr-nav::-webkit-scrollbar { display: none; }
+    .cr-nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 18px 12px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-nav-link:hover { color: var(--text); }
+    .cr-nav-link.active {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+    .cr-nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+    .cr-stock-return {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-stock-return:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .cr-bgbar {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .cr-bgbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cr-bgbtn:hover { color: var(--text); }
+    .cr-bgbtn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.08);
+    }
+    html[data-bg="dark"] .cr-bgbtn.active {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    .cr-row2 {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .cr-row2-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .cr-bc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cr-bc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .cr-bc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .cr-bc-cur {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 0;
+      min-width: 0;
+    }
+    .masthead {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .masthead h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .masthead p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    section.block {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    section.block h2 {
+      margin: 0 0 8px;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .sec-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(12, 21, 20, 0.07);
+    }
+    html[data-bg="dark"] .seg-btn.active {
+      background: #1e293b;
+      color: var(--accent);
+    }
+    .ctrl-select, .ctrl-search {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-height: 36px;
+      outline: none;
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-select:focus, .ctrl-search:focus {
+      border-color: var(--accent);
+    }
+    .hairline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .hl-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .hl-cell:last-child { border-right: none; }
+    .hl-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hl-value {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .hl-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-stage {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .chart-legend-bottom {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      justify-content: center;
+    }
+    .toolbar-end {
+      justify-content: flex-end;
+    }
+    .rule-diagram-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .rule-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .rule-step-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .rule-step-cell:last-child { border-right: none; }
+    .rule-step-cell h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rule-step-cell p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .rule-step-cell strong {
+      color: var(--text);
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .leg-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .leg-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: var(--text-sm);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface); }
+    tbody tr.selectable-row { cursor: pointer; }
+    tbody tr.active-row td { background: var(--accent-soft); }
+    .num { text-align: right; white-space: nowrap; }
+    .st-cell {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-win {
+      background: var(--pos-soft);
+      color: var(--pos);
+      border: 1px solid var(--pos-bd);
+    }
+    .st-loss {
+      background: var(--neg-soft);
+      color: var(--neg);
+      border: 1px solid var(--neg-bd);
+    }
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: var(--text-body);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .primary-cta:hover { background: var(--accent-hover); }
+    html[data-bg="dark"] .primary-cta { color: #0b1120; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    @media (max-width: 1040px) {
+      .cr-row1 { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+      .cr-nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 4px; }
+      .cr-nav-link { padding: 10px 10px; }
+      .cr-row2-in { padding: 7px 18px; }
+      .hairline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hl-cell { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 760px) {
+      .rule-steps-grid { grid-template-columns: 1fr; }
+      .rule-step-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .rule-step-cell:last-child { border-bottom: none; }
+      #dj-crypto-header { position: static; }
+      .wrap { padding: 20px 16px 0; }
+      .cr-row1 { padding: 10px 14px; gap: 8px 10px; }
+      .cr-brand { font-size: 1rem; gap: 8px; }
+      .cr-bgbar { max-width: 100%; }
+      .cr-bgbtn { padding: 4px 7px; }
+      .cr-nav { flex-wrap: wrap; overflow-x: visible; gap: 4px 6px; }
+      .cr-nav-link { padding: 8px 8px; }
+      .cr-nav-divider { display: none; }
+      .cr-row2-in { padding: 7px 14px; }
+      .hairline-grid { grid-template-columns: 1fr; }
+      .hl-cell { border-right: none; }
+      .hl-cell:last-child { border-bottom: none; }
+      .chart-stage { padding: 14px; min-width: 0; max-width: 100%; }
+      .seg-btn { white-space: normal; text-align: center; padding: 6px 9px; }
+      .ctrl-pair { width: 100%; min-width: 0; }
+      .ctrl-select, .ctrl-search { max-width: 100%; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="dj-crypto-header">
+    <div class="cr-row1">
+      <a class="cr-brand" href="/crypto/" data-rel-home="1">
+        <span class="cr-brand-mark">CR</span>
+        <span>Dongju CRYPTO Lab</span>
+      </a>
+      <nav class="cr-nav" aria-label="암호화폐 연구 네비게이션">
+        <a class="cr-nav-link" href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+        <a class="cr-nav-link active" href="/crypto/bj-bot-3commas/" data-rel-bjbot="1">3Commas Bj Bot 시총10 최적화</a>
+        <a class="cr-nav-link" href="/crypto/testa-btc-1d/" data-rel-testa="1">테스타 3이평선 BTC 백테스트</a>
+        <span class="cr-nav-divider" aria-hidden="true"></span>
+        <a class="cr-stock-return" href="/dj-qunt/#algo">미국주식 퀀트 홈 ↗</a>
+      </nav>
+      <div class="cr-bgbar" role="group" aria-label="배경색 변경">
+        <button type="button" class="cr-bgbtn active" data-bg-mode="white" onclick="setCryptoBg('white', this)">화이트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="warm" onclick="setCryptoBg('warm', this)">웜톤</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="soft" onclick="setCryptoBg('soft', this)">소프트</button>
+        <button type="button" class="cr-bgbtn" data-bg-mode="dark" onclick="setCryptoBg('dark', this)">다크</button>
+      </div>
+    </div>
+    <div class="cr-row2">
+      <div class="cr-row2-in">
+        <div class="cr-bc">
+          <a href="/crypto/" data-rel-home="1">암호화폐 연구 홈</a>
+          <span>›</span>
+          <span class="cr-bc-cur">시총 Top 10 티커 비교</span>
+        </div>
+        <div>24시간 암호화폐 현물 · 무기한 선물 전용 검증 영역 (미국주식 데이터 비혼입)</div>
+      </div>
+    </div>
+  </header>
+  <style>
+    .bj-subnav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .bj-subnav-in {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .bj-menu-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 0;
+    }
+    .bj-menu-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-menu-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+    .bj-menu-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .bj-ticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      font-size: var(--text-sm);
+    }
+    .bj-ticker-lbl {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .bj-tk-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-tk-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .bj-tk-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    html[data-bg="dark"] .bj-tk-link.active {
+      color: #0b1120;
+    }
+    .bj-coinsub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .bj-coinsub-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      white-space: nowrap;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bj-coinsub-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .bj-coinsub-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .workbench-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .nav-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .nav-card-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 18px;
+      color: var(--text);
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .nav-card h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .nav-card p {
+      margin: 0 0 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .nav-card-go {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+      max-width: 100%;
+    }
+    .dual-grid > *, .trap-item > *, .nav-card-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    section.block, .table-wrap, .code-stage, .chart-stage, .hm-grid-wrap {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .panel-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .panel-box h3 {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .panel-box p {
+      margin: 0 0 12px;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* TradingView Bj Bot > 인풋 1:1 Replica */
+    .tv-sheet {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .tv-tf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 13px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .tv-tf-main {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-tf-val {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .tv-tf-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-dialog-head {
+      padding: 14px 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .tv-dialog-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .tv-dialog-title strong {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tv-dialog-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tv-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .tv-tab {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0 2px 9px;
+      border-bottom: 2px solid transparent;
+    }
+    .tv-tab.active {
+      color: var(--text);
+      font-weight: 800;
+      border-bottom-color: var(--text);
+    }
+    .tv-body {
+      padding: 16px 20px 20px;
+    }
+    .tv-group-hdr {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .tv-group-hdr:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .tv-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 7px 0;
+    }
+    .tv-check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-chk {
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+    }
+    .tv-chk.checked {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+    .tv-chk.changed {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .tv-chk.checked.changed {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-bg="dark"] .tv-chk.checked.changed {
+      color: #0b1120;
+    }
+    .tv-input-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.15fr) minmax(120px, 0.85fr) minmax(130px, 1fr);
+      align-items: center;
+      gap: 8px 14px;
+      padding: 6px 0;
+    }
+    .tv-input-row.inactive {
+      opacity: 0.62;
+    }
+    .tv-lbl {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tv-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--text);
+      font-size: var(--text-body);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-box.changed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tv-caret {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .tv-diff-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .tv-diff-note.changed {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tv-prop-strip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: var(--text-sm);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    .tv-prop-strip strong {
+      color: var(--text);
+    }
+
+    .hm-grid-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+    .hm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 640px;
+    }
+    .hm-table th, .hm-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+    .hm-table th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hm-cell-best {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      font-weight: 800;
+    }
+    .trap-list {
+      border-top: 1px solid var(--border);
+    }
+    .trap-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px 24px;
+      align-items: start;
+    }
+    .trap-item h3 {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .trap-item p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+    .trap-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tm-col {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+    }
+    .tm-col:last-child { border-right: none; }
+    .tm-lbl {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tm-val {
+      font-size: var(--text-body);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-stage {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .code-pre {
+      margin: 0;
+      padding: 18px 20px;
+      max-height: 560px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--card);
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    .hover-readout {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 22px;
+    }
+    .open-link {
+      color: var(--accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .sub-sep {
+      color: var(--border-strong);
+      margin: 0 5px;
+    }
+    @media (max-width: 1020px) {
+      .nav-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dual-grid { grid-template-columns: 1fr; }
+      .trap-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .bj-subnav-in { padding: 0 14px; }
+      .nav-card-grid, .nav-card-grid.cols-2 { grid-template-columns: 1fr; }
+      .trap-metrics { grid-template-columns: 1fr; }
+      .tm-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .tm-col:last-child { border-bottom: none; }
+      .tv-body { padding: 14px; }
+      .tv-tf-banner { padding: 11px 14px; }
+      .tv-dialog-head { padding: 12px 14px 0; }
+      .tv-input-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+      .tv-input-row:last-child { border-bottom: none; }
+      .tv-diff-note { text-align: left; }
+    }
+  </style>
+  <div class="bj-subnav" aria-label="Bj Bot 섹션 및 시총 10개 티커 네비게이션">
+    <div class="bj-subnav-in">
+      <div class="bj-menu-row">
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/" data-bj-route="overview">시총 10대 코인 최적 인풋 종합</a>
+        <a class="bj-menu-link active" href="/crypto/bj-bot-3commas/tickers/" data-bj-route="tickers">10개 티커 타임프레임 비교</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/pine-script/" data-bj-route="pine">버그 수정 전·후 · Pine v5 코드</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/heatmaps/" data-bj-route="heatmaps">과적합 · 9x9 히트맵</a>
+        <a class="bj-menu-link" href="/crypto/bj-bot-3commas/macro-shield/" data-bj-route="macro">전쟁 · 관세 · 금리 대응</a>
+      </div>
+      <div class="bj-ticker-row">
+        <span class="bj-ticker-lbl">코인 티커별 구분:</span>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/btc/" data-bj-ticker="btc">BTC</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/eth/" data-bj-ticker="eth">ETH</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/bnb/" data-bj-ticker="bnb">BNB</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/xrp/" data-bj-ticker="xrp">XRP</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/sol/" data-bj-ticker="sol">SOL</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/trx/" data-bj-ticker="trx">TRX</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/doge/" data-bj-ticker="doge">DOGE</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/ada/" data-bj-ticker="ada">ADA</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/link/" data-bj-ticker="link">LINK</a>
+        <a class="bj-tk-link" href="/crypto/bj-bot-3commas/tickers/avax/" data-bj-ticker="avax">AVAX</a>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="masthead">
+      <h1>시총 Top 10 티커별 타임프레임 · 버그 전후 · 롱숏 통합 vs 분리 비교</h1>
+      <p>타임프레임(4H · 1D · 1H)을 바꿔가며 10개 코인 각각의 롱+숏 통합, 버그 수정 최고값, 롱 단독, 숏 단독, 롱·숏 비대칭 분리(100%), 독립 2차트(50:50) 수익률을 한눈에 비교하고 코인별 하위 페이지로 이동할 수 있습니다.</p>
+    </div>
+
+    <div class="workbench-bar">
+      <div class="ctrl-row">
+        <span class="ctrl-label">차트 시간</span>
+        <div class="seg-group" id="tkTfGroup">
+          <button type="button" class="seg-btn active" onclick="setTkTf('4h', this)">4시간봉 (4H)</button>
+          <button type="button" class="seg-btn" onclick="setTkTf('1d', this)">일봉 (1D)</button>
+          <button type="button" class="seg-btn" onclick="setTkTf('1h', this)">1시간봉 (1H)</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">선정 기준</span>
+        <div class="seg-group" id="tkTierGroup">
+          <button type="button" class="seg-btn active" onclick="setTkTier('max_return', this)">최고 수익률 1위</button>
+          <button type="button" class="seg-btn" onclick="setTkTier('oos_verified', this)">과적합 방지 (Train+OOS 통과)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>코인 티커</th>
+            <th class="num">TV 기본값</th>
+            <th class="num">롱+숏 통합 (원본 / 버그수정)</th>
+            <th class="num">롱 단독 (전체 / 이평선)</th>
+            <th class="num">숏 단독 (전체 / 이평선)</th>
+            <th class="num">비대칭 분리 100% (버그수정)</th>
+            <th class="num">하위 구분 페이지</th>
+          </tr>
+        </thead>
+        <tbody id="tkMatrixBody"></tbody>
+      </table>
+    </div>
+    <footer>
+      본 내용은 투자 유도글이 아닌, 전동주 개인 연구에 대한 내용입니다.
+    </footer>
+  </main>
+  <script>
+    function applyLocalLinks() {
+      if (location.protocol !== 'file:') return;
+      const upCrypto = '../../';
+      const upBj = '../';
+      document.querySelectorAll('[data-rel-home="1"]').forEach(a => a.setAttribute('href', upCrypto + 'index.html'));
+      document.querySelectorAll('[data-rel-bjbot="1"]').forEach(a => a.setAttribute('href', upBj + 'index.html'));
+      document.querySelectorAll('[data-rel-testa="1"]').forEach(a => a.setAttribute('href', upCrypto + 'testa-btc-1d/index.html'));
+      const routeMap = {
+        overview: upBj + 'index.html',
+        tickers: upBj + 'tickers/index.html',
+        heatmaps: upBj + 'heatmaps/index.html',
+        macro: upBj + 'macro-shield/index.html',
+        pine: upBj + 'pine-script/index.html'
+      };
+      document.querySelectorAll('[data-bj-route]').forEach(a => {
+        const k = a.getAttribute('data-bj-route');
+        if (routeMap[k]) a.setAttribute('href', routeMap[k]);
+      });
+      document.querySelectorAll('[data-bj-ticker]').forEach(a => {
+        const sl = a.getAttribute('data-bj-ticker');
+        a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+      });
+      document.querySelectorAll('[data-bj-ticker-sub]').forEach(a => {
+        const raw = a.getAttribute('data-bj-ticker-sub') || '';
+        const parts = raw.split(':');
+        if (parts.length !== 2) return;
+        const sl = parts[0], sub = parts[1];
+        if (sub === 'overview') a.setAttribute('href', upBj + 'tickers/' + sl + '/index.html');
+        else a.setAttribute('href', upBj + 'tickers/' + sl + '/' + sub + '/index.html');
+      });
+    }
+    function fmtPct(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+    function fmt1(v, plus = true) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return 'N/A';
+      const n = Number(v);
+      return (plus && n > 0 ? '+' : '') + n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    }
+    function clsPnL(v) { return Number(v) >= 0 ? 'pos' : 'neg'; }
+    function modeLabel(m) {
+      const map = {
+        unified_ls: '롱+숏 통합',
+        long_only: '롱 전용 단독',
+        short_only: '숏 전용 단독',
+        split_asym_100: '롱·숏 비대칭 분리 (100%)',
+        split_dual_50_50: '롱·숏 독립 2차트 (50:50)'
+      };
+      return map[m] || m;
+    }
+    function timeFilterLabel(p) {
+      if (!p || !p.use_time_filter) return 'OFF (24시간 진입)';
+      const m = p.time_filter_mode || 'tv_default';
+      if (m === 'weekend') return 'ON (토·일 UTC 진입 차단)';
+      if (m === 'us_macro') return 'ON (미국지표 12-16 UTC 차단)';
+      return 'ON (TV 기본 0000-0300 차단)';
+    }
+    function themeColors() {
+      const mode = document.documentElement.getAttribute('data-bg') || 'white';
+      const isDark = mode === 'dark';
+      return {
+        isDark,
+        plotBg: isDark ? '#0b1120' : (mode === 'warm' ? '#fcfbf9' : (mode === 'soft' ? '#f8fafc' : '#ffffff')),
+        grid: isDark ? '#1e293b' : '#edf1f2',
+        axis: isDark ? '#94a3b8' : '#5b6b6a',
+        text: isDark ? '#f1f5f9' : '#0c1514',
+        tierB: isDark ? '#34d399' : '#0d5c4d',
+        tierC: isDark ? '#60a5fa' : '#2563eb',
+        tierD: isDark ? '#fbbf24' : '#d97706',
+        tierA: isDark ? '#fb7185' : '#be123c',
+        bh: isDark ? '#64748b' : '#94a3b8',
+        oosBand: isDark ? 'rgba(52, 211, 153, 0.08)' : 'rgba(13, 92, 77, 0.06)',
+        crosshair: isDark ? '#475569' : '#94a3b8'
+      };
+    }
+    function setCryptoBg(mode) {
+      if (mode === 'white') document.documentElement.removeAttribute('data-bg');
+      else document.documentElement.setAttribute('data-bg', mode);
+      document.querySelectorAll('#dj-crypto-header .cr-bgbtn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-bg-mode') === mode);
+      });
+      try { localStorage.setItem('dj_crypto_bg', mode); } catch (e) {}
+      if (typeof onThemeSync === 'function') onThemeSync();
+    }
+
+    const TK_ROWS = [{"symbol":"BTCUSDT","slug":"btc","short":"BTC","name":"Bitcoin","tier":"대형주 Tier 1","bh":-24.84,"by_tf":{"1d":{"tv_def":-50.44,"max_return":{"uni":{"ret":2618.98,"oos":174.28,"mdd":36.11,"fix_best":2618.98,"fix10k":368.65,"ma":"WMA(8)/HMA(21)"},"long":{"ret":460.01,"ma":"VWMA(34)/SMA(144)"},"short":{"ret":250.98,"ma":"SMA(34)/DEMA(144)"},"asym":{"ret":2126.08,"oos":33.85,"mdd":34.3},"dual":{"ret":355.49,"mdd":17.06}},"oos_verified":{"uni":{"ret":2618.98,"oos":174.28,"mdd":36.11,"fix_best":2618.98,"fix10k":368.65,"ma":"WMA(8)/HMA(21)"},"long":{"ret":387.37,"ma":"VWMA(34)/SMA(144)"},"short":{"ret":89.41,"ma":"T3(34)/HEMA(144)"},"asym":{"ret":804.03,"oos":20.38,"mdd":28.14},"dual":{"ret":238.39,"mdd":20.28}}},"4h":{"tv_def":42.34,"max_return":{"uni":{"ret":1440.12,"oos":220.54,"mdd":52.54,"fix_best":1440.12,"fix10k":320.79,"ma":"DEMA(25)/HMA(100)"},"long":{"ret":323.83,"ma":"DEMA(34)/WMA(144)"},"short":{"ret":566.96,"ma":"EMA(13)/DEMA(55)"},"asym":{"ret":2332.24,"oos":243.34,"mdd":21.13},"dual":{"ret":445.4,"mdd":12.66}},"oos_verified":{"uni":{"ret":1440.12,"oos":220.54,"mdd":52.54,"fix_best":1440.12,"fix10k":320.79,"ma":"DEMA(25)/HMA(100)"},"long":{"ret":247.94,"ma":"DEMA(34)/WMA(144)"},"short":{"ret":566.96,"ma":"EMA(13)/DEMA(55)"},"asym":{"ret":2583.06,"oos":221.45,"mdd":22.89},"dual":{"ret":407.45,"mdd":13.23}}},"1h":{"tv_def":-77.02,"max_return":{"uni":{"ret":672.29,"oos":74.68,"mdd":27.56,"fix_best":672.29,"fix10k":244.89,"ma":"VWMA(34)/DEMA(144)"},"long":{"ret":292.13,"ma":"EMA(34)/HMA(144)"},"short":{"ret":177.56,"ma":"HEMA(21)/DEMA(55)"},"asym":{"ret":363.66,"oos":82.34,"mdd":27.55},"dual":{"ret":234.84,"mdd":26.08}},"oos_verified":{"uni":{"ret":672.29,"oos":74.68,"mdd":27.56,"fix_best":86.1,"fix10k":244.89,"ma":"VWMA(34)/DEMA(144)"},"long":{"ret":188.39,"ma":"WMA(34)/T3(144)"},"short":{"ret":94.92,"ma":"VWMA(50)/HEMA(200)"},"asym":{"ret":457.04,"oos":46.37,"mdd":34.87},"dual":{"ret":141.65,"mdd":18.92}}}}},{"symbol":"ETHUSDT","slug":"eth","short":"ETH","name":"Ethereum","tier":"대형주 Tier 1","bh":-63.03,"by_tf":{"1d":{"tv_def":-28.15,"max_return":{"uni":{"ret":3841.37,"oos":486.2,"mdd":44.49,"fix_best":3841.37,"fix10k":491.13,"ma":"SMA(13)/VWMA(55)"},"long":{"ret":777.25,"ma":"WMA(21)/DEMA(89)"},"short":{"ret":782.23,"ma":"HEMA(21)/EMA(55)"},"asym":{"ret":7309.3,"oos":572.56,"mdd":39.8},"dual":{"ret":779.74,"mdd":21.23}},"oos_verified":{"uni":{"ret":3841.37,"oos":486.2,"mdd":44.49,"fix_best":3053.12,"fix10k":491.13,"ma":"SMA(13)/VWMA(55)"},"long":{"ret":731.99,"ma":"WMA(21)/DEMA(89)"},"short":{"ret":730.43,"ma":"SMA(21)/EMA(55)"},"asym":{"ret":8724.62,"oos":507.4,"mdd":28.44},"dual":{"ret":731.21,"mdd":21.9}}},"4h":{"tv_def":-61.19,"max_return":{"uni":{"ret":5185.43,"oos":689.77,"mdd":39.45,"fix_best":5185.43,"fix10k":496.17,"ma":"EMA(8)/SMA(26)"},"long":{"ret":608.48,"ma":"WMA(18)/DEMA(50)"},"short":{"ret":453.81,"ma":"SMA(21)/HMA(50)"},"asym":{"ret":3601.52,"oos":372.8,"mdd":35.24},"dual":{"ret":523.38,"mdd":21.83}},"oos_verified":{"uni":{"ret":5185.43,"oos":689.77,"mdd":39.45,"fix_best":5185.43,"fix10k":496.17,"ma":"EMA(8)/SMA(26)"},"long":{"ret":455.17,"ma":"WMA(34)/HEMA(144)"},"short":{"ret":364.82,"ma":"SMA(18)/HMA(50)"},"asym":{"ret":2319.7,"oos":516.86,"mdd":31.93},"dual":{"ret":413.05,"mdd":22.2}}},"1h":{"tv_def":-3.57,"max_return":{"uni":{"ret":491.95,"oos":96.85,"mdd":64.04,"fix_best":491.95,"fix10k":260.38,"ma":"HMA(8)/EMA(26)"},"long":{"ret":269.68,"ma":"VWMA(34)/DEMA(144)"},"short":{"ret":446.02,"ma":"SMA(34)/DEMA(144)"},"asym":{"ret":1660.91,"oos":171.45,"mdd":40.52},"dual":{"ret":357.85,"mdd":26.19}},"oos_verified":{"uni":{"ret":422.5,"oos":92.29,"mdd":35.68,"fix_best":388.37,"fix10k":209.96,"ma":"SMA(34)/T3(144)"},"long":{"ret":269.68,"ma":"VWMA(34)/DEMA(144)"},"short":{"ret":349.88,"ma":"EMA(34)/T3(144)"},"asym":{"ret":2347.09,"oos":181.64,"mdd":45.35},"dual":{"ret":309.78,"mdd":21.0}}}}},{"symbol":"BNBUSDT","slug":"bnb","short":"BNB","name":"BNB","tier":"대형주 Tier 1","bh":-3.37,"by_tf":{"1d":{"tv_def":17.24,"max_return":{"uni":{"ret":1005.44,"oos":141.04,"mdd":38.41,"fix_best":1012.49,"fix10k":337.72,"ma":"EMA(21)/VWMA(55)"},"long":{"ret":378.22,"ma":"DEMA(34)/DEMA(144)"},"short":{"ret":652.34,"ma":"T3(21)/VWMA(50)"},"asym":{"ret":1981.17,"oos":287.15,"mdd":27.34},"dual":{"ret":515.28,"mdd":16.99}},"oos_verified":{"uni":{"ret":802.95,"oos":283.65,"mdd":20.22,"fix_best":802.95,"fix10k":257.08,"ma":"VWMA(34)/DEMA(144)"},"long":{"ret":70.49,"ma":"HMA(50)/DEMA(200)"},"short":{"ret":445.7,"ma":"T3(21)/VWMA(50)"},"asym":{"ret":830.34,"oos":149.8,"mdd":9.82},"dual":{"ret":258.09,"mdd":6.99}}},"4h":{"tv_def":-43.48,"max_return":{"uni":{"ret":2362.57,"oos":257.81,"mdd":37.23,"fix_best":2362.57,"fix10k":405.01,"ma":"WMA(34)/HMA(144)"},"long":{"ret":585.86,"ma":"T3(25)/VWMA(100)"},"short":{"ret":332.55,"ma":"WMA(13)/VWMA(55)"},"asym":{"ret":2093.46,"oos":213.04,"mdd":36.0},"dual":{"ret":459.21,"mdd":19.23}},"oos_verified":{"uni":{"ret":2362.57,"oos":257.81,"mdd":37.23,"fix_best":2362.57,"fix10k":405.01,"ma":"WMA(34)/HMA(144)"},"long":{"ret":335.77,"ma":"T3(21)/WMA(89)"},"short":{"ret":190.01,"ma":"SMA(50)/EMA(200)"},"asym":{"ret":1689.82,"oos":292.35,"mdd":25.03},"dual":{"ret":259.09,"mdd":11.82}}},"1h":{"tv_def":-15.0,"max_return":{"uni":{"ret":888.72,"oos":76.37,"mdd":53.09,"fix_best":888.72,"fix10k":283.66,"ma":"HMA(8)/VWMA(26)"},"long":{"ret":444.62,"ma":"WMA(34)/VWMA(144)"},"short":{"ret":136.21,"ma":"T3(34)/VWMA(144)"},"asym":{"ret":882.89,"oos":25.41,"mdd":31.96},"dual":{"ret":290.41,"mdd":30.11}},"oos_verified":{"uni":{"ret":830.7,"oos":125.17,"mdd":56.31,"fix_best":830.7,"fix10k":292.6,"ma":"HMA(34)/VWMA(144)"},"long":{"ret":439.41,"ma":"WMA(34)/VWMA(144)"},"short":{"ret":123.11,"ma":"T3(34)/VWMA(144)"},"asym":{"ret":424.28,"oos":97.71,"mdd":39.76},"dual":{"ret":281.26,"mdd":23.74}}}}},{"symbol":"XRPUSDT","slug":"xrp","short":"XRP","name":"XRP","tier":"고베타 알트 Tier 2","bh":-32.55,"by_tf":{"1d":{"tv_def":-96.96,"max_return":{"uni":{"ret":2146.52,"oos":917.25,"mdd":48.87,"fix_best":2146.52,"fix10k":424.78,"ma":"HEMA(21)/SMA(55)"},"long":{"ret":857.74,"ma":"SMA(18)/T3(50)"},"short":{"ret":1710.99,"ma":"DEMA(5)/HMA(26)"},"asym":{"ret":6692.62,"oos":456.26,"mdd":37.98},"dual":{"ret":1284.37,"mdd":24.11}},"oos_verified":{"uni":{"ret":2146.52,"oos":917.25,"mdd":48.87,"fix_best":2146.52,"fix10k":424.78,"ma":"HEMA(21)/SMA(55)"},"long":{"ret":857.74,"ma":"SMA(18)/T3(50)"},"short":{"ret":1710.99,"ma":"DEMA(5)/HMA(26)"},"asym":{"ret":6692.62,"oos":456.26,"mdd":37.98},"dual":{"ret":1284.37,"mdd":24.11}}},"4h":{"tv_def":-1.97,"max_return":{"uni":{"ret":3318.33,"oos":380.49,"mdd":43.26,"fix_best":4323.48,"fix10k":412.72,"ma":"SMA(21)/DEMA(50)"},"long":{"ret":807.8,"ma":"VWMA(50)/T3(200)"},"short":{"ret":2152.46,"ma":"VWMA(18)/VWMA(50)"},"asym":{"ret":30765.15,"oos":3295.11,"mdd":42.1},"dual":{"ret":1480.13,"mdd":27.0}},"oos_verified":{"uni":{"ret":3318.33,"oos":380.49,"mdd":43.26,"fix_best":2466.39,"fix10k":412.72,"ma":"SMA(21)/DEMA(50)"},"long":{"ret":807.8,"ma":"VWMA(50)/T3(200)"},"short":{"ret":2152.46,"ma":"VWMA(18)/VWMA(50)"},"asym":{"ret":30765.15,"oos":3295.11,"mdd":42.1},"dual":{"ret":1480.13,"mdd":27.0}}},"1h":{"tv_def":-28.68,"max_return":{"uni":{"ret":3391.6,"oos":829.76,"mdd":47.82,"fix_best":3391.6,"fix10k":441.36,"ma":"VWMA(25)/SMA(100)"},"long":{"ret":323.48,"ma":"HMA(34)/T3(144)"},"short":{"ret":1394.85,"ma":"SMA(21)/DEMA(55)"},"asym":{"ret":1783.35,"oos":1009.2,"mdd":50.28},"dual":{"ret":859.16,"mdd":35.91}},"oos_verified":{"uni":{"ret":3391.6,"oos":829.76,"mdd":47.82,"fix_best":3391.6,"fix10k":441.36,"ma":"VWMA(25)/SMA(100)"},"long":{"ret":219.52,"ma":"SMA(50)/VWMA(200)"},"short":{"ret":1394.85,"ma":"SMA(21)/DEMA(55)"},"asym":{"ret":900.63,"oos":337.85,"mdd":57.61},"dual":{"ret":807.18,"mdd":32.45}}}}},{"symbol":"SOLUSDT","slug":"sol","short":"SOL","name":"Solana","tier":"고베타 알트 Tier 2","bh":-62.52,"by_tf":{"1d":{"tv_def":-66.6,"max_return":{"uni":{"ret":7556.66,"oos":225.09,"mdd":63.85,"fix_best":7556.66,"fix10k":766.33,"ma":"DEMA(13)/SMA(34)"},"long":{"ret":1155.98,"ma":"DEMA(34)/DEMA(144)"},"short":{"ret":794.9,"ma":"VWMA(10)/VWMA(34)"},"asym":{"ret":9254.04,"oos":212.62,"mdd":50.31},"dual":{"ret":975.44,"mdd":29.26}},"oos_verified":{"uni":{"ret":6941.28,"oos":440.93,"mdd":41.47,"fix_best":8719.53,"fix10k":545.73,"ma":"DEMA(13)/SMA(34)"},"long":{"ret":542.62,"ma":"WMA(34)/DEMA(144)"},"short":{"ret":794.9,"ma":"VWMA(10)/VWMA(34)"},"asym":{"ret":5650.78,"oos":173.39,"mdd":36.12},"dual":{"ret":668.76,"mdd":23.22}}},"4h":{"tv_def":258.83,"max_return":{"uni":{"ret":10411.51,"oos":150.04,"mdd":36.47,"fix_best":10411.51,"fix10k":740.75,"ma":"WMA(21)/SMA(55)"},"long":{"ret":2278.14,"ma":"VWMA(13)/DEMA(55)"},"short":{"ret":1414.28,"ma":"VWMA(14)/VWMA(50)"},"asym":{"ret":46416.29,"oos":162.47,"mdd":56.29},"dual":{"ret":1846.21,"mdd":40.84}},"oos_verified":{"uni":{"ret":8283.84,"oos":211.27,"mdd":41.84,"fix_best":8283.84,"fix10k":556.91,"ma":"WMA(21)/SMA(50)"},"long":{"ret":1772.46,"ma":"VWMA(25)/DEMA(75)"},"short":{"ret":1211.07,"ma":"VWMA(14)/VWMA(50)"},"asym":{"ret":24032.74,"oos":526.02,"mdd":29.26},"dual":{"ret":1491.76,"mdd":16.68}}},"1h":{"tv_def":30.45,"max_return":{"uni":{"ret":13576.35,"oos":131.02,"mdd":61.93,"fix_best":13576.35,"fix10k":697.59,"ma":"HEMA(34)/T3(144)"},"long":{"ret":718.88,"ma":"SMA(34)/T3(144)"},"short":{"ret":742.29,"ma":"T3(50)/T3(200)"},"asym":{"ret":4084.05,"oos":19.63,"mdd":45.62},"dual":{"ret":730.58,"mdd":24.56}},"oos_verified":{"uni":{"ret":8060.28,"oos":270.98,"mdd":49.46,"fix_best":8060.28,"fix10k":547.93,"ma":"HEMA(34)/T3(144)"},"long":{"ret":467.55,"ma":"WMA(34)/T3(144)"},"short":{"ret":742.29,"ma":"T3(50)/T3(200)"},"asym":{"ret":4249.4,"oos":262.62,"mdd":48.9},"dual":{"ret":604.92,"mdd":23.41}}}}},{"symbol":"TRXUSDT","slug":"trx","short":"TRX","name":"TRON","tier":"대형주 Tier 1","bh":167.48,"by_tf":{"1d":{"tv_def":-65.54,"max_return":{"uni":{"ret":771.51,"oos":25.01,"mdd":41.0,"fix_best":923.25,"fix10k":260.7,"ma":"HEMA(10)/VWMA(34)"},"long":{"ret":1313.13,"ma":"SMA(14)/SMA(50)"},"short":{"ret":150.12,"ma":"HEMA(25)/VWMA(75)"},"asym":{"ret":2210.87,"oos":274.01,"mdd":23.67},"dual":{"ret":731.63,"mdd":15.19}},"oos_verified":{"uni":{"ret":488.78,"oos":95.87,"mdd":28.97,"fix_best":488.78,"fix10k":219.52,"ma":"HEMA(21)/DEMA(55)"},"long":{"ret":1313.13,"ma":"SMA(14)/SMA(50)"},"short":{"ret":103.5,"ma":"T3(25)/VWMA(75)"},"asym":{"ret":1245.93,"oos":189.96,"mdd":23.67},"dual":{"ret":708.32,"mdd":16.45}}},"4h":{"tv_def":-54.05,"max_return":{"uni":{"ret":848.52,"oos":284.09,"mdd":39.41,"fix_best":863.97,"fix10k":281.54,"ma":"HMA(21)/HMA(55)"},"long":{"ret":1663.15,"ma":"EMA(21)/DEMA(55)"},"short":{"ret":84.77,"ma":"T3(34)/WMA(144)"},"asym":{"ret":1539.06,"oos":186.68,"mdd":37.12},"dual":{"ret":873.96,"mdd":23.74}},"oos_verified":{"uni":{"ret":754.77,"oos":79.89,"mdd":33.66,"fix_best":754.77,"fix10k":282.3,"ma":"EMA(18)/DEMA(50)"},"long":{"ret":1036.19,"ma":"EMA(18)/DEMA(50)"},"short":{"ret":61.82,"ma":"T3(34)/WMA(144)"},"asym":{"ret":1644.97,"oos":154.32,"mdd":33.66},"dual":{"ret":549.0,"mdd":18.38}}},"1h":{"tv_def":-64.77,"max_return":{"uni":{"ret":954.05,"oos":61.37,"mdd":37.45,"fix_best":954.05,"fix10k":287.69,"ma":"VWMA(21)/DEMA(55)"},"long":{"ret":809.33,"ma":"DEMA(21)/DEMA(89)"},"short":{"ret":39.77,"ma":"HEMA(34)/DEMA(144)"},"asym":{"ret":720.82,"oos":110.38,"mdd":57.06},"dual":{"ret":423.64,"mdd":26.53}},"oos_verified":{"uni":{"ret":854.28,"oos":150.21,"mdd":38.1,"fix_best":854.28,"fix10k":286.79,"ma":"VWMA(21)/DEMA(55)"},"long":{"ret":613.94,"ma":"T3(13)/HMA(50)"},"short":{"ret":39.77,"ma":"HEMA(34)/DEMA(144)"},"asym":{"ret":1054.11,"oos":59.81,"mdd":31.32},"dual":{"ret":326.86,"mdd":18.64}}}}},{"symbol":"DOGEUSDT","slug":"doge","short":"DOGE","name":"Dogecoin","tier":"고베타 알트 Tier 2","bh":-79.06,"by_tf":{"1d":{"tv_def":-48.17,"max_return":{"uni":{"ret":3682.91,"oos":211.65,"mdd":55.8,"fix_best":4353.76,"fix10k":652.37,"ma":"SMA(14)/DEMA(50)"},"long":{"ret":432.86,"ma":"T3(34)/SMA(144)"},"short":{"ret":2261.97,"ma":"T3(13)/DEMA(34)"},"asym":{"ret":14214.6,"oos":533.79,"mdd":58.07},"dual":{"ret":1347.42,"mdd":34.18}},"oos_verified":{"uni":{"ret":3682.91,"oos":211.65,"mdd":55.8,"fix_best":4353.76,"fix10k":652.37,"ma":"SMA(14)/DEMA(50)"},"long":{"ret":430.12,"ma":"VWMA(18)/T3(50)"},"short":{"ret":2261.97,"ma":"T3(13)/DEMA(34)"},"asym":{"ret":15182.44,"oos":1251.37,"mdd":48.72},"dual":{"ret":1346.05,"mdd":34.85}}},"4h":{"tv_def":-21.2,"max_return":{"uni":{"ret":6205.1,"oos":306.37,"mdd":48.55,"fix_best":6205.1,"fix10k":529.75,"ma":"T3(14)/WMA(50)"},"long":{"ret":1140.13,"ma":"WMA(21)/VWMA(55)"},"short":{"ret":2317.42,"ma":"SMA(21)/DEMA(50)"},"asym":{"ret":9778.77,"oos":898.83,"mdd":34.08},"dual":{"ret":1728.77,"mdd":18.32}},"oos_verified":{"uni":{"ret":6205.1,"oos":306.37,"mdd":48.55,"fix_best":4563.32,"fix10k":529.75,"ma":"T3(14)/WMA(50)"},"long":{"ret":1140.13,"ma":"WMA(21)/VWMA(55)"},"short":{"ret":2317.42,"ma":"SMA(21)/DEMA(50)"},"asym":{"ret":8276.43,"oos":1033.21,"mdd":29.12},"dual":{"ret":1728.77,"mdd":18.32}}},"1h":{"tv_def":-62.09,"max_return":{"uni":{"ret":4902.23,"oos":232.0,"mdd":46.83,"fix_best":4902.23,"fix10k":525.09,"ma":"HEMA(14)/HMA(55)"},"long":{"ret":846.01,"ma":"HEMA(50)/VWMA(200)"},"short":{"ret":1338.69,"ma":"T3(34)/EMA(144)"},"asym":{"ret":11057.18,"oos":665.57,"mdd":50.8},"dual":{"ret":1092.35,"mdd":32.92}},"oos_verified":{"uni":{"ret":4902.23,"oos":232.0,"mdd":46.83,"fix_best":4902.23,"fix10k":525.09,"ma":"HEMA(14)/HMA(55)"},"long":{"ret":846.01,"ma":"HEMA(50)/VWMA(200)"},"short":{"ret":1203.37,"ma":"T3(34)/EMA(144)"},"asym":{"ret":9095.12,"oos":682.68,"mdd":44.01},"dual":{"ret":1024.69,"mdd":26.54}}}}},{"symbol":"ADAUSDT","slug":"ada","short":"ADA","name":"Cardano","tier":"고베타 알트 Tier 2","bh":-94.19,"by_tf":{"1d":{"tv_def":228.06,"max_return":{"uni":{"ret":1918.56,"oos":593.79,"mdd":52.43,"fix_best":2664.33,"fix10k":392.85,"ma":"HEMA(34)/SMA(144)"},"long":{"ret":460.41,"ma":"VWMA(34)/VWMA(144)"},"short":{"ret":3271.48,"ma":"T3(5)/HMA(18)"},"asym":{"ret":8423.36,"oos":1778.75,"mdd":49.28},"dual":{"ret":1865.95,"mdd":42.14}},"oos_verified":{"uni":{"ret":1918.56,"oos":593.79,"mdd":52.43,"fix_best":1275.46,"fix10k":392.85,"ma":"HEMA(34)/SMA(144)"},"long":{"ret":367.37,"ma":"VWMA(34)/VWMA(144)"},"short":{"ret":2805.63,"ma":"T3(5)/HMA(18)"},"asym":{"ret":14287.6,"oos":740.68,"mdd":36.22},"dual":{"ret":1586.5,"mdd":28.42}}},"4h":{"tv_def":77.54,"max_return":{"uni":{"ret":6419.97,"oos":635.66,"mdd":61.19,"fix_best":7331.87,"fix10k":565.87,"ma":"VWMA(8)/T3(26)"},"long":{"ret":342.98,"ma":"EMA(25)/T3(100)"},"short":{"ret":4527.69,"ma":"EMA(13)/HEMA(55)"},"asym":{"ret":30131.34,"oos":1249.04,"mdd":43.68},"dual":{"ret":2435.33,"mdd":27.63}},"oos_verified":{"uni":{"ret":4973.92,"oos":411.57,"mdd":56.6,"fix_best":2609.09,"fix10k":491.99,"ma":"VWMA(8)/T3(26)"},"long":{"ret":215.79,"ma":"SMA(34)/T3(144)"},"short":{"ret":3417.38,"ma":"EMA(13)/HEMA(55)"},"asym":{"ret":17141.16,"oos":793.5,"mdd":30.19},"dual":{"ret":1816.59,"mdd":24.15}}},"1h":{"tv_def":-79.01,"max_return":{"uni":{"ret":2717.37,"oos":517.95,"mdd":58.16,"fix_best":2717.37,"fix10k":508.65,"ma":"WMA(34)/T3(144)"},"long":{"ret":180.86,"ma":"SMA(34)/T3(144)"},"short":{"ret":1974.04,"ma":"EMA(8)/DEMA(26)"},"asym":{"ret":2233.56,"oos":276.57,"mdd":52.23},"dual":{"ret":1077.45,"mdd":35.49}},"oos_verified":{"uni":{"ret":2665.06,"oos":498.3,"mdd":57.75,"fix_best":2665.06,"fix10k":506.73,"ma":"WMA(34)/T3(144)"},"long":{"ret":173.75,"ma":"SMA(34)/T3(144)"},"short":{"ret":1974.04,"ma":"EMA(8)/DEMA(26)"},"asym":{"ret":2174.84,"oos":244.98,"mdd":50.59},"dual":{"ret":1073.89,"mdd":33.08}}}}},{"symbol":"LINKUSDT","slug":"link","short":"LINK","name":"Chainlink","tier":"고베타 알트 Tier 2","bh":-72.07,"by_tf":{"1d":{"tv_def":-51.12,"max_return":{"uni":{"ret":2819.16,"oos":103.7,"mdd":47.7,"fix_best":2819.16,"fix10k":440.77,"ma":"WMA(5)/DEMA(26)"},"long":{"ret":770.2,"ma":"T3(34)/WMA(144)"},"short":{"ret":976.26,"ma":"DEMA(21)/DEMA(55)"},"asym":{"ret":5895.31,"oos":1385.98,"mdd":44.56},"dual":{"ret":873.23,"mdd":26.43}},"oos_verified":{"uni":{"ret":1995.47,"oos":334.25,"mdd":43.0,"fix_best":1884.24,"fix10k":374.73,"ma":"DEMA(21)/DEMA(50)"},"long":{"ret":265.26,"ma":"DEMA(25)/T3(100)"},"short":{"ret":976.26,"ma":"DEMA(21)/DEMA(55)"},"asym":{"ret":2566.67,"oos":514.45,"mdd":44.56},"dual":{"ret":620.76,"mdd":26.38}}},"4h":{"tv_def":-48.97,"max_return":{"uni":{"ret":1565.82,"oos":82.5,"mdd":61.98,"fix_best":1565.82,"fix10k":403.93,"ma":"EMA(14)/HEMA(50)"},"long":{"ret":658.14,"ma":"DEMA(34)/T3(144)"},"short":{"ret":409.23,"ma":"HEMA(18)/EMA(50)"},"asym":{"ret":4327.29,"oos":654.41,"mdd":35.09},"dual":{"ret":533.68,"mdd":26.68}},"oos_verified":{"uni":{"ret":1565.82,"oos":82.5,"mdd":61.98,"fix_best":1565.82,"fix10k":403.93,"ma":"EMA(14)/HEMA(50)"},"long":{"ret":436.88,"ma":"WMA(34)/HEMA(144)"},"short":{"ret":409.23,"ma":"HEMA(18)/EMA(50)"},"asym":{"ret":3036.45,"oos":254.42,"mdd":30.54},"dual":{"ret":423.06,"mdd":14.99}}},"1h":{"tv_def":-54.84,"max_return":{"uni":{"ret":1197.7,"oos":272.44,"mdd":71.17,"fix_best":1197.7,"fix10k":403.72,"ma":"HEMA(21)/VWMA(89)"},"long":{"ret":354.42,"ma":"EMA(50)/EMA(200)"},"short":{"ret":608.42,"ma":"EMA(21)/T3(55)"},"asym":{"ret":2182.73,"oos":159.63,"mdd":45.39},"dual":{"ret":481.42,"mdd":21.16}},"oos_verified":{"uni":{"ret":1197.7,"oos":272.44,"mdd":71.17,"fix_best":1197.7,"fix10k":403.72,"ma":"HEMA(21)/VWMA(89)"},"long":{"ret":158.13,"ma":"EMA(50)/EMA(200)"},"short":{"ret":608.42,"ma":"EMA(21)/T3(55)"},"asym":{"ret":1861.86,"oos":272.98,"mdd":45.01},"dual":{"ret":383.28,"mdd":31.86}}}}},{"symbol":"AVAXUSDT","slug":"avax","short":"AVAX","name":"Avalanche","tier":"고베타 알트 Tier 2","bh":-89.95,"by_tf":{"1d":{"tv_def":184.45,"max_return":{"uni":{"ret":8082.92,"oos":1010.04,"mdd":61.44,"fix_best":8082.92,"fix10k":716.75,"ma":"HMA(13)/T3(34)"},"long":{"ret":921.04,"ma":"HMA(5)/T3(26)"},"short":{"ret":1116.57,"ma":"WMA(10)/DEMA(34)"},"asym":{"ret":6113.23,"oos":211.34,"mdd":43.08},"dual":{"ret":1018.8,"mdd":33.79}},"oos_verified":{"uni":{"ret":4927.56,"oos":749.95,"mdd":42.74,"fix_best":4319.18,"fix10k":468.79,"ma":"HMA(13)/T3(34)"},"long":{"ret":691.82,"ma":"DEMA(5)/T3(26)"},"short":{"ret":1116.57,"ma":"WMA(10)/DEMA(34)"},"asym":{"ret":9604.83,"oos":651.48,"mdd":33.64},"dual":{"ret":904.19,"mdd":16.22}}},"4h":{"tv_def":-16.91,"max_return":{"uni":{"ret":6144.42,"oos":581.99,"mdd":54.92,"fix_best":6144.42,"fix10k":506.75,"ma":"DEMA(25)/HEMA(100)"},"long":{"ret":709.59,"ma":"HMA(34)/T3(144)"},"short":{"ret":1818.91,"ma":"SMA(21)/HMA(50)"},"asym":{"ret":5633.56,"oos":98.98,"mdd":43.45},"dual":{"ret":1264.25,"mdd":33.11}},"oos_verified":{"uni":{"ret":4955.31,"oos":350.22,"mdd":42.57,"fix_best":2265.09,"fix10k":487.2,"ma":"DEMA(25)/HEMA(100)"},"long":{"ret":209.95,"ma":"SMA(34)/T3(144)"},"short":{"ret":1795.68,"ma":"SMA(21)/HMA(50)"},"asym":{"ret":5960.83,"oos":322.09,"mdd":26.03},"dual":{"ret":1002.82,"mdd":22.03}}},"1h":{"tv_def":-78.57,"max_return":{"uni":{"ret":132180.76,"oos":2534.12,"mdd":55.61,"fix_best":132180.76,"fix10k":947.65,"ma":"T3(13)/VWAP(50)"},"long":{"ret":358.63,"ma":"T3(34)/DEMA(144)"},"short":{"ret":2106.94,"ma":"T3(21)/VWMA(89)"},"asym":{"ret":40444.71,"oos":403.62,"mdd":42.66},"dual":{"ret":1231.17,"mdd":22.27}},"oos_verified":{"uni":{"ret":132180.76,"oos":2534.12,"mdd":55.61,"fix_best":132180.76,"fix10k":947.65,"ma":"T3(13)/VWAP(50)"},"long":{"ret":327.5,"ma":"T3(34)/DEMA(144)"},"short":{"ret":2106.94,"ma":"T3(21)/VWMA(89)"},"asym":{"ret":12312.89,"oos":594.42,"mdd":45.34},"dual":{"ret":1217.22,"mdd":20.99}}}}}];
+    let curTkTf = '4h';
+    let curTkTier = 'max_return';
+
+    function setTkTf(tf, btn) {
+      curTkTf = tf;
+      document.querySelectorAll('#tkTfGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTkMatrix();
+    }
+    function setTkTier(t, btn) {
+      curTkTier = t;
+      document.querySelectorAll('#tkTierGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTkMatrix();
+    }
+
+    function renderTkMatrix() {
+      document.getElementById('tkMatrixBody').innerHTML = TK_ROWS.map(r => {
+        const tfObj = r.by_tf[curTkTf];
+        const d = tfObj[curTkTier];
+        return `
+          <tr>
+            <td><strong>${r.short}</strong><div style="font-size:var(--text-sm);color:var(--muted);">${r.name}</div></td>
+            <td class="num ${clsPnL(tfObj.tv_def)}">${fmt1(tfObj.tv_def)}</td>
+            <td class="num"><span class="${clsPnL(d.uni.ret)}"><strong>${fmt1(d.uni.ret)}</strong></span> → <span class="${clsPnL(d.uni.fix_best)}"><strong>${fmt1(d.uni.fix_best)}</strong></span><div style="font-size:var(--text-sm);color:var(--muted);">고정$10k ${fmt1(d.uni.fix10k)} · ${d.uni.ma}</div></td>
+            <td class="num"><span class="${clsPnL(d.long.ret)}">${fmt1(d.long.ret)}</span><div style="font-size:var(--text-sm);color:var(--muted);">${d.long.ma}</div></td>
+            <td class="num"><span class="${clsPnL(d.short.ret)}">${fmt1(d.short.ret)}</span><div style="font-size:var(--text-sm);color:var(--muted);">${d.short.ma}</div></td>
+            <td class="num"><span class="${clsPnL(d.asym.ret)}"><strong>${fmt1(d.asym.ret)}</strong></span><div style="font-size:var(--text-sm);color:var(--muted);">OOS ${fmt1(d.asym.oos)} · 2차트50:50 ${fmt1(d.dual.ret)}</div></td>
+            <td class="num">
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/" data-bj-ticker-sub="${r.slug}:overview">개요</a>
+              <span class="sub-sep">|</span>
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/unified/" data-bj-ticker-sub="${r.slug}:unified">통합</a>
+              <span class="sub-sep">|</span>
+              <a class="open-link" href="/crypto/bj-bot-3commas/tickers/${r.slug}/split/" data-bj-ticker-sub="${r.slug}:split">분리</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      applyLocalLinks();
+    }
+
+    function bootPage() { renderTkMatrix(); }
+    (function initCommon() {
+      applyLocalLinks();
+      let savedBg = 'white';
+      try { savedBg = localStorage.getItem('dj_crypto_bg') || 'white'; } catch (e) {}
+      if (!['white', 'warm', 'soft', 'dark'].includes(savedBg)) savedBg = 'white';
+      setCryptoBg(savedBg);
+      if (typeof bootPage === 'function') bootPage();
+    })();
+  </script>
+</body>
+</html>
